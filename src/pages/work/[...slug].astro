@@ -25,6 +25,11 @@ import LearnerCard from '~/components/case-study/LearnerCard.astro';
 import InterventionMatrix from '~/components/case-study/InterventionMatrix.astro';
 import DownloadCard from '~/components/case-study/DownloadCard.astro';
 import QuoteOverlay from '~/components/case-study/QuoteOverlay.astro';
+import DataCard from '~/components/case-study/DataCard.astro';
+import CompareBars from '~/components/case-study/CompareBars.astro';
+import DumbbellChart from '~/components/case-study/DumbbellChart.astro';
+import RingStats from '~/components/case-study/RingStats.astro';
+import PhaseRoadmap from '~/components/case-study/PhaseRoadmap.astro';
 
 export async function getStaticPaths() {
   const studies = await getCollection('case-studies');
@@ -36,5 +41,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, CompareBars, DumbbellChart, RingStats, PhaseRoadmap }} />
 </CaseStudy>

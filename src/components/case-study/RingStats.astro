@@ -1,0 +1,67 @@
+---
+// Two to four percentage rings side by side, each with its raw count.
+// Place inside <DataCard>.
+export interface Item {
+  pct: number;                   // 0-100
+  label: string;
+  detail: string;                // e.g. "54 of 69 scenarios"
+  accent?: 'vermillion' | 'lime' | 'plum';
+}
+export interface Props { items: Item[]; }
+const { items } = Astro.props;
+const R = 44;
+const C = 2 * Math.PI * R;
+---
+<ul class="rs" style={`--n:${items.length}`}>
+  {items.map((it, i) => (
+    <li class={`rs-item rs-item--${it.accent ?? 'vermillion'}`} style={`--i:${i}`}>
+      <svg class="rs-ring" viewBox="0 0 100 100" role="img" aria-label={`${it.pct}% ${it.label}, ${it.detail}`}>
+        <circle class="rs-bg" cx="50" cy="50" r={R} />
+        <g class="rs-arc-g">
+          <circle class="rs-arc" cx="50" cy="50" r={R}
+            stroke-dasharray={`${(it.pct / 100) * C} ${C}`} />
+        </g>
+        <text class="rs-num" x="50" y="50" dy="0.36em" text-anchor="middle">{it.pct}<tspan class="rs-pct">%</tspan></text>
+      </svg>
+      <span class="rs-lbl">{it.label}</span>
+      <span class="rs-detail">{it.detail}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .rs {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 24px;
+  }
+  .rs-item { --c: var(--vermillion); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .rs-item--lime { --c: var(--lime); }
+  .rs-item--plum { --c: var(--tertiary-loud); }
+
+  .rs-ring { width: min(150px, 100%); height: auto; margin-bottom: 14px; overflow: visible; }
+  .rs-bg { fill: none; stroke: color-mix(in oklab, var(--text) 9%, transparent); stroke-width: 9; }
+  .rs-arc-g { transform: rotate(-90deg); transform-origin: 50px 50px; }
+  .rs-arc { fill: none; stroke: var(--c); stroke-width: 9; stroke-linecap: round; }
+  .rs-num { font-family: var(--font-display); font-size: 27px; fill: var(--text); }
+  .rs-pct { font-size: 15px; fill: var(--text-soft); }
+
+  .rs-lbl { font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--text); }
+  .rs-detail { margin-top: 4px; font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .rs-arc-g {
+      opacity: 0;
+      transform: rotate(-150deg);
+      transition: transform 1300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: calc(250ms + var(--i) * 160ms);
+    }
+    :global(.dc.is-in) .rs-arc-g { opacity: 1; transform: rotate(-90deg); }
+  }
+
+  @media (max-width: 640px) {
+    .rs { grid-template-columns: 1fr; gap: 28px; }
+    .rs-ring { width: 128px; }
+  }
+</style>
