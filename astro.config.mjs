@@ -14,6 +14,10 @@ export default defineConfig({
 
   trailingSlash: 'never',
 
+  redirects: {
+    '/work/certify': '/work/skill-passport',
+  },
+
   vite: {
     resolve: {
       alias: {
