@@ -11,7 +11,7 @@ stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
   problem: "In-person observation checklists cost up to 220 minutes of a manager's time per new leader, and they barely sort anyone. In one month, 1,532 of them had a 99.9% pass rate."
   solution: "Leaders work realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the hard calls. I designed the certification and built the software (670 of 671 commits)."
-  outcome: "Live for <b>99 leaders at 15 sites</b> in 6 business lines. <b>85%</b> of the first 117 scored scenarios needed no expert review, at <b>$0.24</b> in AI cost per certification against a $15 target."
+  outcome: "Live for <b>99 leaders at 15 sites</b> in 6 business lines. <b>83%</b> of 121 scored scenarios needed no expert review, at <b>$0.24</b> in AI cost per certification against a $15 target."
 order: -3
 featured: false
 cover: /case-studies/skill-passport/cover.jpg
@@ -61,7 +61,7 @@ In each scenario, a leader talks the problem through with AI stakeholders who an
   ]}
 />
 
-Before any badge is issued, experts calibrate the AI scorer. 3 of 7 experts score each attempt without seeing the AI's score, and the scorer gets tuned until its calls agree with theirs. Pilot leaders also take a multiple-choice version, in random order, so neither version gets the advantage of going second.
+Before any badge is issued, experts calibrate the AI scorer. 3 of 9 experts score each attempt without seeing the AI's score, and the scorer gets tuned until its calls agree with theirs. Pilot leaders also take a multiple-choice version, in random order, so neither version gets the advantage of going second.
 
 I read all 64 pilot transcripts and ranked 251 findings. In one, an AI stakeholder kept steering a leader off their own plan. I traced it to example lines in the scenarios and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30.
 
@@ -71,18 +71,74 @@ So the next certification doesn't need a developer, I built Scenario and Certifi
 
 <OutcomeBlock metrics={[
   { value: '99', label: 'Leaders at 15 sites in 6 business lines' },
-  { value: '85%', label: 'Of the first 117 scenarios needed no expert review' },
   { value: '$0.24', label: 'AI cost per certification ($15 target)' },
-  { value: '95%', label: 'Expert match on pass or fail (19 of 20 scenarios)' },
 ]}>
 
-Expert time averages about 9 minutes per certified leader, against up to 220 minutes of manager observation for in-person checklists. Leaders rated the AI version higher than multiple choice on 9 of 10 survey questions, with realism at 3.85 against 3.01 out of 5. The AI Fluency team adopted the model for a Q1 2027 pilot. Figures are as of early December 2026.
+<DataCard
+  eyebrow="Scoring"
+  title="The AI handles most calls, and experts check its work"
+  caption="Pilot scenarios scored from the week of Oct 5 through Dec 7, 2026. Expert agreement counts completed calibration reviews, where experts score without seeing the AI's score."
+>
+  <RingStats items={[
+    { pct: 83, label: 'Scored by the AI alone', detail: '101 of 121 scenarios', accent: 'vermillion' },
+    { pct: 78, label: 'Experts agree on pass or fail', detail: '54 of 69 scenarios', accent: 'lime' },
+    { pct: 72, label: 'Experts agree on each behavior', detail: '474 of 657 behaviors', accent: 'plum' },
+  ]} />
+</DataCard>
+
+<DataCard
+  eyebrow="Expert time"
+  title="Minutes of expert time per certified leader"
+  caption="20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Observation figures come from the benchmark network's own process documents."
+>
+  <CompareBars rows={[
+    { label: 'In-person observation checklists', note: '6 to 11 observed checks, 10 to 20 minutes each', value: 220, display: 'Up to 220 min', accent: 'muted' },
+    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', value: 7.6, display: 'About 8 min', accent: 'vermillion' },
+  ]} />
+</DataCard>
+
+<DataCard
+  eyebrow="Leader surveys"
+  title="Leaders rated the AI scenarios higher on 9 of 10 questions"
+  caption="Average agreement from 1 (strongly disagree) to 5 (strongly agree), all three exams pooled: 54 multiple-choice and 34 AI scenario exam surveys through Dec 7, 2026. Surveys from leaders who rushed an exam are left out."
+>
+  <DumbbellChart
+    aLabel="Multiple choice"
+    bLabel="AI scenarios"
+    rows={[
+      { label: 'Felt like my job', a: 3.0, b: 3.8, d: 0.8 },
+      { label: 'Data felt real', a: 2.9, b: 3.7, d: 0.7 },
+      { label: 'Could tell the problem', a: 3.3, b: 4.0, d: 0.7 },
+      { label: 'Tools like work', a: 3.0, b: 3.7, d: 0.7 },
+      { label: 'Enough time', a: 3.0, b: 3.6, d: 0.6 },
+      { label: 'Right challenge level', a: 3.2, b: 3.7, d: 0.6 },
+      { label: 'Showed my skills', a: 3.1, b: 3.6, d: 0.5 },
+      { label: 'A real problem, not a test', a: 3.1, b: 3.6, d: 0.4 },
+      { label: 'Knew what to do', a: 3.3, b: 3.6, d: 0.3 },
+      { label: 'Clear instructions', a: 3.3, b: 3.2, d: -0.1 },
+    ]}
+  />
+</DataCard>
+
+The AI Fluency team adopted the model for a Q1 2027 pilot.
+
+<DataCard
+  eyebrow="Roadmap"
+  title="Three phases before a badge counts for promotion"
+  caption="From the pilot's hypothesis plan. Expert calibration, a Phase 2 test, started in November 2026."
+>
+  <PhaseRoadmap phases={[
+    { num: '01', name: 'Viability', question: 'Does it run end to end, and will leaders take it?', status: 'now' },
+    { num: '02', name: 'Validity', question: 'Does it agree with experts and tell ready from not ready?', status: 'next' },
+    { num: '03', name: 'Defensibility', question: 'Is it fair and consistent enough for promotion and transfer decisions?', status: 'later' },
+  ]} />
+</DataCard>
 
 </OutcomeBlock>
 
 <LessonsBlock>
 
-Experts and the AI agree on pass or fail for nearly every scenario, but behavior by behavior, the AI credits far fewer than experts do. Strict is safer for a certification and gives leaders thinner feedback. Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
+Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it: the 7 leaders who finished the AI version rated its fairness 2.3 out of 5 on the final survey, against 2.8 for multiple choice. Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
 
 Focus groups at 3 sites turned up problems a score can't show. Scenarios outside a leader's own area felt like a test on unfamiliar material, the timer felt rushed, and stepping away from the floor was hard.
 

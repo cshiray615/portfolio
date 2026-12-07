@@ -1,0 +1,129 @@
+---
+// Two values per row on one scale (e.g. survey averages for two versions of a
+// test). A labeled axis with gridlines keeps the size of each gap honest.
+// Place inside <DataCard>.
+export interface Row { label: string; a: number; b: number; d?: number; }   // d: gap from unrounded averages, when known
+export interface Props {
+  rows: Row[];
+  aLabel: string;
+  bLabel: string;
+  min?: number;
+  max?: number;
+}
+const { rows, aLabel, bLabel, min = 1, max = 5 } = Astro.props;
+const pos = (v: number) => ((v - min) / (max - min)) * 100;
+const ticks = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
+---
+<div class="db">
+  <div class="db-legend" aria-hidden="true">
+    <span class="db-key db-key--a"><i></i>{aLabel}</span>
+    <span class="db-key db-key--b"><i></i>{bLabel}</span>
+  </div>
+
+  <ul class="db-rows">
+    {rows.map((r, i) => {
+      const lo = Math.min(r.a, r.b);
+      const hi = Math.max(r.a, r.b);
+      const up = r.b >= r.a;
+      return (
+        <li class={`db-row ${up ? 'db-row--up' : 'db-row--down'}`} style={`--i:${i}`}
+            aria-label={`${r.label}: ${aLabel} ${r.a.toFixed(1)}, ${bLabel} ${r.b.toFixed(1)}`}>
+          <span class="db-lbl">{r.label}</span>
+          <span class="db-track">
+            {ticks.map((t) => <span class="db-grid" style={`left:${pos(t)}%`}></span>)}
+            <span class="db-link" style={`left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%`}></span>
+            <span class="db-dot db-dot--a" style={`left:${pos(r.a)}%`}></span>
+            <span class="db-dot db-dot--b" style={`left:${pos(r.b)}%`}></span>
+          </span>
+          <span class="db-delta">{fmt(r.d ?? r.b - r.a)}</span>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="db-axis" aria-hidden="true">
+    <span class="db-lbl"></span>
+    <span class="db-track">
+      {ticks.map((t) => <span class="db-tick" style={`left:${pos(t)}%`}>{t}</span>)}
+    </span>
+    <span class="db-delta"></span>
+  </div>
+</div>
+
+<style>
+  .db { --a: color-mix(in oklab, var(--text) 38%, transparent); --b: var(--vermillion); }
+
+  .db-legend { display: flex; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+  .db-key {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    color: var(--text-soft);
+  }
+  .db-key i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .db-key--a i { background: var(--bg); box-shadow: inset 0 0 0 2.5px var(--a); }
+  .db-key--b i { background: var(--b); }
+
+  .db-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .db-row, .db-axis {
+    display: grid;
+    grid-template-columns: minmax(130px, 28%) 1fr 44px;
+    align-items: center;
+    gap: 16px;
+    min-height: 38px;
+  }
+  .db-lbl { font-size: 14px; line-height: 1.3; color: var(--text); }
+  .db-track { position: relative; height: 22px; }
+  .db-grid {
+    position: absolute; top: 0; bottom: 0; width: 1px;
+    background: color-mix(in oklab, var(--text) 10%, transparent);
+  }
+  .db-link {
+    position: absolute; top: 50%; height: 4px; margin-top: -2px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--b) 55%, transparent);
+    transform-origin: left center;
+  }
+  .db-row--down .db-link { background: var(--a); transform-origin: right center; }
+  .db-dot {
+    position: absolute; top: 50%; width: 14px; height: 14px;
+    margin: -7px 0 0 -7px; border-radius: 50%;
+  }
+  .db-dot--a { background: var(--bg); box-shadow: inset 0 0 0 2.5px var(--a); z-index: 1; }
+  :global([data-theme='dark']) .db-dot--a { background: var(--surf); }
+  .db-dot--b { background: var(--b); z-index: 2; box-shadow: 0 0 0 4px color-mix(in oklab, var(--b) 18%, transparent); }
+  .db-delta {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+    text-align: right; color: var(--b);
+  }
+  .db-row--down .db-delta { color: var(--text-soft); }
+
+  .db-axis { margin-top: 6px; min-height: 20px; }
+  .db-axis .db-track { height: 16px; }
+  .db-tick {
+    position: absolute; transform: translateX(-50%);
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-soft);
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .db-link {
+      transform: scaleX(0);
+      transition: transform 900ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: calc(300ms + var(--i) * 70ms);
+    }
+    .db-dot--b, .db-delta {
+      opacity: 0;
+      transition: opacity 500ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: calc(800ms + var(--i) * 70ms);
+    }
+    :global(.dc.is-in) .db-link { transform: scaleX(1); }
+    :global(.dc.is-in) .db-dot--b,
+    :global(.dc.is-in) .db-delta { opacity: 1; }
+  }
+
+  @media (max-width: 640px) {
+    .db-row, .db-axis { grid-template-columns: 1fr 44px; row-gap: 6px; }
+    .db-row .db-lbl { grid-column: 1 / -1; }
+    .db-axis .db-lbl { display: none; }
+  }
+</style>

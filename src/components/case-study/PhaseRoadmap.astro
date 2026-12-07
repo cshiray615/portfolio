@@ -1,0 +1,83 @@
+---
+// A short phased roadmap with a "now" marker. Place inside <DataCard>.
+export interface Phase {
+  num: string;
+  name: string;
+  question: string;
+  status?: 'now' | 'next' | 'later';
+}
+export interface Props { phases: Phase[]; }
+const { phases } = Astro.props;
+const tag = { now: 'Now', next: 'Next', later: 'Later' } as const;
+---
+<ol class="pr" style={`--n:${phases.length}`}>
+  {phases.map((p, i) => (
+    <li class={`pr-step pr-step--${p.status ?? 'later'}`} style={`--i:${i}`}>
+      <span class="pr-node" aria-hidden="true"><span>{p.num}</span></span>
+      <span class="pr-tag">{tag[p.status ?? 'later']}</span>
+      <span class="pr-name">{p.name}</span>
+      <span class="pr-q">{p.question}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .pr {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+  }
+  /* the rail behind the nodes */
+  .pr::before {
+    content: '';
+    position: absolute;
+    top: 21px; left: 22px; right: 22px; height: 2px;
+    background: color-mix(in oklab, var(--text) 12%, transparent);
+  }
+  .pr-step { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+  .pr-node {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--text) 22%, transparent);
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  :global([data-theme='dark']) .pr-node { background: var(--surf); }
+  .pr-step--now .pr-node {
+    background: var(--vermillion);
+    color: var(--bg);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--vermillion) 20%, transparent);
+  }
+  .pr-step--next .pr-node { box-shadow: inset 0 0 0 2px var(--vermillion); color: var(--vermillion); }
+
+  .pr-tag {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-soft); margin-bottom: 6px;
+  }
+  .pr-step--now .pr-tag, .pr-step--next .pr-tag { color: var(--vermillion); }
+  .pr-name { font-family: var(--font-display); font-size: 21px; line-height: 1.15; color: var(--text); margin-bottom: 6px; }
+  .pr-q { font-size: 14px; line-height: 1.45; color: var(--text-soft); }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .pr-step {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 700ms cubic-bezier(0.32, 0.72, 0, 1), transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: calc(250ms + var(--i) * 160ms);
+    }
+    :global(.dc.is-in) .pr-step { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 640px) {
+    .pr { grid-template-columns: 1fr; gap: 26px; }
+    .pr::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; }
+    .pr-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; }
+    .pr-node { grid-row: span 3; margin-bottom: 0; }
+  }
+</style>
