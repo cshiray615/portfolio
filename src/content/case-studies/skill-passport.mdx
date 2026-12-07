@@ -88,12 +88,12 @@ So the next certification doesn't need a developer, I built Scenario and Certifi
 
 <DataCard
   eyebrow="Expert time"
-  title="Minutes of expert time per certified leader"
-  caption="20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Observation figures come from the benchmark network's own process documents."
+  title="About 8 minutes of expert time per leader, instead of 1 to nearly 4 hours"
+  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026)."
 >
-  <CompareBars rows={[
-    { label: 'In-person observation checklists', note: '6 to 11 observed checks, 10 to 20 minutes each', value: 220, display: 'Up to 220 min', accent: 'muted' },
-    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', value: 7.6, display: 'About 8 min', accent: 'vermillion' },
+  <TimeBlocks rows={[
+    { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', accent: 'muted' },
+    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', low: 8, display: 'About 8 min', accent: 'vermillion' },
   ]} />
 </DataCard>
 
