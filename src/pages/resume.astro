@@ -8,122 +8,81 @@ const contact = {
   site: 'caseyshiray.com',
 };
 
-const headline = 'Senior Tech Instructional Designer · Learning Strategy, LXD Platforms, Storyline · Rise · Vyond & Generative AI';
+const headline = 'Senior Technical Instructional Designer';
 
-const profile = `Senior Instructional Designer with 10 years building learner-centered training across eLearning, instructor-led, virtual, microlearning, and just-in-time formats — hands-on with Articulate Storyline, Rise, Vyond, and the Adobe Creative Cloud suite. Combines instructional design craft with hands-on AWS and Generative AI fluency to design scalable learning ecosystems (LXD platforms, AWS-powered content management systems, AI-enabled certification programs) that compress time-to-proficiency. Translates business and operations capability standards into measurable behaviors, assessment rubrics, prioritization scorecards, and continuous improvement loops. Career impact includes $12.6MM in annualized JIT savings across 7 countries, a 14-badge AI-enabled certification scoped to 70,000 managers ($38M projected annualized impact), and a content continuous improvement strategy that reclaimed 4,390 designer hours and eliminated 14,450 hours of redundant learner time.`;
+const profile = `Instructional designer who designs AI-scored assessments and builds the software that runs them. Designed and built Certify with Amazon, an AI scenario assessment platform now live for 94 operations leaders at 10 sites.`;
 
 const education = [
-  { school: 'Boise State University',  location: 'Boise, ID',    period: '2024 – Present', degree: 'M.S. in Organizational Performance and Workplace Learning (in progress)' },
-  { school: 'Miami University of Ohio', location: 'Oxford, OH',  period: 'Graduated',      degree: 'B.A. in Japanese, Minor in Multimedia Design' },
-  { school: 'Amazon Web Services',     location: 'Online',       period: '2024',           degree: 'AWS Certified AI Practitioner' },
+  { school: 'Boise State University',  location: 'Boise, ID',  period: 'Expected 2027', degree: 'M.S., Organizational Performance and Workplace Learning' },
+  { school: 'Miami University',        location: 'Oxford, OH', period: 'Graduated',     degree: 'B.A., Japanese, minor in Multimedia Design' },
+  { school: 'Amazon Web Services',     location: 'Online',     period: '2024',          degree: 'AWS Certified AI Practitioner' },
+  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026',  degree: 'Agentic AI Applications: From Concept to Code' },
 ];
 
 const experience = [
   {
-    title: 'Senior Tech Instructional Designer · Central Learning Solutions',
-    org: 'Amazon, Nashville, TN',
-    period: 'February 2026 – Present',
+    title: 'Senior Technical Instructional Designer · Central Learning Solutions',
+    org: 'Amazon',
+    period: 'Feb 2026 – Present',
     bullets: [
-      'Certify with Amazon: Owned strategy and roadmap for an AI-enabled leadership certification scoped to 70,000 Operations managers across 4 tiers — projected $38M annualized impact via 30% attrition reduction and 10% promotion lift.',
-      'Designed 14 digital badges (3 standard-work exams × 3 capabilities × 3 behaviors), translating capability standards into measurable behaviors, assessment rubrics, and pilot success metrics for scalable validation, skills visibility, and internal mobility.',
+      "Designed and built Certify with Amazon, an AI scenario assessment platform, writing 670 of its 671 commits. 85% of the first 117 scored scenarios needed no expert review, at $0.24 in AI cost per certification against a $15 target.",
+      'Led the design of the first certification, L5 Continuous Improvement: ran a 3-day summit where 12 leaders mapped 9 behaviors and drafted 14 scenarios, then set up a counterbalanced pilot against a multiple-choice version.',
+      "Set up expert calibration before any badge is issued: 3 of 7 experts score each attempt without seeing the AI's score, and so far they match its pass or fail call on 19 of 20 scenarios (95%).",
+      'Ran focus groups at 3 sites (9 themes, 62 codes) and reviewed all 64 pilot transcripts for 251 ranked findings. Leaders rated the AI version higher on 9 of 10 survey questions, including realism (3.85 vs 3.01 of 5).',
+      'Built AI-assisted Scenario and Certification Builders (validation, AI review, 3 peer approvals) so designers can create a certification without new code. The AI Fluency team adopted the model for a Q1 2027 pilot.',
+      'Facilitated two 10X AI Leadership workshops where 42 of 48 leaders built a working AI prototype (NPS +58 and +60).',
+      "Introduced Scrum to an 11-person team (19 plannings, 21 retrospectives, 7 sprint reviews) and built a planned vs actual hours dashboard from 341 daily logs to show where the team's time went.",
     ],
   },
   {
-    title: 'Senior Tech Instructional Designer · NA Customer Fulfillment',
-    org: 'Amazon, Nashville, TN',
-    period: 'October 2025 – February 2026',
+    title: 'Senior Technical Instructional Designer · NA Customer Fulfillment',
+    org: 'Amazon',
+    period: 'Oct 2025 – Feb 2026',
     bullets: [
-      'LXD Hub Interface: Designed and built a centralized instructional design platform integrating QA, translation, prioritization, and file-management tools through AWS services for a 7-designer team — reclaimed 16 hours per week per designer (95% QA-time reduction).',
-      'Content Management System: Architected an AWS-powered CMS with version control and metadata tagging handling 200+ files across 6 languages — cut file-management time by 80% and enabled seamless integration with QA and translation tools.',
-      'Stood up centralized infrastructure (LXD Hub + AWS-powered CMS) that freed design capacity for higher-value learning work across the team.',
+      'Built two AWS tools for a 7-designer team: a self-serve QA hub (QA time down 95%, 16 hours a week back per designer) and a version-controlled file system for 200+ files in 6 languages (file time down 80%).',
     ],
   },
   {
-    title: 'Tech Instructional Designer · Global Operations',
-    org: 'Amazon, Nashville, TN',
-    period: 'June 2024 – October 2025',
+    title: 'Technical Instructional Designer · Global Operations and Rapid and Rural Logistics',
+    org: 'Amazon',
+    period: 'Dec 2022 – Oct 2025',
     bullets: [
-      'Just-in-Time Training Expansion: Scaled the app-integrated JIT program into Spain Operations as a new international business line — reached 100K+ learners and delivered $2.3M in productivity gains and reduced trainer costs.',
-      'Learning Intake Prioritization Rubric: Established a prioritization scorecard processing 100+ intake requests per year, compressing decision-making from 3–4 business days to 6 minutes per request.',
-      'Right-to-Left Support for Articulate Rise: Authored a custom RTL CSS script and implementation guide, saving ~12 minutes per course/guide for designers building Rise courses in RTL languages.',
-    ],
-  },
-  {
-    title: 'Tech Instructional Designer · Rapid & Rural Logistics',
-    org: 'Amazon, Nashville, TN',
-    period: 'December 2022 – June 2024',
-    bullets: [
-      'Content Continuous Improvement Strategy: Developed a content review pipeline that retired 399 outdated courses, reclaiming 4,390 designer hours (~$220K at fully-loaded rate) and eliminating 14,450 hours of redundant time-in-training for learners.',
-      'Agile Project Management Implementation: Introduced Scrum and Agile to a 14-person learning team, improving adaptability to shifting priorities and project throughput.',
-      'Content Curation Database: Built a curation database tracking learning assets across 9 business lines, giving designers a single source of truth for inventory, ownership, and review status.',
+      'Expanded just-in-time training into Spain Operations, reaching 100K+ learners and $2.3M in productivity gains.',
+      'Built an intake scorecard for 100+ requests a year, cutting decision time from 3 to 4 days to 6 minutes each.',
+      'Retired 399 outdated courses through a content review process, saving 4,390 designer and 14,450 learner hours.',
     ],
   },
   {
     title: 'Learning Experience Designer · Specialty Fulfillment',
-    org: 'Amazon, Nashville, TN',
-    period: 'September 2021 – December 2022',
+    org: 'Amazon',
+    period: 'Sep 2021 – Dec 2022',
     bullets: [
-      'Just-in-Time Training: Launched an app-integrated JIT training program across 5 operational processes in 7 countries (US, Mexico, England, France, Germany, Italy, Spain) — generated $12.6MM in annualized savings with a 20% learning-curve reduction.',
-      'Safety Training Overhaul: Rebuilt a proctored safety program with professional voiceover and open captions, improving knowledge-transfer scores by 25%.',
-      'Bilingual Storage Training: Designed a bilingual training program that lifted trainee confidence to perform tasks independently by 87%.',
-      'Peak Content Optimization: Refreshed 10 critical training courses ahead of peak (5 personally updated), driving a 15% operational efficiency improvement.',
-      'Assessed 3 Specialty Fulfillment business lines and closed 9 process learning gaps within 3 months.',
-      'Partnered with business analysts to build reporting dashboards that evaluated training impact on operational performance, and provided design oversight to junior designers on concurrent projects.',
+      'Launched just-in-time training for 5 processes in 7 countries, saving $12.6M a year with a 20% shorter learning curve.',
     ],
   },
   {
-    title: 'Freelance Training Coordinator',
-    org: 'Delek US, Remote',
-    period: 'April 2019 – June 2019',
+    title: 'Instructional Designer and Service Desk Trainer · Technology Services Group',
+    org: 'BNY Mellon',
+    period: 'Nov 2016 – Sep 2021',
     bullets: [
-      'Produced a software/tools video training series and change-management job aids supporting a corporate tooling rollout.',
-      'Designed and facilitated a virtual-meeting etiquette ILT for C-suite reports.',
-    ],
-  },
-  {
-    title: 'Instructional Designer · Technology Services Group',
-    org: 'BNY Mellon, Nashville, TN',
-    period: 'June 2019 – September 2021',
-    bullets: [
-      'Learning Materials: Authored manuals, how-to guides, and job aids targeted at technical issue resolution across enterprise services for 50,000+ global employees — shifted Technology Services learners toward self-service issue resolution.',
-      'Provided design oversight and mentorship to junior instructional designers across concurrent technical-learning projects within the Technology Services Group.',
-    ],
-  },
-  {
-    title: 'Service Desk Trainer · Digital Service Centre',
-    org: 'BNY Mellon, Nashville, TN',
-    period: 'November 2016 – June 2019',
-    bullets: [
-      'Designed and facilitated multi-modal onboarding (instructor-led, virtual, self-led, in-person) for 7–8 cohorts/year of 20–30 new hires across SaaS products, internal processes, and new-hire pipelines.',
-      'Developed instructional materials across all four delivery formats (ILT, virtual, self-led, in-person) for SaaS-product training and onboarding programs.',
-      'Onboarded the Articulate 360 authoring suite to establish the first online learning program for the service desk.',
+      'Designed and taught instructor-led and virtual training for SaaS products and new-hire onboarding (7 to 8 cohorts a year), and wrote job aids and how-to guides for 50,000+ employees worldwide.',
     ],
   },
 ];
 
-const projects = [
-  {
-    title: 'DevLearn 2025 — Designs that Matter: Creativity Backed by Science',
-    period: '2025',
-    summary: 'Conference session on evidence-based instructional design, connecting cognitive science with learner-centered creativity for ID practitioners.',
-    bullets: ['Presented to 200+ attendees in a packed session at DevLearn, the largest US L&D conference.'],
-  },
-  {
-    title: 'DevLearn 2025 — Let AI Do the Heavy Lifting: Automating Storyline Content Inventory',
-    period: '2025',
-    summary: 'Conference session on applying generative AI to automate content inventory in Articulate Storyline projects.',
-    bullets: ['Presented to 200+ attendees in a packed session at DevLearn 2025.'],
-  },
+const speaking = [
+  { title: '"Designs That Matter: What AI Can\'t Replace"',        meta: 'DevLearn 2026 · about 100 attendees', href: '/work/designs-that-matter-devlearn-2026' },
+  { title: '"Designs That Matter: Creativity Backed by Science"', meta: 'DevLearn 2025 · 200+ attendees',      href: '/work/designs-that-matter-devlearn-2025' },
+  { title: '"Let AI Do the Heavy Lifting: Automating Storyline Content Inventory"', meta: 'DevLearn 2025', href: '/work/let-ai-do-the-heavy-lifting' },
 ];
+const speakingNote = "Also taught Cognitive Load Theory at a partner team's summit and ran an AI build session for a 12-person design team.";
 
 const skills = [
-  { group: 'Learning Design Tools', items: 'Articulate Storyline · Articulate Rise · Vyond · eLearning Authoring · Instructor-Led Training (ILT) · Virtual Instructor-Led Training (vILT) · Microlearning · Just-in-Time (JIT) Learning · Job Aids' },
-  { group: 'Multimedia Design',     items: 'Adobe Illustrator · Adobe InDesign · Adobe Photoshop · Figma · Visual Communication · Video Production' },
-  { group: 'Learning Strategy',     items: 'Adult Learning Principles · Learning Objectives & Assessment Design · Performance Gap Analysis · Capability Standards Translation · Rubric Design · Content Continuous Improvement · Prioritization Frameworks · Agile / Scrum for Learning Projects · Digital Badging Architecture · Curriculum Mapping' },
-  { group: 'Cloud & AI',            items: 'AWS Amplify · AWS Cognito · AWS DynamoDB · AWS Lambda · Amazon Bedrock · ChatGPT · Claude · Generative AI for Learning · Taxonomy · Metadata Tagging & Version Control' },
+  { group: 'Learning design',        items: 'Needs analysis, competency and rubric design, scenario-based assessment, Kirkpatrick evaluation' },
+  { group: 'Research and delivery',  items: "Focus groups, thematic coding, Mayer's principles, Cognitive Load Theory, facilitation, Scrum" },
+  { group: 'AI and development',     items: 'Amazon Bedrock, Claude, AI agents, AI scoring calibration, React, AWS Amplify, Lambda, DynamoDB' },
+  { group: 'Authoring and design',   items: 'Articulate Storyline 360 and Rise 360, Vyond, Figma, Adobe Illustrator, InDesign, Photoshop' },
 ];
-
-const competencies = 'SME & Stakeholder Partnership · Cross-Functional Project Leadership · Design Review Facilitation · Translating Business Requirements into Learning Goals · Visual & Written Storytelling · Risk & Progress Communication · Project Coordination · Quality Assurance · Version Control & Documentation · Rapid Tool Adoption · Continuous Learning Mindset · Feedback Integration';
 
 const affiliations = [
   { name: 'International Society for Performance Improvement (ISPI)', status: 'Member, Present' },
@@ -157,20 +116,19 @@ const affiliations = [
     </section>
 
     <section class="resume-section">
-      <h2 class="resume-h">Education</h2>
-      {education.map((e) => (
-        <div class="resume-entry">
-          <div class="resume-entry-line">
-            <strong class="resume-entry-title">{e.school}</strong>
-            <span class="resume-entry-meta">{e.location} · {e.period}</span>
-          </div>
-          <div class="resume-entry-sub">{e.degree}</div>
-        </div>
-      ))}
+      <h2 class="resume-h">Skills</h2>
+      <dl class="resume-skills">
+        {skills.map((s) => (
+          <>
+            <dt>{s.group}</dt>
+            <dd>{s.items}</dd>
+          </>
+        ))}
+      </dl>
     </section>
 
     <section class="resume-section">
-      <h2 class="resume-h">Work Experience</h2>
+      <h2 class="resume-h">Experience</h2>
       {experience.map((r) => (
         <div class="resume-entry">
           <div class="resume-entry-line">
@@ -186,36 +144,29 @@ const affiliations = [
     </section>
 
     <section class="resume-section">
-      <h2 class="resume-h">Independent Projects</h2>
-      {projects.map((p) => (
+      <h2 class="resume-h">Speaking</h2>
+      {speaking.map((t) => (
         <div class="resume-entry">
           <div class="resume-entry-line">
-            <strong class="resume-entry-title">{p.title}</strong>
-            <span class="resume-entry-meta">{p.period}</span>
+            <a class="resume-entry-title" href={t.href}>{t.title}</a>
+            <span class="resume-entry-meta">{t.meta}</span>
           </div>
-          <p class="resume-entry-summary">{p.summary}</p>
-          <ul class="resume-bullets">
-            {p.bullets.map((b) => <li>{b}</li>)}
-          </ul>
         </div>
       ))}
+      <p class="resume-entry-summary">{speakingNote}</p>
     </section>
 
     <section class="resume-section">
-      <h2 class="resume-h">Technical Skills</h2>
-      <dl class="resume-skills">
-        {skills.map((s) => (
-          <>
-            <dt>{s.group}</dt>
-            <dd>{s.items}</dd>
-          </>
-        ))}
-      </dl>
-    </section>
-
-    <section class="resume-section">
-      <h2 class="resume-h">Core Competencies</h2>
-      <p class="resume-prose">{competencies}</p>
+      <h2 class="resume-h">Education and Certifications</h2>
+      {education.map((e) => (
+        <div class="resume-entry">
+          <div class="resume-entry-line">
+            <strong class="resume-entry-title">{e.school}</strong>
+            <span class="resume-entry-meta">{e.location} · {e.period}</span>
+          </div>
+          <div class="resume-entry-sub">{e.degree}</div>
+        </div>
+      ))}
     </section>
 
     <section class="resume-section">

@@ -1,0 +1,103 @@
+---
+title: "What AI Can't Replace."
+tagline: "Sorting Mayer's 15 principles into what AI does, what it drafts, and what stays human."
+role: "Speaker"
+year: 2026
+client: "DevLearn · Storyline & Rise Pro Lab"
+tag: "Conference talk · AI and learning science"
+accent: lime
+highlight: "Can't Replace"
+stack: ["DevLearn 2026", "About 100 attendees", "Mayer's principles", "Cognitive Load Theory", "Live activities"]
+summary:
+  problem: "Instructional designers now have AI tools that can build a course from a manual. Most teams use them to do the same work faster, and the hours they save fill right back up with more emails and revisions."
+  solution: "A 40-minute session that sorts design work into judgment (it changes with every learner) and assembly (it comes out the same every time). It then places all 15 of Mayer's multimedia principles on one line, from hand off to AI, to AI drafts and you sign off, to keep the judgment human."
+  outcome: "Presented to about <b>100 experienced learning developers</b> in the Storyline & Rise Pro Lab at DevLearn 2026 on Nov 3. Each attendee left with their own sorted task list and a one-week plan: <em>hand off one assembly task, and give the freed time to judgment work.</em>"
+order: -2
+featured: false
+cover: /case-studies/designs-that-matter-devlearn-2026/slide-title.png
+next: designs-that-matter-devlearn-2025
+---
+
+<ProblemBlock>
+
+My 2025 DevLearn talk gave designers a vocabulary for why a course works or doesn't. A year later the room had a new question. AI can now turn a manual into slides, write the narration, and format the steps. So what is the designer for?
+
+Most teams answer it the 2X way. They ask AI to do one task faster, one prompt and one file at a time. The time they save doesn't stay saved. In 1865 William Stanley Jevons noticed that more efficient coal engines led to more coal use, not less. Saved hours work the same way. Free up 10 of them with no plan, and they fill with more emails and more revisions.
+
+I wanted a session that answered the question with learning science, not with a list of tools.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Figure
+  src="/case-studies/designs-that-matter-devlearn-2026/slide-judgment-vs-assembly.png"
+  alt="Judgment vs. Assembly slide: judgment needs you and changes with every learner; assembly is the same every time and AI can do it"
+  caption="The sort the whole session hangs on. Judgment changes with every learner. Assembly comes out the same every time."
+  align="center"
+/>
+
+The session has three parts.
+
+**Part 1 sorts the work.** Judgment is work where the right answer depends on who's learning, like deciding whether a request needs a course or a job aid, or what new hires should practice first. Assembly comes out the same no matter who's learning, like turning a manual into slides or building quiz shells. In the first 3-minute activity, attendees listed 4 or 5 tasks from their last two weeks and labeled each one. Then they relabeled anything AI could do with good inputs, even the parts of the job they enjoy most. Most people found more assembly than they expected.
+
+**Part 2 brings in the science.** Working memory is the same size on every slide, so Cognitive Load Theory sets the limits. Mayer's principles say how to design within them. I placed all 15 principles on one line, split into three groups.
+
+<Figure
+  src="/case-studies/designs-that-matter-devlearn-2026/slide-mayer-sort.png"
+  alt="Mayer's principles sorted into three groups: hand off to AI, AI drafts and you sign off, and keep the judgment human"
+  caption="Hand off what AI can do start to finish. Check what it drafts. Keep the principles that depend on your learners."
+  align="center"
+/>
+
+- **Hand off to AI:** Personalization, Temporal Contiguity, Modality, and Redundancy. AI can apply these start to finish.
+- **AI drafts, you sign off:** Voice, Multimedia, Signaling, Coherence, Spatial Contiguity, and Pre-training. AI does the work, and a person checks it before it ships.
+- **Keep the judgment human:** Segmenting, Embodiment, Image, Generative Activity, and Immersion. The right call depends on who your learners are.
+
+We walked through six of them with examples. In the second activity, attendees wrote the checklist they would give AI for one assembly task. Writing that checklist shows the gap.
+
+<Figure
+  src="/case-studies/designs-that-matter-devlearn-2026/slide-the-gap.png"
+  alt="Slide reading: AI knows what learning looks like. You know what learning feels like."
+  caption="AI has seen millions of courses. It doesn't have a model of your learner."
+  align="center"
+/>
+
+**Part 3 shows the 10X version.** A policy renames a safety term that appears all over a course library. Which courses still use the old one? The 2X way is to open every file and search. The 10X way starts from a fact most designers don't know: a Storyline .story file is a zip file. Rename it, unzip it, and the slide text, quiz questions, and completion rules are all XML that AI reads well. That's how I built LXD Hub, a tool that reads every Storyline source file at once. On our library it found 399 courses that were out of date. I wrote the rubric it checks against, I directed how it should work, and AI wrote the code.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '~100', label: 'Attendees in the Storyline & Rise Pro Lab' },
+  { value: '15', label: "Mayer principles sorted into 3 groups" },
+  { value: '2', label: '3-minute hands-on activities' },
+]}>
+
+The session ran on Nov 3, 2026 in the Storyline & Rise Pro Lab, an 8-hour lab for experienced learning developers. Attendees did the sorting themselves, so they left with their own list instead of mine.
+
+The close was a plan for the following week rather than one more activity in the room.
+
+<Figure
+  src="/case-studies/designs-that-matter-devlearn-2026/slide-the-handoff.png"
+  alt="The Handoff slide: hand off one assembly task to AI, give the freed time to judgment work, and test both"
+  caption="The Handoff. One assembly task goes to AI, and the freed time goes to needs analysis, evaluation, or practice design."
+  align="center"
+/>
+
+The last line of the talk was the reframe I wanted designers to take back to their teams: we're not slide pushers, we're learning specialists. AI can build a course. It can't tell when a course is the wrong fix.
+
+</OutcomeBlock>
+
+<LessonsBlock>
+
+The first version of this talk ran longer, and cutting it to fit the slot forced the useful question: which parts did attendees need to do, not just hear? I kept both activities and cut slides instead. I also moved the close from a timed activity to a take-home plan, because the real test of the session happens the week after, when someone decides where their freed hours go.
+
+</LessonsBlock>
+
+<References>
+
+- Mayer, R. E. (2021). *Multimedia Learning* (3rd ed.). Cambridge University Press.
+- Sweller, J., Ayres, P., & Kalyuga, S. (2011). *Cognitive Load Theory*. Springer.
+- Jevons, W. S. (1865). *The Coal Question*. Macmillan.
+
+</References>
