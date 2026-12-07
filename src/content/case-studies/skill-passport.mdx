@@ -37,41 +37,22 @@ I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scen
 
 <DataCard
   eyebrow="From the summit"
-  title="One behavior, measured three ways"
-  caption="Leaders at the summit wrote what a leader has to say or do to show each behavior in each task. Here is one of the 27 behavior and task pairs, lightly edited for length."
+  title="Every behavior gets a skill card"
+  caption="One of the 27 behavior and task pairs leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it."
 >
-  <MeasureColumns
+  <SkillCard
     capability="Critical Thinking"
-    behavior="Makes decisions based on comprehensive data analysis"
-    columns={[
-      {
-        task: 'Current state analysis',
-        counts: [
-          'Names 2 or more data points and says how they lead to a conclusion',
-          'States a finding ("Based on X and Y, the issue is Z") instead of listing what they found',
-          'Rules out at least one other explanation with data, and says why',
-        ],
-        doesnt: 'Draws a conclusion from one data point or one person\'s statement',
-      },
-      {
-        task: 'Root cause analysis',
-        counts: [
-          'Connects 2 or more pieces of evidence to a stated diagnosis',
-          'Pulls several sources into one conclusion ("The trend data and the interview both point to X")',
-          'Rules out at least one other explanation with data, and says why',
-        ],
-        doesnt: 'Accepts the first plausible explanation without checking other evidence',
-      },
-      {
-        task: 'Action plan',
-        counts: [
-          'Frames the problem with specific data from the scenario',
-          'Explains why each action is needed by citing the evidence behind it',
-          'Defines success as a concrete target tied to the scenario\'s data',
-        ],
-        doesnt: 'Leaves success undefined, with no target or metric',
-      },
+    skill="Makes decisions based on comprehensive data analysis"
+    task="An operations manager investigates a problem on the floor, using the data and people in the scenario, and reaches a conclusion."
+    behaviors={[
+      'Names 2 or more data points and says how they lead to a conclusion',
+      'States a finding ("Based on X and Y, the issue is Z") instead of listing what they found',
+      'Rules out at least one other explanation with data, and says why',
     ]}
+    doesnt="Draws a conclusion from one data point or one person's statement"
+    proficiency="Shows the behavior on their own, in their own words, during a live scenario. Scored demonstrated or not demonstrated."
+    evidence="Exact quotes from the leader's conversation, scored by AI against this card and checked by experts in calibration."
+    tested={['Current state analysis', 'Root cause analysis', 'Action plan']}
   />
 </DataCard>
 
