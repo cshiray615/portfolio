@@ -37,18 +37,40 @@ I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scen
 
 <DataCard
   eyebrow="From the summit"
-  title="One capability, mapped to the tasks that test it"
-  caption="A slice of the behavior matrix leaders built at the summit: one of five capabilities, with each behavior marked for the standard work tasks whose scenarios have to test it."
+  title="One behavior, measured three ways"
+  caption="Leaders at the summit wrote what a leader has to say or do to show each behavior in each task. Here is one of the 27 behavior and task pairs, lightly edited for length."
 >
-  <BehaviorMatrix
+  <MeasureColumns
     capability="Critical Thinking"
-    definition="Using logic and reasoning to consider strengths and limitations of various ideas."
-    columns={['Current state analysis', 'Root cause analysis', 'Action plan']}
-    rows={[
-      { behavior: 'Makes decisions based on comprehensive data analysis', marks: [true, true, true] },
-      { behavior: 'Identifies systemic issues in department processes', marks: [true, true, true] },
-      { behavior: 'Recognizes and accounts for biases in performance metrics', marks: [true, false, true] },
-      { behavior: 'Analyzes problems considering cross-shift impacts', marks: [false, true, false] },
+    behavior="Makes decisions based on comprehensive data analysis"
+    columns={[
+      {
+        task: 'Current state analysis',
+        counts: [
+          'Names 2 or more data points and says how they lead to a conclusion',
+          'States a finding ("Based on X and Y, the issue is Z") instead of listing what they found',
+          'Rules out at least one other explanation with data, and says why',
+        ],
+        doesnt: 'Draws a conclusion from one data point or one person\'s statement',
+      },
+      {
+        task: 'Root cause analysis',
+        counts: [
+          'Connects 2 or more pieces of evidence to a stated diagnosis',
+          'Pulls several sources into one conclusion ("The trend data and the interview both point to X")',
+          'Rules out at least one other explanation with data, and says why',
+        ],
+        doesnt: 'Accepts the first plausible explanation without checking other evidence',
+      },
+      {
+        task: 'Action plan',
+        counts: [
+          'Frames the problem with specific data from the scenario',
+          'Explains why each action is needed by citing the evidence behind it',
+          'Defines success as a concrete target tied to the scenario\'s data',
+        ],
+        doesnt: 'Leaves success undefined, with no target or metric',
+      },
     ]}
   />
 </DataCard>
