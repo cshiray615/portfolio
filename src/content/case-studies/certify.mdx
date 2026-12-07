@@ -1,6 +1,6 @@
 ---
 title: "Certify."
-tagline: "An AI scenario assessment that checks what leaders do, not what they can recognize."
+tagline: "An AI scenario assessment that checks what leaders do on the job."
 role: "Lead Designer & Developer"
 year: 2026
 client: "Central Learning Solutions"
@@ -9,9 +9,9 @@ accent: vermillion
 highlight: "Certify"
 stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
-  problem: "The business wanted leadership certifications for operations managers that prove a leader can do the work. A multiple-choice exam shows whether someone can recognize the right answer. It can't show how they work through a real problem with real people."
-  solution: "An assessment platform where leaders work through realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts review the hard calls. I designed the certification and built the software, writing 670 of its 671 commits."
-  outcome: "Live for <b>94 operations leaders at 10 sites</b>. <b>85%</b> of the first 117 scored scenarios needed no expert review, at <b>$0.24</b> in AI cost per certification against a $15 target. Leaders rated it higher than the multiple-choice version on <b>9 of 10</b> survey questions."
+  problem: "A multiple-choice exam shows whether a leader can recognize the right answer. It can't show how they work a real problem with real people, and in-person observation takes an expert's time for every leader."
+  solution: "Leaders work realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts take the hard calls. I designed the certification and built the software (670 of 671 commits)."
+  outcome: "Live for <b>94 leaders at 10 sites</b>. <b>85%</b> of the first 117 scored scenarios needed no expert review, at <b>$0.24</b> in AI cost per certification against a $15 target."
 order: -3
 featured: false
 cover: /case-studies/certify/cover.jpg
@@ -21,19 +21,15 @@ next: designs-that-matter-devlearn-2026
 
 <ProblemBlock>
 
-The first certification covers L5 Continuous Improvement, the problem-solving standard work area managers run on the floor. The skills it covers are judgment calls. Does the leader check the data before drawing a conclusion? Do they bring in the people closest to the problem? Do they hold their plan when a stakeholder pushes back without a good reason?
-
-A multiple-choice exam can ask about those behaviors, but it can't watch a leader do them. In-person observation can, but it takes an expert's time for every leader, and that doesn't scale to thousands of managers.
-
-The question I set out to answer was whether AI could run a realistic scenario and score it fairly enough that experts only need to look at the hard cases.
+The first certification covers L5 Continuous Improvement, the problem-solving work area managers run on the floor. It checks judgment calls. Does the leader check the data before drawing a conclusion? Do they hold their plan when a stakeholder pushes back for no good reason? A multiple-choice exam can ask about that. It can't watch a leader do it.
 
 </ProblemBlock>
 
 <ProcessBlock>
 
-**Start with the behaviors, not the technology.** I ran a 3-day summit where 12 leaders mapped the 9 behaviors the certification checks and drafted 14 scenarios. Every rubric line names what a leader has to show, and also the plausible answer that still doesn't count, such as drawing a conclusion from one data point or one person's statement.
+I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scenarios. Each rubric line names what counts and the plausible answer that doesn't, like drawing a conclusion from one person's statement.
 
-**Build the scenario as a conversation.** A leader reads a situation, then talks it through with AI stakeholders. The stakeholders answer from the scenario's facts and push back the way real people do. Each scenario has a timer, and leaders work in their own words.
+In each scenario, a leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. An expert makes the low-confidence calls.
 
 <ProcessDiagram
   accent="vermillion"
@@ -43,46 +39,31 @@ The question I set out to answer was whether AI could run a realistic scenario a
     { num: '03', label: 'Route', desc: 'Low-confidence calls go to an expert.' },
     { num: '04', label: 'Calibrate', desc: '3 experts score without seeing the AI score.' },
   ]}
-  caption="Every score points back to what the leader actually said."
 />
 
-**Score with evidence, and send the hard calls to people.** For each behavior, the AI returns a pass or fail, a confidence score, exact quotes from the leader, and a reason tied to the rubric. When its confidence is low, an expert makes the call instead, and the expert's call sets the result.
+Before any badge is issued, 3 of 7 experts score each attempt without seeing the AI's score. Pilot leaders also take the multiple-choice version in Learn, in random order, so neither version gets the advantage of going second.
 
-**Check the AI against experts before any badge is issued.** Calibration runs on its own: 3 of 7 experts score each attempt independently, without seeing the AI's score, and the platform compares their calls with the AI's.
+I read all 64 pilot transcripts and ranked 251 findings. In one, an AI stakeholder kept steering a leader off their own plan. I traced it to example lines in the scenarios and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30.
 
-**Pilot it against the existing version.** I set up a counterbalanced pilot. Each leader takes both the AI scenario version and the multiple-choice version in Learn, with a random assignment for which comes first, so neither version gets the advantage of going second.
-
-**Read what the AI actually did.** I reviewed all 64 pilot transcripts and ranked 251 findings. One leader reported that an AI stakeholder kept steering them away from their own plan. I traced it to example lines written into the scenarios, rewrote the pushback rules so a stakeholder objects only to what the leader said, and replay-tested the fix against the live model. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30, and the fix shipped the same day.
-
-**Ask the leaders.** I ran focus groups at 3 sites and coded them into 9 themes and 62 codes, then compared what leaders said with the in-app survey results.
-
-**Make it reusable.** Certifications shouldn't need a developer. I built AI-assisted Scenario and Certification Builders with validation, an AI review, and 3 peer approvals, so a designer can create a new certification without new code.
+So the next certification doesn't need a developer, I built Scenario and Certification Builders with validation, AI review, and 3 peer approvals.
 
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
-  { value: '94', label: 'Operations leaders at 10 sites' },
-  { value: '85%', label: 'Of the first 117 scored scenarios needed no expert review' },
-  { value: '$0.24', label: 'AI cost per certification, against a $15 target' },
-  { value: '95%', label: 'Expert match on the pass or fail call (19 of 20 scenarios)' },
+  { value: '94', label: 'Leaders at 10 sites' },
+  { value: '85%', label: 'Of the first 117 scenarios needed no expert review' },
+  { value: '$0.24', label: 'AI cost per certification ($15 target)' },
+  { value: '95%', label: 'Expert match on pass or fail (19 of 20 scenarios)' },
 ]}>
 
-The platform is live for 94 operations leaders at 10 sites. Most scenarios score without a person in the loop: 85% of the first 117 needed no expert review. The AI cost per certification is $0.24, against a $15 target.
-
-As of early December 2026, the experts' independent scores match the AI's pass or fail call on 19 of 20 calibrated scenarios.
-
-Leaders rated the AI version higher than the multiple-choice version on 9 of 10 survey questions. The biggest gap was realism: 3.85 out of 5 for the scenarios, against 3.01 for multiple choice.
-
-The model is spreading past the first certification. The AI Fluency team adopted it for a Q1 2027 pilot, and the builders are set up for the next certification, L8 Continuous Improvement, now in design.
+Leaders rated the AI version higher than multiple choice on 9 of 10 survey questions. Realism had the biggest gap, 3.85 against 3.01 out of 5. The AI Fluency team adopted the model for a Q1 2027 pilot. Figures are as of early December 2026.
 
 </OutcomeBlock>
 
 <LessonsBlock>
 
-Agreement on the final call isn't the same as agreement on every behavior. Experts and the AI land on the same pass or fail for nearly every scenario, but behavior by behavior, the AI credits far fewer behaviors than experts do. A strict scorer is safer than a generous one for a certification, but it gives leaders less useful feedback, so tuning that strictness is the next piece of work.
+Experts and the AI agree on pass or fail for nearly every scenario, but behavior by behavior, the AI credits far fewer than experts do. Strict is safer for a certification and gives leaders thinner feedback. Next is tuning that strictness and adding quality levels to each behavior, so a practice mode can tell a leader they're close.
 
-The rubric shapes what feedback is possible. I built L5 CI as a clear pass or fail on each behavior, because it's a high-stakes certification. That works for certifying, and it leaves no room to tell a leader they're close. The next step is adding quality levels to each behavior, so a practice mode can coach leaders before they certify.
-
-The focus groups changed the design list more than the data did. Leaders told us that scenarios set outside their own area felt like a test on unfamiliar material, the timer felt rushed, and stepping away from the floor to test was hard. None of that shows up in a score.
+Focus groups at 3 sites turned up problems a score can't show. Scenarios outside a leader's own area felt like a test on unfamiliar material, the timer felt rushed, and stepping away from the floor was hard.
 
 </LessonsBlock>
