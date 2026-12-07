@@ -1,0 +1,89 @@
+---
+// One capability's measurable behaviors against the tasks that test them.
+// Place inside <DataCard>.
+export interface Row { behavior: string; marks: boolean[]; }
+export interface Props {
+  capability: string;
+  definition?: string;
+  columns: string[];
+  rows: Row[];
+}
+const { capability, definition, columns, rows } = Astro.props;
+---
+<div class="bm">
+  <p class="bm-cap">
+    <span class="bm-cap-name">{capability}</span>
+    {definition && <span class="bm-cap-def">{definition}</span>}
+  </p>
+  <div class="bm-scroll">
+    <table class="bm-table">
+      <thead>
+        <tr>
+          <th scope="col" class="bm-th-b">Measurable behavior</th>
+          {columns.map((c) => <th scope="col" class="bm-th-c">{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr style={`--i:${i}`}>
+            <th scope="row" class="bm-b">{r.behavior}</th>
+            {r.marks.map((m) => (
+              <td class={m ? 'bm-c bm-c--on' : 'bm-c'}>
+                {m ? <span class="bm-dot" aria-hidden="true">✓</span> : <span class="bm-dash" aria-hidden="true">·</span>}
+                <span class="bm-sr">{m ? 'Tested' : 'Not tested'}</span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .bm-cap { margin: 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+  .bm-cap-name {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--vermillion);
+  }
+  .bm-cap-def { font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+
+  .bm-scroll { overflow-x: auto; }
+  .bm-table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  .bm-table th, .bm-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    vertical-align: middle;
+  }
+  .bm-th-b, .bm-th-c {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft);
+    text-align: left;
+    border-bottom-color: color-mix(in oklab, var(--text) 22%, transparent) !important;
+  }
+  .bm-th-b { padding-left: 0 !important; }
+  .bm-th-c { text-align: center; width: 17%; line-height: 1.35; }
+  .bm-b { font-weight: 500; font-size: 14px; line-height: 1.4; color: var(--text); text-align: left; padding-left: 0 !important; }
+  .bm-c { text-align: center; }
+  .bm-dot {
+    display: inline-grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--vermillion); color: var(--bg);
+    font-size: 14px; font-weight: 700; line-height: 1;
+  }
+  .bm-dash { color: color-mix(in oklab, var(--text) 30%, transparent); font-size: 20px; }
+  .bm-sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .bm-table tbody tr {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 600ms cubic-bezier(0.32, 0.72, 0, 1), transform 600ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: calc(250ms + var(--i) * 90ms);
+    }
+    :global(.dc.is-in) .bm-table tbody tr { opacity: 1; transform: none; }
+  }
+</style>
