@@ -15,7 +15,7 @@ const category = await getEntry('hobby-categories', project.data.category);
 ---
 
 <Base
-  title={`${project.data.title} — ${category?.data.name ?? 'Hobby'} — Casey Shiray`}
+  title={`${project.data.title} · ${category?.data.name ?? 'Hobby'} · Casey Shiray`}
   description={project.data.caption}
 >
   <HobbyHero project={project} />
@@ -36,7 +36,7 @@ const category = await getEntry('hobby-categories', project.data.category);
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     margin: 40px 0 16px;
   }
   .hd-body :global(h3) {
@@ -63,12 +63,12 @@ const category = await getEntry('hobby-categories', project.data.category);
   }
   @media (hover: hover) and (pointer: fine) {
     .hd-body :global(a:hover) {
-      color: var(--vermillion);
+      color: var(--vermillion-ink);
       text-decoration-color: var(--vermillion);
     }
   }
   .hd-body :global(a:focus-visible) {
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     text-decoration-color: var(--vermillion);
   }
   .hd-body :global(ul),

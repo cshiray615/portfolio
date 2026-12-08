@@ -26,7 +26,7 @@ const prevEntry: CaseEntry | null =
   (allCases.find((c) => c.data.next === caseStudy.id) as CaseEntry | undefined) ?? null;
 ---
 
-<Base title={`${data.title} — Casey Shiray`} description={data.tagline ?? data.summary.problem}>
+<Base title={`${data.title} · Casey Shiray`} description={data.tagline ?? data.summary.problem}>
   <CaseStudyHero caseStudy={caseStudy} />
   <slot />
   <CaseNavigation prev={prevEntry} next={nextEntry} />

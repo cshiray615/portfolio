@@ -26,7 +26,7 @@ a { color: inherit; text-decoration: none; }
 }
 :is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a:hover,
 .dc-cap > a:hover {
-  color: var(--vermillion);
+  color: var(--vermillion-ink);
 }
 :is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a:focus-visible,
 .dc-cap > a:focus-visible {
@@ -67,6 +67,9 @@ html { scroll-behavior: smooth; }
   --lavender:        #C8B4D0;
   --vermillion-deep: #A8462B;
   --lime-deep:       #4A7A1A;  /* used inside the cream work card on dark surface */
+  /* Text-safe accents: dark enough for small text on cream (5:1+), bright on dark. */
+  --vermillion-on-cream: #B8401F;
+  --lime-on-cream:       #4A7317;
 }
 
 /* --- Light surface (default) --- */
@@ -80,6 +83,11 @@ html { scroll-behavior: smooth; }
   --tertiary-loud:   var(--plum);
   --tertiary-soft:   var(--lavender);
   --divider:         #1D1D1F;
+  --vermillion-ink:  var(--vermillion-on-cream);
+  --lime-ink:        var(--lime-on-cream);
+  /* accents for text inside --card-dark-bg surfaces (ink cards in light mode) */
+  --card-vermillion: var(--vermillion);
+  --card-lime:       var(--lime);
 }
 
 /* --- Dark surface --- */
@@ -93,6 +101,11 @@ html { scroll-behavior: smooth; }
   --tertiary-loud:   var(--lavender);  /* lavender promoted */
   --tertiary-soft:   var(--plum);
   --divider:         rgba(250, 243, 224, 0.18);
+  --vermillion-ink:  var(--vermillion);
+  --lime-ink:        var(--lime);
+  /* cards turn cream in dark mode, so their accent text goes dark */
+  --card-vermillion: var(--vermillion-on-cream);
+  --card-lime:       var(--lime-on-cream);
 }
 
 body {
@@ -147,7 +160,7 @@ em { font-family: var(--font-serif); font-style: italic; }
   font-weight: 700;
   letter-spacing: 0em;
   text-transform: uppercase;
-  color: var(--vermillion);
+  color: var(--vermillion-ink);
 }
 
 .eyebrow {
@@ -156,12 +169,12 @@ em { font-family: var(--font-serif); font-style: italic; }
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--vermillion-deep);
+  color: var(--vermillion-ink);
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
-[data-theme="dark"] .eyebrow { color: var(--vermillion); }
+[data-theme="dark"] .eyebrow { color: var(--vermillion-ink); }
 
 /* --- Sparkline callout: small standalone trend with a caption below --- */
 .cs-spark-callout {

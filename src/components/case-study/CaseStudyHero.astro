@@ -27,6 +27,8 @@ if (hlPhrase && hlIndex !== -1) {
 
 const quote = data.coverQuote;
 
+
+
 function highlightSplit(text: string, word?: string): string[] {
   if (!word) return [text];
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -50,7 +52,7 @@ function isHighlight(part: string, word?: string): boolean {
     </div>
 
     <h1 class="cs-h1">
-      {before}<span class={`hl hl--${data.accent} tilt-l`}>{last}</span>{after}
+      {before}<span class="title-tail"><span class={`hl hl--${data.accent} tilt-l`}>{last}</span>{after}</span>
     </h1>
 
     {data.tagline && <p class="cs-tagline">{data.tagline}</p>}
@@ -61,7 +63,26 @@ function isHighlight(part: string, word?: string): boolean {
       <div><strong>Client</strong>{data.client}</div>
     </div>
 
-    {data.cover && (
+    {data.coverVideo && (
+      <figure class="cs-cover">
+        <video
+          class="cs-cover-video"
+          controls
+          preload="metadata"
+          playsinline
+          poster={data.cover}
+          aria-label={data.coverVideoLabel ?? `${data.title.replace(/\.$/, '')} demo video`}
+        >
+          <source src={data.coverVideo} type="video/mp4" />
+          {data.coverVideoTrack && (
+            <track kind="captions" src={data.coverVideoTrack} srclang="en" label="English" default />
+          )}
+        </video>
+        {data.coverCaption && <figcaption class="cs-cover-cap">{data.coverCaption}</figcaption>}
+      </figure>
+    )}
+
+    {data.cover && !data.coverVideo && (
       <figure class={`cs-cover ${quote ? 'cs-cover--with-quote' : ''}`}>
         <button
           type="button"
@@ -111,13 +132,21 @@ function isHighlight(part: string, word?: string): boolean {
 
 <style>
   .cs-hero { padding: 80px 0 48px; }
+  /* Its own line, so it never runs into the category line below. */
   .cs-breadcrumb {
     font-family: var(--font-mono);
     font-size: 14px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     margin-bottom: 28px;
-    display: inline-flex; gap: 8px; align-items: center;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .cs-cover-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    background: #12161d;
   }
   .cs-breadcrumb a { color: var(--text-soft); }
   .cs-breadcrumb a:hover { color: var(--text); }
@@ -219,10 +248,10 @@ function isHighlight(part: string, word?: string): boolean {
     font-size: clamp(60px, 8.5vw, 120px);
     line-height: 0.55;
     margin-bottom: 0.18em;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
   }
-  .cs-cover-quote--lime .cs-cover-quote-mark { color: var(--lime); }
+  .cs-cover-quote--lime .cs-cover-quote-mark { color: var(--lime-ink); }
   .cs-cover-quote--plum .cs-cover-quote-mark { color: var(--lavender); }
 
   .cs-cover-quote-lines {
@@ -255,9 +284,9 @@ function isHighlight(part: string, word?: string): boolean {
   .cs-cover-quote-emph {
     font-weight: 800;
     font-style: inherit;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
-  .cs-cover-quote--lime .cs-cover-quote-emph { color: var(--lime); }
+  .cs-cover-quote--lime .cs-cover-quote-emph { color: var(--lime-ink); }
   .cs-cover-quote--plum .cs-cover-quote-emph { color: var(--lavender); }
 
   @media (max-width: 640px) {

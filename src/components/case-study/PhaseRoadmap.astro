@@ -56,7 +56,7 @@ const tag = { now: 'Now', next: 'Next', later: 'Later' } as const;
     border-radius: 999px;
     font-family: var(--font-mono); font-size: 11px; font-weight: 600;
     letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     background: color-mix(in oklab, var(--vermillion) 12%, transparent);
   }
   .pr-title {
@@ -96,14 +96,14 @@ const tag = { now: 'Now', next: 'Next', later: 'Later' } as const;
     color: var(--bg);
     box-shadow: 0 0 0 6px color-mix(in oklab, var(--vermillion) 20%, transparent);
   }
-  .pr-step--next .pr-node { box-shadow: inset 0 0 0 2px var(--vermillion); color: var(--vermillion); }
+  .pr-step--next .pr-node { box-shadow: inset 0 0 0 2px var(--vermillion); color: var(--vermillion-ink); }
 
   .pr-tag {
     font-family: var(--font-mono); font-size: 11px; font-weight: 600;
     letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--text-soft); margin-bottom: 6px;
   }
-  .pr-step--now .pr-tag, .pr-step--next .pr-tag { color: var(--vermillion); }
+  .pr-step--now .pr-tag, .pr-step--next .pr-tag { color: var(--vermillion-ink); }
   .pr-name { font-family: var(--font-display); font-size: 21px; line-height: 1.15; color: var(--text); margin-bottom: 6px; }
   .pr-q { font-size: 14px; line-height: 1.45; color: var(--text-soft); }
 

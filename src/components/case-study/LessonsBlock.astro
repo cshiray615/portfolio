@@ -1,10 +1,12 @@
 ---
+export interface Props { title?: string; }
+const { title = "What I'd do differently" } = Astro.props;
 ---
 
 <section class="cs-lessons">
   <div class="container">
     <aside class="lessons-callout">
-      <h2 class="lessons-label">What I'd do differently</h2>
+      <h2 class="lessons-label">{title}</h2>
       <div class="lessons-body"><slot /></div>
     </aside>
   </div>
@@ -27,7 +29,7 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     margin-bottom: 14px;
   }
 

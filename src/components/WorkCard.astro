@@ -56,7 +56,7 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
     <div class="work-head">
       <div class="work-tag">{data.tag}</div>
       <h3 class="work-title">
-        {before}<span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}
+        {before}<span class="title-tail"><span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}</span>
       </h3>
     </div>
     {thumb && (
@@ -101,7 +101,9 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 <style>
   /* One accent per card. Everything else is ink at three strengths. */
   .work-card {
-    --acc: var(--vermillion);
+    --acc: var(--card-vermillion);
+    --vermillion-ink: var(--card-vermillion);
+    --lime-ink: var(--card-lime);
     --ink: var(--card-dark-text);
     --ink-2: color-mix(in oklab, var(--card-dark-text) 72%, transparent);
     --ink-3: color-mix(in oklab, var(--card-dark-text) 52%, transparent);
@@ -119,7 +121,7 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
     padding: 40px;
     transition: transform 400ms var(--ease);
   }
-  .work-card--lime { --acc: var(--lime); }
+  .work-card--lime { --acc: var(--card-lime); }
   .work-card--plum { --acc: var(--tertiary-soft); }
 
   @media (hover: hover) and (pointer: fine) {

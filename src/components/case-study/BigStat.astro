@@ -34,13 +34,13 @@ const arrow = delta?.direction === 'up' ? '↑' : delta?.direction === 'down' ? 
 
 <style>
   .cs-stat {
-    --cs-stat-accent: var(--vermillion);
+    --cs-stat-accent: var(--vermillion-ink);
     display: inline-flex;
     flex-direction: column;
     gap: 6px;
     padding: 4px 0;
   }
-  .cs-stat--lime { --cs-stat-accent: var(--lime); }
+  .cs-stat--lime { --cs-stat-accent: var(--lime-ink); }
   .cs-stat--plum { --cs-stat-accent: var(--tertiary-loud); }
 
   .cs-stat-value {
@@ -72,8 +72,8 @@ const arrow = delta?.direction === 'up' ? '↑' : delta?.direction === 'down' ? 
     font-weight: 600;
     letter-spacing: 0.08em;
   }
-  .cs-stat-delta--up   { color: var(--lime); }
-  .cs-stat-delta--down { color: var(--vermillion); }
+  .cs-stat-delta--up   { color: var(--lime-ink); }
+  .cs-stat-delta--down { color: var(--vermillion-ink); }
   .cs-stat-delta--flat { color: var(--text-soft); }
   .cs-stat-arrow  { font-size: 14px; font-weight: 800; }
   .cs-stat-deltaLbl { color: var(--text-soft); font-weight: 500; letter-spacing: 0.04em; }
