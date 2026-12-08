@@ -27,7 +27,8 @@ import DownloadCard from '~/components/case-study/DownloadCard.astro';
 import QuoteOverlay from '~/components/case-study/QuoteOverlay.astro';
 import DataCard from '~/components/case-study/DataCard.astro';
 import TimeBlocks from '~/components/case-study/TimeBlocks.astro';
-import MeasureColumns from '~/components/case-study/MeasureColumns.astro';
+import SkillCard from '~/components/case-study/SkillCard.astro';
+import Callout from '~/components/case-study/Callout.astro';
 import DumbbellChart from '~/components/case-study/DumbbellChart.astro';
 import RingStats from '~/components/case-study/RingStats.astro';
 import PhaseRoadmap from '~/components/case-study/PhaseRoadmap.astro';
@@ -42,5 +43,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, MeasureColumns, DumbbellChart, RingStats, PhaseRoadmap }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap }} />
 </CaseStudy>

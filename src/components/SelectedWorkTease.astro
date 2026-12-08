@@ -26,7 +26,7 @@ const display = featured.length >= 3 ? featured : all.sort(byYearDesc).slice(0, 
       A few projects that turned <strong>"we need training"</strong> into something the business (and the learner) actually wanted.
     </p>
     <div class="work-list">
-      {display.map((cs) => <WorkCard caseStudy={cs} />)}
+      {display.map((cs, i) => <WorkCard caseStudy={cs} index={i} />)}
     </div>
     <a class="see-all" href="/work">See all work samples →</a>
   </div>

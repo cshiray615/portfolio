@@ -20,6 +20,8 @@ const caseStudies = defineCollection({
       solution: z.string(),
       outcome: z.string(),
     }),
+    // Up to 3 headline numbers shown large on the work card, above the problem.
+    results: z.array(z.object({ value: z.string(), label: z.string() })).max(3).optional(),
     order: z.number(),
     featured: z.boolean().default(false),
     cover: z.string().optional(),
@@ -31,6 +33,15 @@ const caseStudies = defineCollection({
       highlight: z.string().optional(),
     }).optional(),
     next: z.string().optional(),
+    // Image on the work card. Falls back to `cover`. Use it when the page has
+    // no cover, or when a chart or screenshot reads better at card size.
+    thumb: z.string().optional(),
+    thumbAlt: z.string().optional(),
+    thumbFit: z.enum(['cover', 'contain']).default('cover'),
+  }).refine((d) => Boolean(d.thumb ?? d.cover), {
+    // Rule: every work sample shows an image, graphic, or chart on its card.
+    message: 'Every case study needs an image for its work card. Set `thumb` or `cover`.',
+    path: ['thumb'],
   }),
 });
 

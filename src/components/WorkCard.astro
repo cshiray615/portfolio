@@ -3,9 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
+  // Position in the list. Odd positions put the image on the right, so the
+  // image alternates sides down the page. The Work Samples search re-sets
+  // this as cards are filtered.
+  index?: number;
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, index = 0 } = Astro.props;
 const { data, id } = caseStudy;
 const href = `/work/${id}`;
 
@@ -34,119 +38,258 @@ const searchText = [
   data.stack.join(' '),
   stripHtml(data.summary.problem),
   stripHtml(data.summary.outcome),
+  ...(data.results ?? []).map((r) => `${r.value} ${r.label}`),
 ].join(' ').toLowerCase();
+const results = data.results ?? [];
+const thumb = data.thumb ?? data.cover;
+const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 ---
 
-<a class={`work-card work-card--${data.accent}`} href={href} data-work-card data-search={searchText}>
-  <div class="work-meta">
-    <div class="work-tag">{data.tag}</div>
-    <h3 class="work-title">
-      {before}<span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}
-    </h3>
-    <div class="work-stack">
-      {data.stack.map((s) => <span class="chip">{s}</span>)}
+<a
+  class={`work-card work-card--${data.accent}`}
+  href={href}
+  data-work-card
+  data-search={searchText}
+  data-flip={index % 2 === 1 ? '' : undefined}
+>
+  <div class="work-side">
+    <div class="work-head">
+      <div class="work-tag">{data.tag}</div>
+      <h3 class="work-title">
+        {before}<span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}
+      </h3>
     </div>
+    {thumb && (
+      <div class={`work-thumb work-thumb--${data.thumbFit}`}>
+        <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+      </div>
+    )}
   </div>
-  <div class="work-body">
-    <div class="row row--prob">
-      <span class="label label--prob">Problem</span>
-      <span class="txt" set:html={data.summary.problem} />
+
+  <div class="work-text">
+    {results.length > 0 && (
+      <dl class="work-results" style={`--n:${results.length}`}>
+        {results.map((r) => (
+          <div class="work-result">
+            <dt class="work-result-val">{r.value}</dt>
+            <dd class="work-result-lbl">{r.label}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <div class="work-story">
+      <div class="work-row">
+        <span class="work-label">Problem</span>
+        <p class="work-txt work-txt--prob" set:html={data.summary.problem} />
+      </div>
+      <div class="work-row">
+        <span class="work-label">Outcome</span>
+        <p class="work-txt" set:html={data.summary.outcome} />
+      </div>
     </div>
-    <div class="row row--out">
-      <span class="label label--out">Outcome</span>
-      <span class="txt" set:html={data.summary.outcome} />
+
+    <div class="work-foot">
+      <div class="work-stack">
+        {data.stack.map((s) => <span class="chip">{s}</span>)}
+      </div>
+      <span class="work-link">Read the case study <span aria-hidden="true">→</span></span>
     </div>
-    <span class="work-link">Read the case study →</span>
   </div>
 </a>
 
 <style>
+  /* One accent per card. Everything else is ink at three strengths. */
   .work-card {
+    --acc: var(--vermillion);
+    --ink: var(--card-dark-text);
+    --ink-2: color-mix(in oklab, var(--card-dark-text) 72%, transparent);
+    --ink-3: color-mix(in oklab, var(--card-dark-text) 52%, transparent);
+    --rule: color-mix(in oklab, var(--card-dark-text) 14%, transparent);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: 'media text';
+    column-gap: 48px;
+    align-items: stretch;
     background: var(--card-dark-bg);
-    color: var(--card-dark-text);
-    border-radius: 18px;
-    padding: 36px;
-    transition: transform var(--dur-base) var(--ease-out);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 40px;
+    transition: transform 400ms var(--ease);
   }
+  .work-card--lime { --acc: var(--lime); }
+  .work-card--plum { --acc: var(--tertiary-soft); }
+
   @media (hover: hover) and (pointer: fine) {
     .work-card:hover { transform: translateY(-3px); }
   }
   .work-card:focus-visible { transform: translateY(-3px); }
-  .work-card:active { transform: translateY(-1px) scale(0.99); }
-  @media (max-width: 1024px) {
-    .work-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  .work-card:active { transform: translateY(-1px) scale(0.995); }
+
+  /* Every other card puts the image on the right. */
+  .work-card[data-flip] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'text media';
   }
 
-  .work-meta { display: flex; flex-direction: column; gap: 12px; }
+  /* ---- Image side: title on top, image pinned to the bottom edge ---- */
+  .work-side {
+    grid-area: media;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .work-head { display: flex; flex-direction: column; gap: 14px; }
   .work-tag {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--ink-3);
   }
-  .work-card--lime .work-tag       { color: var(--lime); }
-  .work-card--plum .work-tag       { color: var(--tertiary-soft); }
-
   .work-title {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(28px, 3.4vw, 42px);
-    line-height: 1;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.05;
     letter-spacing: -0.015em;
     text-transform: uppercase;
-    color: var(--card-dark-text);
+    color: var(--ink);
+    text-wrap: balance;
   }
-  .work-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .work-thumb {
+    margin-top: auto;
+    min-width: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .work-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 600ms var(--ease);
+  }
+  .work-thumb--contain img {
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    background: #fef6e4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover .work-thumb img { transform: scale(1.02); }
+  }
+
+  /* ---- Text side: numbers, story, then tags and link on the bottom edge ---- */
+  .work-text {
+    grid-area: text;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .work-results {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .work-result { margin: 0; min-width: 0; }
+  .work-result-val {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--acc);
+    margin-bottom: 10px;
+  }
+  .work-result-lbl {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .work-story { display: flex; flex-direction: column; gap: 18px; }
+  .work-row { display: flex; flex-direction: column; gap: 6px; }
+  .work-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .work-txt {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+  .work-txt--prob { color: var(--ink-2); }
+  .work-txt :global(b) { color: var(--ink); font-weight: 700; }
+
+  .work-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .work-stack { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 3px;
-    border: 1px solid color-mix(in oklab, var(--card-dark-text) 30%, transparent);
-    color: color-mix(in oklab, var(--card-dark-text) 70%, transparent);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    color: var(--ink-2);
   }
-
-  .work-body { display: flex; flex-direction: column; gap: 16px; }
-  .row { display: flex; gap: 14px; align-items: flex-start; }
-  .label {
-    flex: 0 0 80px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    padding-top: 2px;
-  }
-  .label--prob { color: var(--vermillion); }
-  .label--out  { color: var(--tertiary-soft); }
-  .txt {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--card-dark-text);
-    flex: 1;
-  }
-  .row--prob .txt { color: color-mix(in oklab, var(--card-dark-text) 70%, transparent); }
-  .row--out :global(b) { color: var(--tertiary-soft); font-weight: 700; }
   .work-link {
-    margin-top: auto;
-    padding-top: 16px;
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--acc);
   }
-  .work-card--lime .work-link { color: var(--lime); }
-  .work-card--plum .work-link { color: var(--tertiary-soft); }
-  /* .hl--plum keeps its global plum+cream coloring on the ink/cream card surface — no override needed. */
+  .work-link span { display: inline-block; transition: transform 400ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover .work-link span { transform: translateX(4px); }
+  }
+
+  @media (max-width: 1024px) {
+    .work-card,
+    .work-card[data-flip] {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'media' 'text';
+      row-gap: 28px;
+      padding: 28px;
+    }
+    .work-thumb { margin-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .work-card, .work-card[data-flip] { padding: 22px; }
+    .work-results { grid-template-columns: 1fr 1fr; gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-card, .work-thumb img, .work-link span { transition: none; }
+  }
 </style>

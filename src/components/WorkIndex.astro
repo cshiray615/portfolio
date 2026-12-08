@@ -54,7 +54,7 @@ const total = all.length;
     </div>
 
     <div class="work-list" data-work-list>
-      {all.map((cs) => <WorkCard caseStudy={cs} />)}
+      {all.map((cs, i) => <WorkCard caseStudy={cs} index={i} />)}
     </div>
 
     <p class="work-empty" data-work-empty hidden>
@@ -258,6 +258,8 @@ const total = all.length;
       const match = q === '' || haystack.includes(q);
       // Use inline style because .work-card has display: grid which overrides [hidden]
       card.style.display = match ? '' : 'none';
+      // Keep the image alternating sides across the cards still showing.
+      if (match) card.toggleAttribute('data-flip', visible % 2 === 1);
       if (match) visible++;
     });
     if (count) count.textContent = String(visible);
