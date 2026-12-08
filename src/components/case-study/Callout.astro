@@ -5,14 +5,16 @@
 //                     measures); the slot holds an optional source line.
 // variant="solution"  the answer to the problem. The slot holds 1 to 3
 //                     sentences, set larger than body text.
+// variant="win"       the headline result. Pass one stat; its value is set
+//                     very large in the accent color. The slot holds context.
 export interface Stat { value: string; label: string; }
 export interface Props {
-  variant?: 'fact' | 'solution';
+  variant?: 'fact' | 'solution' | 'win';
   eyebrow?: string;
   stats?: Stat[];
 }
 const { variant = 'fact', eyebrow, stats } = Astro.props;
-const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : 'The cost');
+const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : variant === 'win' ? 'Headline result' : 'The cost');
 ---
 <aside class={`co co--${variant}`} data-co>
   <span class="co-eyebrow">{tag}</span>
@@ -103,6 +105,26 @@ const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : 'The cost');
   .co--solution .co-body :global(p + p) { margin-top: 12px; }
   .co--solution .co-body :global(strong) { color: var(--text); font-weight: 700; }
 
+  /* --- win: the headline number, set very large on a filled panel --- */
+  .co--win {
+    padding: 30px 32px 30px;
+    border-radius: 22px;
+    background: color-mix(in oklab, var(--vermillion) 10%, var(--bg));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vermillion) 28%, transparent);
+  }
+  :global([data-theme='dark']) .co--win {
+    background: color-mix(in oklab, var(--vermillion) 12%, var(--surf));
+  }
+  .co--win .co-val {
+    font-size: clamp(72px, 12vw, 128px);
+    font-weight: 900;
+    color: var(--vermillion);
+    margin-bottom: 12px;
+  }
+  .co--win .co-lbl { font-size: clamp(17px, 1.9vw, 20px); color: var(--text); max-width: 40ch; }
+  .co--win .co-body { margin-top: 18px; font-size: 15px; line-height: 1.55; color: var(--text-soft); max-width: 58ch; }
+  .co--win .co-body:empty { display: none; }
+
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .co { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--co-ease), transform 800ms var(--co-ease); }
     .co.is-in { opacity: 1; transform: none; }
@@ -114,6 +136,6 @@ const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : 'The cost');
   @media (max-width: 640px) {
     .co--fact { padding-left: 18px; }
     .co-stats { grid-template-columns: 1fr; gap: 20px; }
-    .co--solution { padding: 22px 20px 24px; border-radius: 18px; }
+    .co--solution, .co--win { padding: 22px 20px 24px; border-radius: 18px; }
   }
 </style>

@@ -11,7 +11,7 @@ stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
   problem: "In-person observation checklists cost up to 220 minutes of a manager's time per new leader, and they barely sort anyone. In one month, 1,532 of them had a 99.9% pass rate."
   solution: "Leaders work realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the hard calls. I designed the certification and built the software (670 of 671 commits)."
-  outcome: "Live for <b>99 leaders at 15 sites</b> in 6 business lines. <b>83%</b> of 121 scored scenarios needed no expert review, at <b>$0.24</b> in AI cost per certification against a $15 target."
+  outcome: "<b>$0.24</b> in AI cost per certification, against a $15 target. Live for <b>99 leaders at 15 sites</b> in 6 business lines, and <b>83%</b> of 121 scored scenarios needed no expert review."
 order: -3
 featured: false
 cover: /case-studies/skill-passport/cover.jpg
@@ -28,7 +28,7 @@ Healthcare and operations teams often sign off new people with observation check
   { value: '255 to 510 hrs', label: 'Of manager time spent watching 1,532 in-person checklist tasks in one month' },
 ]} />
 
-All that time buys very little signal. That same month, 99.9% of checks passed, and a pass rate that high can't separate leaders who are ready from leaders who need help. Completion swings with manager availability, and the network's own plan names the inconsistency in how assessors interpret the bar.
+All that time buys very little signal. That same month, the 1,532 checks had a 99.9% pass rate. A pass rate that high can't separate leaders who are ready from those who need more support. Completion swings with manager availability, and the network's own plan names the inconsistency in how assessors interpret the bar.
 
 The results don't travel either. In focus groups at 3 sites, leaders said promotions and transfers depend on who already knows them: one manager's view, a rating, and word of mouth. 4 of 9 said their skills didn't follow them when they moved to a new site.
 
@@ -42,21 +42,21 @@ Skill Passport replaces most in-person observation checklists with AI-scored sce
 
 </Callout>
 
-I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. The leaders named 9 behaviors for each, 27 in all, and drafted 14 scenarios to test them.
+I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. We created 27 measurable behaviors and 14 scenarios to test them.
 
 <DataCard
   eyebrow="From the summit"
   title="Every behavior gets a skill card"
-  caption="One of the 27 behaviors leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it."
+  caption="One of the 27 behaviors from the summit, lightly edited for length. The quoted lines are made-up examples of what a leader would say. The card format follows Algasova (2026): name a narrow skill, the task it shows up in, and the evidence that proves it."
 >
   <SkillCard
     capability="Critical Thinking"
     skill="Makes decisions based on comprehensive data analysis"
     task="An operations manager investigates a problem on the floor, using the data and people in the scenario, and reaches a conclusion."
     behaviors={[
-      'Names 2 or more data points and says how they lead to a conclusion',
-      'States a finding ("Based on X and Y, the issue is Z") instead of listing what they found',
-      'Rules out at least one other explanation with data, and says why',
+      'Quotes at least 2 specific numbers before naming a cause: "Pick rate dropped 12% on second shift, and sorter jams doubled the same week."',
+      'Says the cause out loud and ties it to those numbers: "Both point to the sorter, so that\'s where the problem is."',
+      'Checks one other likely cause and says what ruled it out: "Staffing was at plan all week, so it isn\'t a labor gap."',
     ]}
     proficiency="Shows the behavior on their own, in their own words, during a live scenario. Scored demonstrated or not demonstrated."
     evidence="Exact quotes from the leader's conversation, scored by AI against this card and checked by experts in calibration."
@@ -89,10 +89,17 @@ So the next certification doesn't need a developer, I built Scenario and Certifi
 
 </ProcessBlock>
 
-<OutcomeBlock metrics={[
-  { value: '99', label: 'Leaders at 15 sites in 6 business lines' },
-  { value: '$0.24', label: 'AI cost per certification ($15 target)' },
+<OutcomeBlock>
+
+<Callout variant="win" stats={[
+  { value: '$0.24', label: 'In AI cost to score a full certification, against a $15 target' },
 ]}>
+
+That covers every AI call across all 9 scenarios, at billed rates. Outside assessment vendors charge $50 to $200 per assessment.
+
+</Callout>
+
+Skill Passport is live for 99 leaders at 15 sites in 6 business lines.
 
 <DataCard
   eyebrow="Scoring"
@@ -108,12 +115,12 @@ So the next certification doesn't need a developer, I built Scenario and Certifi
 
 <DataCard
   eyebrow="Expert time"
-  title="About 8 minutes of expert time per leader, instead of 1 to nearly 4 hours"
-  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026)."
+  title="About $7 of expert time per leader, instead of $53 to $196 of manager time"
+  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Dollars use $53.34 an hour, salary and benefits for one operations leader, for both managers and experts."
 >
   <TimeBlocks rows={[
-    { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', accent: 'muted' },
-    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', low: 8, display: 'About 8 min', accent: 'vermillion' },
+    { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', sub: '$53 to $196', accent: 'muted' },
+    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', low: 8, display: 'About 8 min', sub: 'About $7', accent: 'vermillion' },
   ]} />
 </DataCard>
 
@@ -161,3 +168,9 @@ Experts agree with the AI's pass or fail on 78% of scenarios, and when they spli
 Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
 
 </LessonsBlock>
+
+<References>
+
+- Algasova, I. (2026, November 4). *Making impact visible: Skills as a shared language* [Conference session 113]. DevLearn 2026 Conference & Expo, Las Vegas, NV, United States. [Session page](https://devlearn.com/learning-technology-conference-overview/session-details/134ad821-b195-407f-b0ca-43355b28dcf5/)
+
+</References>

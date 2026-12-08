@@ -9,6 +9,7 @@ export interface Row {
   low: number;                   // minutes, solid blocks
   high?: number;                 // minutes, outlined blocks after `low`
   display: string;               // e.g. "1 to 3.7 hours"
+  sub?: string;                  // optional second value under `display`, e.g. a dollar cost
   accent?: 'vermillion' | 'muted';
 }
 export interface Props {
@@ -33,9 +34,12 @@ const blocks = (r: Row) =>
           <span class="tb-name">{r.label}</span>
           {r.note && <span class="tb-note">{r.note}</span>}
         </div>
-        <span class="tb-val">{r.display}</span>
+        <span class="tb-vals">
+          <span class="tb-val">{r.display}</span>
+          {r.sub && <span class="tb-sub">{r.sub}</span>}
+        </span>
       </div>
-      <div class="tb-grid" role="img" aria-label={`${r.label}: ${r.display}`}>
+      <div class="tb-grid" role="img" aria-label={`${r.label}: ${r.display}${r.sub ? `, ${r.sub}` : ''}`}>
         {blocks(r).map((b, i) => (
           <span class={`tb-b tb-b--${b.kind}`} style={`--i:${i + ri * 4};--f:${b.fill}`}></span>
         ))}
@@ -65,6 +69,11 @@ const blocks = (r: Row) =>
     white-space: nowrap; color: var(--c);
   }
   .tb-row--muted .tb-val { color: var(--text); }
+  .tb-vals { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .tb-sub {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.04em; white-space: nowrap; color: var(--text-soft);
+  }
 
   .tb-grid {
     display: grid;
