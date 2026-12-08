@@ -52,17 +52,21 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
   data-search={searchText}
   data-flip={index % 2 === 1 ? '' : undefined}
 >
-  {thumb && (
-    <div class={`work-thumb work-thumb--${data.thumbFit}`}>
-      <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+  <div class="work-side">
+    <div class="work-head">
+      <div class="work-tag">{data.tag}</div>
+      <h3 class="work-title">
+        {before}<span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}
+      </h3>
     </div>
-  )}
+    {thumb && (
+      <div class={`work-thumb work-thumb--${data.thumbFit}`}>
+        <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+      </div>
+    )}
+  </div>
   <div class="work-text">
   <div class="work-meta">
-    <div class="work-tag">{data.tag}</div>
-    <h3 class="work-title">
-      {before}<span class={`hl hl--${data.accent} tilt-l`}>{match}</span>{after}
-    </h3>
     <div class="work-stack">
       {data.stack.map((s) => <span class="chip">{s}</span>)}
     </div>
@@ -148,9 +152,15 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
   .work-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
   /* Card image: a photo, screenshot, or chart from the case study. */
-  .work-thumb {
+  .work-side {
     grid-area: media;
-    align-self: center;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .work-head { display: flex; flex-direction: column; gap: 12px; }
+  .work-thumb {
     min-width: 0;
     border-radius: 12px;
     overflow: hidden;
