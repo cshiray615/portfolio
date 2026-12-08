@@ -1,0 +1,108 @@
+---
+title: "A Sprint Cadence That Stuck."
+tagline: "Scrum training and light, well-run sprint events for an L&D team juggling several programs on one board."
+role: "Course Designer & Sprint Facilitator"
+year: 2026
+client: "Central Learning Solutions"
+tag: "Team operations · Scrum · Change management"
+accent: lime
+highlight: "Stuck"
+stack: ["Articulate 360", "Asana", "Scrum"]
+summary:
+  problem: "An 11-person learning team ran several programs from one sprint board with no shared grounding in Scrum, so planning, retros, and status updates were drifting toward ad hoc."
+  solution: "I built a Scrum course for the team, then ran every sprint event myself. I kept each one light, added a Sprint Review when the retro showed nobody was looking at finished work, and built the tooling that made it cheap to run."
+  outcome: "The team now plans, reviews, and holds a retro every sprint. My manager called the training \"a very helpful baseline for us all\" and turned my Sprint Review guide into an AI agent skill the team uses."
+results:
+  - { value: "19", label: "Sprint planning sessions run" }
+  - { value: "21", label: "Retrospectives run" }
+  - { value: "7", label: "Sprint Reviews since the first in September" }
+order: -0.5
+featured: false
+next: tamrack-evaluation
+thumb: /case-studies/team-sprint-cadence/card-chart.png
+thumbAlt: "Bar chart of sprint events run from May 29 to October 2026: 19 planning sessions, 21 retrospectives, 7 Sprint Reviews"
+thumbFit: contain
+---
+
+<ProblemBlock>
+
+Our team runs several programs from one sprint board, including an AI-scored certification, an AI fluency program, and a two-day AI leadership sprint. Ten or eleven people join each sprint meeting. In March 2026 we had no shared grounding in Scrum. With that many programs on one board and no common vocabulary, planning, retros, and status updates were at risk of turning ad hoc.
+
+The calendar made it harder. Our sprint meetings fall on Mondays and Fridays, the days people most often take off.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+I taught the team Scrum first, then ran every sprint event myself and kept each one as light as it could be. When the retro showed what was missing, I added a new event, and I built tools so the cadence cost the team almost nothing to keep up.
+
+</Callout>
+
+I built a Scrum intro course in Articulate 360 and ran it as a half-day session on March 6. It gave the team shared terms, like Definition of Done, backlog, and the purpose of each event, before I asked anyone to change how they worked.
+
+I took over running the sprint events on May 29. My biggest question was whether a team spread across several programs would accept a regular cadence at all. I kept every event small. Planning covers priorities, dependencies, and capacity: each person states their Definition of Done for the sprint, names any blockers, and checks their estimated hours. The retro board lives in Asana, and people fill it in before the meeting, so the meeting is spent on discussion.
+
+<DataCard
+  eyebrow="The cadence"
+  title="Four events, each with one job"
+>
+  <ProcessDiagram
+    accent="lime"
+    steps={[
+      { num: '01', label: 'Plan', desc: 'Priorities, dependencies, and capacity. Each person states a Definition of Done.' },
+      { num: '02', label: 'Log', desc: 'A daily log of hours and outcomes feeds capacity and the review.' },
+      { num: '03', label: 'Review', desc: 'Short demos of finished work, then what comes next.' },
+      { num: '04', label: 'Retro', desc: 'Filled in before the meeting, so the time goes to discussion.' },
+    ]}
+  />
+</DataCard>
+
+The retro showed what the team was missing: a time to look at finished work. In September I added a Sprint Review, built as a working session where people show what they finished. Each person gets 2 to 3 minutes against their Definition of Done, with a live demo when there's something to show. Then my manager, as product owner, leads the conversation about what to reprioritize. I left outside stakeholders out on purpose, because the scope of our sprint work didn't warrant them.
+
+I also wrote down the habits that break a review, and I added them to the course:
+
+- Reading a task list person by person, with no tie to the sprint goal
+- Showing only polished work and quietly skipping what's unfinished
+- Sneaking in work that wasn't in the sprint and calling it a good sprint
+- One demo running 15 minutes through every edge case
+- Ending without the "what's next" conversation
+- Answering feedback with justifications instead of writing it down
+
+Attendance was the last problem. Instead of cancelling meetings when people were out, I offered to review their retro and review items for them on the call. The cadence didn't depend on everyone being in the room.
+
+To make all of this cheap to run, I built an Asana status tool and a meeting audit tool for retros in July, and I set the sprint naming convention. Each sprint gets a name, like "Rubidium Rudbeckia", with a one-line forecast in the team channel. In October I built a Q3 hours dashboard from 335 logged days across 7 people, with planned against actual hours from Asana. It showed my manager where the team's time went from July 1 to September 30.
+
+</ProcessBlock>
+
+<OutcomeBlock>
+
+<DataCard
+  eyebrow="Events run"
+  title="47 sprint events in five months"
+  caption="Sprint events I organized from May 29 to October 2026. Sprint Reviews started September 18."
+  accent="lime"
+>
+  <BarChart
+    accent="lime"
+    max={24}
+    data={[
+      { label: 'Planning', value: 19 },
+      { label: 'Retros', value: 21 },
+      { label: 'Reviews', value: 7 },
+    ]}
+  />
+</DataCard>
+
+A team that started the year with no shared Scrum vocabulary now plans, reviews, and holds a retro every sprint. My manager called the training "a very helpful baseline for us all," and turned my Sprint Review guide into an AI agent skill for the team. After the first review, one teammate's retro card read "The new Sprint showcase. Thanks Casey!"
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+The team accepted the cadence because each event stayed small and had one job. The Sprint Review came from the team's own retro, not from the Scrum guide, so it had a reason to exist before the first meeting.
+
+Leaving stakeholders out of the Sprint Review fit our work this year. As more of our programs reach outside teams, the review should start inviting the people who use what we build.
+
+</LessonsBlock>

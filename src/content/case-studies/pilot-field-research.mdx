@@ -1,0 +1,108 @@
+---
+title: "What the Scores Couldn't Show."
+tagline: "Focus groups, a 62-code codebook, and a read of every live AI conversation, run on the Skill Passport pilot."
+role: "Research Lead"
+year: 2026
+client: "Central Learning Solutions"
+tag: "Qualitative research · Program evaluation · Focus groups"
+accent: plum
+highlight: "Couldn't Show"
+stack: ["Focus groups", "Thematic coding", "Triangulation", "Excel"]
+summary:
+  problem: "The Skill Passport pilot had scores and survey ratings, but they couldn't say why leaders rated the scenarios as unrealistic, or whether the AI behaved well in every live conversation."
+  solution: "I built an interview kit, trained the visit team, ran focus groups at 3 sites, coded every answer with a 62-code codebook, and read all 64 live AI conversations. Then I compared the findings with the surveys and scores."
+  outcome: "Three sources pointed to the same cause: scenarios from parts of the operation the leader had never worked in. The research also led to a same-day fix for the AI's pushback."
+results:
+  - { value: "5 of 9", label: "Leaders got scenarios from an area they'd never worked in" }
+  - { value: "19 → 0", label: "Off-plan AI pushbacks in 30 replays, after the fix" }
+  - { value: "62", label: "Codes in a 9-theme codebook" }
+order: -2.4
+featured: false
+next: skill-passport
+thumb: /case-studies/pilot-field-research/card-chart.png
+thumbAlt: "Bar chart of what leaders raised without a prompt: felt like real work 6 of 9, tasks added little value 6, scenario outside my area 5, skills don't travel 4, AI conversation stalled 3"
+thumbFit: contain
+---
+
+<ProblemBlock>
+
+[Skill Passport](/work/skill-passport/) is an AI-scored certification for operations managers. By November 2026 the pilot had plenty of numbers: scores, expert agreement, and survey ratings after every exam. Leaders rated the scenarios low on realism, and the numbers couldn't say why.
+
+Three questions needed answers before the next round of fixes. Were the scenarios measuring skill, or how well a leader knew an unfamiliar part of the building? How did the AI behave across every live conversation, not just the ones someone complained about? And would leaders want a badge like this at all?
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+I went to the leaders and read every transcript. Focus groups at 3 sites gave the reasons behind the ratings, a codebook made those reasons countable, and a read of all 64 live AI conversations showed how the AI actually behaved.
+
+</Callout>
+
+The visit team was the program team, which is the biggest risk in this kind of research. Leaders soften their answers for the people who built the thing. I wrote a 21-slide interviewer briefing on why leaders hold back the real answer: power, wanting to please, agreeing with the room, and a moderator who built the product. It covered how to ask without leading, to wait after a question, and never to mention that we built it. It ended with five "What do you say?" practice rounds. I also built the interview guide, a facilitator quick guide, and note-taking pages for each session.
+
+We ran focus groups with 9 leaders at 3 sites from November 17 to 19, 2026. Leaders rated their own tasks on paper before anyone spoke, so the first answers in the room weren't shaped by ours.
+
+I transcribed all three sessions and coded every answer against a codebook of 9 themes and 62 codes. Each coded answer also got a moderator-effect flag that marked whether a moderator had suggested it. A finding counted as strong only when leaders raised it without a prompt at more than one site.
+
+<DataCard
+  eyebrow="What leaders raised"
+  title="Most problems came up without a prompt"
+  caption="Leaders who raised each finding at least once with no moderator suggestion, out of 9 leaders at 3 sites, November 17 to 19, 2026. One coder. A second coder hasn't checked the coding yet."
+  accent="plum"
+>
+  <BarChart
+    accent="plum"
+    max={9}
+    data={[
+      { label: 'Felt like real work', value: 6 },
+      { label: 'Tasks added little value', value: 6 },
+      { label: 'Outside my area', value: 5, accent: 'vermillion' },
+      { label: "Skills don't travel", value: 4 },
+      { label: 'AI conversation stalled', value: 3, accent: 'vermillion' },
+    ]}
+  />
+</DataCard>
+
+I audited the moderators too, myself included. Our guide set a target of about 20% of the words in the room coming from the team. The first two sessions ran at 30% and 33%, with too many closed and leading questions. For the third, the team read the idea statement as written, held the program overview until the recording stopped, and asked the open questions word for word. Team talk fell to 22%, and the session ran 5 minutes over plan instead of 22.
+
+<DataCard
+  eyebrow="Moderator audit"
+  title="The third session got the team closest to listening"
+  caption="Share of transcript words spoken by the moderators and note-taker, by session, up to the end of the closing questions. The guide's target was about 20%."
+  accent="plum"
+>
+  <BarChart
+    max={40}
+    data={[
+      { label: 'Session 1', value: 30, suffix: '%', accent: 'muted' },
+      { label: 'Session 2', value: 33, suffix: '%', accent: 'muted' },
+      { label: 'Session 3', value: 22, suffix: '%', accent: 'plum' },
+    ]}
+  />
+</DataCard>
+
+Then I put the focus groups next to everything else: the exam surveys, 157 quotes from open-ended survey answers, and the scores. Three sources pointed to the same cause. 5 of 9 focus group leaders, plus open-ended answers from both exam formats, said the scenarios read like work from a different part of the operation, and the realism ratings were low. A second pattern matched too. On the exam where the AI asks the questions, 8 or 9 of 10 leaders agreed the instructions were clear. On the two exams where the leader has to ask the AI for data, 2 of 11 did. That's the same stall leaders described in the room.
+
+I also read all 64 live AI conversations and ranked 251 findings. One leader reported the AI pushing a plan they hadn't proposed. I replayed the 10 known cases 3 times each, traced the problem to example lines in the scenario files, and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30, and repeated questions fell to 0 of 43.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '9', label: 'Leaders in focus groups at 3 sites' },
+  { value: '64', label: 'Live AI conversations read, 251 findings ranked' },
+  { value: '0 of 43', label: 'Repeated questions after the fix' },
+]}>
+
+The pilot team now has a concrete change to make: assign scenarios that match the leader's part of the operation. The open question about investigation exams has a specific cause to test, and the pushback fix is live. Leaders' requests for hints and a practice round are part of the case for [Practice Run](/work/practice-run/).
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+Auditing the moderators changed the research more than any other step. Counting our own words showed how much the team was steering, and the fixes for the third session were small: read the script as written, and hold the overview until the end.
+
+The counts aren't ready for stakeholders yet. One person coded everything, so a second coder needs to check it first. One session used a different rating scale, so its ratings can't be averaged with the others. The third site still added a new code, so we haven't reached the point where a new site adds nothing. Next is the same script at every remaining site, and sites from business lines we haven't visited.
+
+</LessonsBlock>
