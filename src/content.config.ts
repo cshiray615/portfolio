@@ -20,6 +20,8 @@ const caseStudies = defineCollection({
       solution: z.string(),
       outcome: z.string(),
     }),
+    // Up to 3 headline numbers shown large on the work card, above the problem.
+    results: z.array(z.object({ value: z.string(), label: z.string() })).max(3).optional(),
     order: z.number(),
     featured: z.boolean().default(false),
     cover: z.string().optional(),

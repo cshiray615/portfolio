@@ -34,7 +34,9 @@ const searchText = [
   data.stack.join(' '),
   stripHtml(data.summary.problem),
   stripHtml(data.summary.outcome),
+  ...(data.results ?? []).map((r) => `${r.value} ${r.label}`),
 ].join(' ').toLowerCase();
+const results = data.results ?? [];
 ---
 
 <a class={`work-card work-card--${data.accent}`} href={href} data-work-card data-search={searchText}>
@@ -48,6 +50,16 @@ const searchText = [
     </div>
   </div>
   <div class="work-body">
+    {results.length > 0 && (
+      <dl class="work-results" style={`--n:${results.length}`}>
+        {results.map((r) => (
+          <div class="work-result">
+            <dt class="work-result-val">{r.value}</dt>
+            <dd class="work-result-lbl">{r.label}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
     <div class="row row--prob">
       <span class="label label--prob">Problem</span>
       <span class="txt" set:html={data.summary.problem} />
@@ -115,6 +127,39 @@ const searchText = [
   }
 
   .work-body { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Headline results: the hook, set large in the card's accent color. */
+  .work-results {
+    --rc: var(--vermillion);
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 0 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid color-mix(in oklab, var(--card-dark-text) 16%, transparent);
+  }
+  .work-card--lime .work-results { --rc: var(--lime); }
+  .work-card--plum .work-results { --rc: var(--tertiary-soft); }
+  .work-result { margin: 0; min-width: 0; }
+  .work-result-val {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--rc);
+    margin-bottom: 8px;
+  }
+  .work-result-lbl {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
+    color: color-mix(in oklab, var(--card-dark-text) 78%, transparent);
+  }
+  @media (max-width: 560px) {
+    .work-results { grid-template-columns: 1fr 1fr; }
+  }
   .row { display: flex; gap: 14px; align-items: flex-start; }
   .label {
     flex: 0 0 80px;
