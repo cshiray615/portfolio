@@ -77,6 +77,13 @@ const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
   }
 
   .dc-hdr { margin-bottom: 26px; }
+  .dc-body :global(video) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #12161d;
+  }
   .dc-eyebrow {
     display: inline-block;
     padding: 4px 12px;
