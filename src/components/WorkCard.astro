@@ -3,9 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
+  // Position in the list. Odd positions put the image on the right, so the
+  // image alternates sides down the page. The Work Samples search re-sets
+  // this as cards are filtered.
+  index?: number;
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, index = 0 } = Astro.props;
 const { data, id } = caseStudy;
 const href = `/work/${id}`;
 
@@ -41,7 +45,19 @@ const thumb = data.thumb ?? data.cover;
 const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 ---
 
-<a class={`work-card work-card--${data.accent}`} href={href} data-work-card data-search={searchText}>
+<a
+  class={`work-card work-card--${data.accent}`}
+  href={href}
+  data-work-card
+  data-search={searchText}
+  data-flip={index % 2 === 1 ? '' : undefined}
+>
+  {thumb && (
+    <div class={`work-thumb work-thumb--${data.thumbFit}`}>
+      <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+    </div>
+  )}
+  <div class="work-text">
   <div class="work-meta">
     <div class="work-tag">{data.tag}</div>
     <h3 class="work-title">
@@ -50,11 +66,6 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
     <div class="work-stack">
       {data.stack.map((s) => <span class="chip">{s}</span>)}
     </div>
-    {thumb && (
-      <div class={`work-thumb work-thumb--${data.thumbFit}`}>
-        <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
-      </div>
-    )}
   </div>
   <div class="work-body">
     {results.length > 0 && (
@@ -77,13 +88,15 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
     </div>
     <span class="work-link">Read the case study →</span>
   </div>
+  </div>
 </a>
 
 <style>
   .work-card {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 36px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    grid-template-areas: 'media text';
+    gap: 40px;
     background: var(--card-dark-bg);
     color: var(--card-dark-text);
     border-radius: 18px;
@@ -95,10 +108,22 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
   }
   .work-card:focus-visible { transform: translateY(-3px); }
   .work-card:active { transform: translateY(-1px) scale(0.99); }
+  /* Every other card puts the image on the right. */
+  .work-card[data-flip] {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    grid-template-areas: 'text media';
+  }
   @media (max-width: 1024px) {
-    .work-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+    .work-card,
+    .work-card[data-flip] {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'media' 'text';
+      gap: 24px;
+      padding: 28px;
+    }
   }
 
+  .work-text { grid-area: text; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
   .work-meta { display: flex; flex-direction: column; gap: 12px; }
   .work-tag {
     font-family: var(--font-mono);
@@ -124,8 +149,11 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 
   /* Card image: a photo, screenshot, or chart from the case study. */
   .work-thumb {
-    margin-top: auto;
-    padding-top: 12px;
+    grid-area: media;
+    align-self: center;
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
   }
   .work-thumb img {
     display: block;
@@ -146,6 +174,7 @@ const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
   @media (hover: hover) and (pointer: fine) {
     .work-card:hover .work-thumb img { transform: scale(1.015); }
   }
+
   .chip {
     font-family: var(--font-mono);
     font-size: 14px;
