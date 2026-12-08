@@ -37,6 +37,8 @@ const searchText = [
   ...(data.results ?? []).map((r) => `${r.value} ${r.label}`),
 ].join(' ').toLowerCase();
 const results = data.results ?? [];
+const thumb = data.thumb ?? data.cover;
+const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 ---
 
 <a class={`work-card work-card--${data.accent}`} href={href} data-work-card data-search={searchText}>
@@ -48,6 +50,11 @@ const results = data.results ?? [];
     <div class="work-stack">
       {data.stack.map((s) => <span class="chip">{s}</span>)}
     </div>
+    {thumb && (
+      <div class={`work-thumb work-thumb--${data.thumbFit}`}>
+        <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+      </div>
+    )}
   </div>
   <div class="work-body">
     {results.length > 0 && (
@@ -114,6 +121,31 @@ const results = data.results ?? [];
     color: var(--card-dark-text);
   }
   .work-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  /* Card image: a photo, screenshot, or chart from the case study. */
+  .work-thumb {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+  .work-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: top center;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--card-dark-text) 14%, transparent);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .work-thumb--contain img {
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    background: #fef6e4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover .work-thumb img { transform: scale(1.015); }
+  }
   .chip {
     font-family: var(--font-mono);
     font-size: 14px;

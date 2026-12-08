@@ -33,6 +33,15 @@ const caseStudies = defineCollection({
       highlight: z.string().optional(),
     }).optional(),
     next: z.string().optional(),
+    // Image on the work card. Falls back to `cover`. Use it when the page has
+    // no cover, or when a chart or screenshot reads better at card size.
+    thumb: z.string().optional(),
+    thumbAlt: z.string().optional(),
+    thumbFit: z.enum(['cover', 'contain']).default('cover'),
+  }).refine((d) => Boolean(d.thumb ?? d.cover), {
+    // Rule: every work sample shows an image, graphic, or chart on its card.
+    message: 'Every case study needs an image for its work card. Set `thumb` or `cover`.',
+    path: ['thumb'],
   }),
 });
 
