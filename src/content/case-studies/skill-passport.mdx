@@ -42,12 +42,12 @@ Skill Passport replaces most in-person observation checklists with AI-scored sce
 
 </Callout>
 
-I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scenarios. Each rubric line names what counts and the plausible answer that doesn't, like drawing a conclusion from one person's statement.
+I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. The leaders named 9 behaviors for each, 27 in all, and drafted 14 scenarios to test them.
 
 <DataCard
   eyebrow="From the summit"
   title="Every behavior gets a skill card"
-  caption="One of the 27 behavior and task pairs leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it. The same session reported each skill as Ready, Near, or Unknown, which is the planned results view."
+  caption="One of the 27 behaviors leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it."
 >
   <SkillCard
     capability="Critical Thinking"
@@ -58,30 +58,28 @@ I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scen
       'States a finding ("Based on X and Y, the issue is Z") instead of listing what they found',
       'Rules out at least one other explanation with data, and says why',
     ]}
-    doesnt="Draws a conclusion from one data point or one person's statement"
     proficiency="Shows the behavior on their own, in their own words, during a live scenario. Scored demonstrated or not demonstrated."
     evidence="Exact quotes from the leader's conversation, scored by AI against this card and checked by experts in calibration."
     tested={['Current state analysis', 'Root cause analysis', 'Action plan']}
-    readiness={[
-      { label: 'Ready', desc: 'Demonstrated in a scored scenario', tone: 'ready' },
-      { label: 'Near', desc: 'Shown in part, close to the bar', tone: 'near' },
-      { label: 'Unknown', desc: 'No scored scenario has tested it yet', tone: 'unknown' },
-    ]}
-    readinessNote="Unknown never counts as Near. Missing evidence stays missing, so a leader isn't marked close on a behavior nobody has seen."
   />
 </DataCard>
 
 In each scenario, a leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. An expert makes the low-confidence calls.
 
-<ProcessDiagram
-  accent="vermillion"
-  steps={[
-    { num: '01', label: 'Converse', desc: 'The leader works the scenario with AI stakeholders.' },
-    { num: '02', label: 'Score', desc: 'AI rates each behavior and quotes the evidence.' },
-    { num: '03', label: 'Route', desc: 'Low-confidence calls go to an expert.' },
-    { num: '04', label: 'Calibrate', desc: '3 experts score without seeing the AI score.' },
-  ]}
-/>
+<DataCard
+  eyebrow="How it works"
+  title="How a scenario gets scored"
+>
+  <ProcessDiagram
+    accent="vermillion"
+    steps={[
+      { num: '01', label: 'Converse', desc: 'The leader works the scenario with AI stakeholders.' },
+      { num: '02', label: 'Score', desc: 'AI rates each behavior and quotes the evidence.' },
+      { num: '03', label: 'Route', desc: 'Low-confidence calls go to an expert.' },
+      { num: '04', label: 'Calibrate', desc: '3 experts score without seeing the AI score.' },
+    ]}
+  />
+</DataCard>
 
 Before any badge is issued, experts calibrate the AI scorer. 3 of 9 experts score each attempt without seeing the AI's score, and the scorer gets tuned until its calls agree with theirs. Pilot leaders also take a multiple-choice version, in random order, so neither version gets the advantage of going second.
 
@@ -142,26 +140,24 @@ So the next certification doesn't need a developer, I built Scenario and Certifi
   />
 </DataCard>
 
-The AI Fluency team adopted the model for a Q1 2027 pilot.
+Skill Passport is still in its first phase. Before a badge can count toward a promotion or transfer, the pilot has to show three things in order: that it works and leaders will take it, that its scores agree with experts, and that it's fair enough to stand behind. Expert calibration, the first test of the second phase, started in November 2026.
 
-<DataCard
+<PhaseRoadmap
   eyebrow="Roadmap"
   title="Three phases before a badge counts for promotion"
-  caption="From the pilot's hypothesis plan. Expert calibration, a Phase 2 test, started in November 2026."
->
-  <PhaseRoadmap phases={[
+  phases={[
     { num: '01', name: 'Viability', question: 'Does it run end to end, and will leaders take it?', status: 'now' },
     { num: '02', name: 'Validity', question: 'Does it agree with experts and tell ready from not ready?', status: 'next' },
     { num: '03', name: 'Defensibility', question: 'Is it fair and consistent enough for promotion and transfer decisions?', status: 'later' },
-  ]} />
-</DataCard>
+  ]}
+/>
 
 </OutcomeBlock>
 
 <LessonsBlock>
 
-Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it: the 7 leaders who finished the AI version rated its fairness 2.3 out of 5 on the final survey, against 2.8 for multiple choice. Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
+Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice modality.
 
-Focus groups at 3 sites turned up problems a score can't show. Scenarios outside a leader's own area felt like a test on unfamiliar material, the timer felt rushed, and stepping away from the floor was hard.
+Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
 
 </LessonsBlock>
