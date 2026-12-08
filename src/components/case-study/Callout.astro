@@ -1,0 +1,119 @@
+---
+// Callout: pulls a key fact or the turning point out of running prose.
+//
+// variant="fact"      a hard-number callout. Pass `stats` (value + what it
+//                     measures); the slot holds an optional source line.
+// variant="solution"  the answer to the problem. The slot holds 1 to 3
+//                     sentences, set larger than body text.
+export interface Stat { value: string; label: string; }
+export interface Props {
+  variant?: 'fact' | 'solution';
+  eyebrow?: string;
+  stats?: Stat[];
+}
+const { variant = 'fact', eyebrow, stats } = Astro.props;
+const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : 'The cost');
+---
+<aside class={`co co--${variant}`} data-co>
+  <span class="co-eyebrow">{tag}</span>
+  {stats && (
+    <dl class="co-stats" style={`--n:${stats.length}`}>
+      {stats.map((s, i) => (
+        <div class="co-stat" style={`--i:${i}`}>
+          <dt class="co-val">{s.value}</dt>
+          <dd class="co-lbl">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <div class="co-body"><slot /></div>
+</aside>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-co]');
+  const show = (el: Element) => el.classList.add('is-in');
+  if (!('IntersectionObserver' in window)) els.forEach(show);
+  else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    els.forEach((el) => io.observe(el));
+  }
+  window.setTimeout(() => els.forEach(show), 4000);
+  window.addEventListener('beforeprint', () => els.forEach(show));
+</script>
+
+<style>
+  .co {
+    --co-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    margin: 40px 0;
+    max-width: 720px;
+  }
+  .co-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--vermillion);
+    margin-bottom: 14px;
+  }
+  .co-body :global(p) { margin: 0; }
+
+  /* --- fact: a rule on the left, the numbers set large --- */
+  .co--fact {
+    padding: 4px 0 4px 28px;
+    border-left: 3px solid var(--vermillion);
+  }
+  .co-stats {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+  }
+  .co-stat { margin: 0; }
+  .co-val {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .co-lbl { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-soft); max-width: 32ch; }
+  .co--fact .co-body { margin-top: 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; color: var(--text-soft); }
+  .co--fact .co-body:empty { display: none; }
+
+  /* --- solution: a filled panel, body text a step up in size --- */
+  .co--solution {
+    padding: 28px 32px 30px;
+    border-radius: 22px;
+    background: color-mix(in oklab, var(--vermillion) 10%, var(--bg));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vermillion) 28%, transparent);
+  }
+  :global([data-theme='dark']) .co--solution {
+    background: color-mix(in oklab, var(--vermillion) 12%, var(--surf));
+  }
+  .co--solution .co-body {
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 58ch;
+  }
+  .co--solution .co-body :global(p + p) { margin-top: 12px; }
+  .co--solution .co-body :global(strong) { color: var(--text); font-weight: 700; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .co { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--co-ease), transform 800ms var(--co-ease); }
+    .co.is-in { opacity: 1; transform: none; }
+    .co-stat { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--co-ease), transform 700ms var(--co-ease); transition-delay: calc(200ms + var(--i) * 140ms); }
+    .co.is-in .co-stat { opacity: 1; transform: none; }
+  }
+  @media print { .co, .co-stat { opacity: 1 !important; transform: none !important; } }
+
+  @media (max-width: 640px) {
+    .co--fact { padding-left: 18px; }
+    .co-stats { grid-template-columns: 1fr; gap: 20px; }
+    .co--solution { padding: 22px 20px 24px; border-radius: 18px; }
+  }
+</style>
