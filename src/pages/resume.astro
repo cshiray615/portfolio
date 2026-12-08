@@ -70,10 +70,12 @@ const experience = [
   },
 ];
 
+const DEVLEARN = 'https://devlearn.com/';
+const PRO_LAB_2026 = 'https://devlearn.com/learning-technology-conference-overview/session-details/a0745bc6-066a-49bf-9f37-2ecd0087b0d1/';
 const speaking = [
-  { title: '"Designs That Matter: What AI Can\'t Replace"',        meta: 'DevLearn 2026 · about 100 attendees', href: '/work/designs-that-matter-devlearn-2026' },
-  { title: '"Designs That Matter: Creativity Backed by Science"', meta: 'DevLearn 2025 · 200+ attendees',      href: '/work/designs-that-matter-devlearn-2025' },
-  { title: '"Let AI Do the Heavy Lifting: Automating Storyline Content Inventory"', meta: 'DevLearn 2025', href: '/work/let-ai-do-the-heavy-lifting' },
+  { title: '"Designs That Matter: What AI Can\'t Replace"', href: '/work/designs-that-matter-devlearn-2026', event: 'DevLearn 2026 Pro Lab', eventHref: PRO_LAB_2026, extra: 'about 100 attendees' },
+  { title: '"Designs That Matter: Creativity Backed by Science"', href: '/work/designs-that-matter-devlearn-2025', event: 'DevLearn 2025', eventHref: DEVLEARN, extra: '200+ attendees' },
+  { title: '"Let AI Do the Heavy Lifting: Automating Storyline Content Inventory"', href: '/work/let-ai-do-the-heavy-lifting', event: 'DevLearn 2025', eventHref: DEVLEARN },
 ];
 const speakingNote = "Also taught Cognitive Load Theory at a partner team's summit and ran an AI build session for a 12-person design team.";
 
@@ -148,8 +150,10 @@ const affiliations = [
       {speaking.map((t) => (
         <div class="resume-entry">
           <div class="resume-entry-line">
-            <a class="resume-entry-title" href={t.href}>{t.title}</a>
-            <span class="resume-entry-meta">{t.meta}</span>
+            <a class="resume-entry-title resume-link" href={t.href}>{t.title}</a>
+            <span class="resume-entry-meta">
+              <a class="resume-link" href={t.eventHref} target="_blank" rel="noopener noreferrer">{t.event}</a>{t.extra && <> · {t.extra}</>}
+            </span>
           </div>
         </div>
       ))}
@@ -297,6 +301,18 @@ const affiliations = [
     font-weight: 700;
     color: var(--text);
   }
+  /* Links: bold ink with an orange underline, same as case-study prose links. */
+  .resume-link {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--vermillion);
+    text-underline-offset: 3px;
+    transition: color 160ms ease;
+  }
+  .resume-entry-meta .resume-link { font-weight: 600; text-decoration-thickness: 1.5px; }
+  .resume-link:hover { color: var(--vermillion-ink); }
+  .resume-link:focus-visible { outline: 2px solid var(--vermillion); outline-offset: 2px; border-radius: 2px; }
   .resume-entry-meta {
     font-family: var(--font-mono);
     font-size: 13px;
@@ -379,6 +395,7 @@ const affiliations = [
       font-size: 10pt;
     }
     :global(main) { padding: 0 !important; }
+    .resume-link { color: black; text-decoration-color: #999; }
 
     .resume {
       max-width: none;
