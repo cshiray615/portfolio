@@ -11,6 +11,29 @@ html, body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, blockquote { margin: 
 ul, ol { list-style: none; }
 img, picture, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
+
+/* Inline links in case-study prose: links written in paragraphs and list
+   items, not component links like cards, figures, or downloads. */
+:is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a,
+.dc-cap > a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--vermillion);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+:is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a:hover,
+.dc-cap > a:hover {
+  color: var(--vermillion);
+}
+:is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a:focus-visible,
+.dc-cap > a:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 button { font: inherit; background: none; border: none; padding: 0; color: inherit; cursor: pointer; }
 html { scroll-behavior: smooth; }
 
