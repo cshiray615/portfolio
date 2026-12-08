@@ -11,8 +11,11 @@ export interface Props {
   proficiency: string;
   evidence: string;
   tested?: string[];
+  // Planned readiness reporting, shown as a dashed "planned" row.
+  readiness?: { label: string; desc: string; tone: 'ready' | 'near' | 'unknown' }[];
+  readinessNote?: string;
 }
-const { capability, skill, task, behaviors, doesnt, proficiency, evidence, tested } = Astro.props;
+const { capability, skill, task, behaviors, doesnt, proficiency, evidence, tested, readiness, readinessNote } = Astro.props;
 ---
 <article class="sk">
   <header class="sk-hdr">
@@ -46,6 +49,22 @@ const { capability, skill, task, behaviors, doesnt, proficiency, evidence, teste
       <div class="sk-row">
         <dt>Tested in</dt>
         <dd class="sk-pills">{tested.map((t) => <span class="sk-pill">{t}</span>)}</dd>
+      </div>
+    )}
+    {readiness && (
+      <div class="sk-row sk-row--planned">
+        <dt>Results report<span class="sk-planned">Planned</span></dt>
+        <dd>
+          <ul class="sk-ready">
+            {readiness.map((r) => (
+              <li class={`sk-lvl sk-lvl--${r.tone}`}>
+                <span class="sk-lvl-tag">{r.label}</span>
+                <span class="sk-lvl-desc">{r.desc}</span>
+              </li>
+            ))}
+          </ul>
+          {readinessNote && <p class="sk-ready-note">{readinessNote}</p>}
+        </dd>
       </div>
     )}
   </dl>
@@ -109,6 +128,37 @@ const { capability, skill, task, behaviors, doesnt, proficiency, evidence, teste
     font-size: 13px; color: var(--text);
     background: color-mix(in oklab, var(--text) 7%, transparent);
   }
+
+  .sk-row--planned {
+    margin: 8px -12px 4px;
+    padding: 16px 12px;
+    border: 1.5px dashed color-mix(in oklab, var(--text) 22%, transparent);
+    border-radius: 12px;
+  }
+  .sk-planned {
+    display: block; width: fit-content; margin-top: 8px;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; letter-spacing: 0.14em;
+    color: var(--text-soft);
+    background: color-mix(in oklab, var(--text) 8%, transparent);
+  }
+  .sk-ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sk-lvl { display: grid; grid-template-columns: 82px 1fr; gap: 12px; align-items: baseline; }
+  .sk-lvl-tag {
+    justify-self: start;
+    padding: 3px 10px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .sk-lvl--ready .sk-lvl-tag { background: var(--vermillion); color: #1D1D1F; }
+  .sk-lvl--near .sk-lvl-tag { box-shadow: inset 0 0 0 1.5px var(--vermillion); color: var(--vermillion); }
+  .sk-lvl--unknown .sk-lvl-tag {
+    color: var(--text-soft);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--text) 30%, transparent);
+    background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--text) 8%, transparent) 4px 7px);
+  }
+  .sk-lvl-desc { font-size: 14px; line-height: 1.45; }
+  .sk-ready-note { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-soft); }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .sk {

@@ -38,7 +38,7 @@ I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scen
 <DataCard
   eyebrow="From the summit"
   title="Every behavior gets a skill card"
-  caption="One of the 27 behavior and task pairs leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it."
+  caption="One of the 27 behavior and task pairs leaders drafted at the summit, lightly edited for length. The card format follows a DevLearn 2026 session on skills as a shared language: name a narrow skill, the task it shows up in, and the evidence that proves it. The same session reported each skill as Ready, Near, or Unknown, which is the planned results view."
 >
   <SkillCard
     capability="Critical Thinking"
@@ -53,6 +53,12 @@ I ran a 3-day summit where 12 leaders mapped the 9 behaviors and drafted 14 scen
     proficiency="Shows the behavior on their own, in their own words, during a live scenario. Scored demonstrated or not demonstrated."
     evidence="Exact quotes from the leader's conversation, scored by AI against this card and checked by experts in calibration."
     tested={['Current state analysis', 'Root cause analysis', 'Action plan']}
+    readiness={[
+      { label: 'Ready', desc: 'Demonstrated in a scored scenario', tone: 'ready' },
+      { label: 'Near', desc: 'Shown in part, close to the bar', tone: 'near' },
+      { label: 'Unknown', desc: 'No scored scenario has tested it yet', tone: 'unknown' },
+    ]}
+    readinessNote="Unknown never counts as Near. Missing evidence stays missing, so a leader isn't marked close on a behavior nobody has seen."
   />
 </DataCard>
 
