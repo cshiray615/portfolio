@@ -66,13 +66,22 @@ const { title = 'References' } = Astro.props;
     padding-top: 3px;
   }
   .cs-refs-body :global(em) { font-family: var(--font-serif); font-style: italic; }
+  /* Same link style as case-study prose (see global.css). */
   .cs-refs-body :global(a) {
     color: var(--text);
+    font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--vermillion) 60%, transparent);
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--vermillion);
     text-underline-offset: 3px;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
   }
   .cs-refs-body :global(a:hover) {
-    text-decoration-color: var(--vermillion);
+    color: var(--vermillion);
+  }
+  .cs-refs-body :global(a:focus-visible) {
+    outline: 2px solid var(--vermillion);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 </style>
