@@ -1,0 +1,104 @@
+---
+title: "Practice Run."
+tagline: "A practice mode where leaders get feedback on each behavior before it counts."
+role: "Lead Designer"
+year: 2026
+client: "Central Learning Solutions"
+tag: "AI coaching · Concept design · Prototype"
+accent: lime
+highlight: "Practice Run"
+stack: ["HTML", "CSS", "JavaScript", "ElevenLabs"]
+summary:
+  problem: "Leaders take a strict AI-scored assessment with no way to practice first. After seeing their scores, they rated its fairness 2.3 out of 5."
+  solution: "Practice Run reuses the Skill Passport scenarios with feedback turned on. A leader works a real scenario, sees what they did, what good looks like, and why it matters, then tries again. Practice never counts toward a badge."
+  outcome: "A self-playing, clickable prototype and a narrated demo video, used to make the case for building it in 2027. <b>Concept, not built yet.</b>"
+order: -2.5
+featured: false
+cover: /case-studies/practice-run/cover.jpg
+coverCaption: "From the Practice Run prototype. Jordan is a fictional leader, and every number on these screens is made up."
+next: skill-passport
+---
+
+<ProblemBlock>
+
+Skill Passport scores leaders on realistic scenarios, and its AI scorer is strict. When experts and the AI split on a behavior, the AI is the stricter one 174 of 183 times. Leaders feel it. After seeing their scores in the AI assessment, they rated its fairness 2.3 out of 5, against 2.8 for the multiple choice version.
+
+Leaders told us what they were missing. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round before the real thing. Their managers can't fill that gap by hand, because coaching on the floor takes the same time the observation checklists already eat.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+Practice Run uses the same scenarios as the assessment, with feedback turned on. The leader gets feedback on each behavior during the conversation and can try again. Practice is never scored for a badge, and feedback is always off during the real assessment.
+
+</Callout>
+
+I designed the flow around one fictional leader, Jordan, an area manager six months into the role. Jordan is behind on one capability, Navigating Ambiguity, and needs to be ready for the next manager checkpoint.
+
+<DataCard
+  eyebrow="The flow"
+  title="Five steps, from practice plan to manager view"
+>
+  <ProcessDiagram
+    accent="lime"
+    steps={[
+      { num: '01', label: 'Plan', desc: 'The home screen picks a scenario for the leader\'s weakest behavior.' },
+      { num: '02', label: 'Practice', desc: 'Feedback appears beside the conversation as it happens.' },
+      { num: '03', label: 'Retry', desc: 'A missed behavior gets a "Try that again" button.' },
+      { num: '04', label: 'Review', desc: 'The summary ties each behavior to the leader\'s own words.' },
+      { num: '05', label: 'Coach', desc: 'The manager sees the trend and gets one point for the next 1:1.' },
+    ]}
+  />
+</DataCard>
+
+Every feedback card has three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. When Jordan blames staffing after looking at one dashboard, the card says so, and suggests talking to the team or walking the floor before deciding.
+
+<Figure
+  src="/case-studies/practice-run/retry.jpg"
+  alt="Practice screen: Jordan's first answer is struck through and marked Tried again after feedback, and the panel on the right shows the behavior as Demonstrated"
+  caption="A retry. Jordan's first answer stays in the chat, marked 'Tried again after feedback', so the summary can show which behaviors took more practice."
+  wide
+/>
+
+The summary gives each behavior one of four statuses: Demonstrated, After feedback, On retry, or Not seen yet. Not seen yet is its own status on purpose. A behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words, and the practice content is matched to the behavior that needs work.
+
+<Figure
+  src="/case-studies/practice-run/summary.jpg"
+  alt="Practice summary with four behaviors and their statuses, a focus card for Navigating Ambiguity, and three matched practice resources"
+  caption="The practice summary. Jordan sees what to work on before the next checkpoint, with content matched to that behavior."
+  wide
+/>
+
+The manager view shows behaviors and trends, never the practice chats. I made that choice so leaders would practice honestly. If a manager could read every attempt, practice would feel like another test.
+
+<Figure
+  src="/case-studies/practice-run/journey.jpg"
+  alt="Manager view of Jordan's journey across five practices, with readiness rising and feedback moments falling, and a talking point for the next 1:1"
+  caption="The manager's view of one leader. Readiness climbs across five practices while the feedback needed drops, and the 1:1 card gives one talking point."
+  wide
+/>
+
+I built the prototype as a single HTML page that plays itself, with AI narration and an on-screen cursor timed to the words it names. Most of the revisions were cuts. The overview slide went from about 115 words to about 45.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '5', label: 'Screens, from practice plan to manager view' },
+  { value: '4:12', label: 'Narrated demo video' },
+]}>
+
+The prototype and demo video made the case for Practice Run in the team's 2027 plan proposal. Practice Run reuses the Skill Passport engine and scenario pool, so the same scenarios cover both practice and certification.
+
+Practice Run is a concept. None of it is built, and it isn't part of the Skill Passport pilot.
+
+</OutcomeBlock>
+
+<LessonsBlock>
+
+The hardest design question was what to leave out of the manager's view. Showing everything would have made the dashboard richer and practice less honest. I kept the chats private and gave managers the one thing they'd act on: a talking point for the next 1:1.
+
+Next is getting the scorer's strictness right. Practice Run can only tell a leader they're close once each behavior has quality levels, not just pass or fail.
+
+</LessonsBlock>

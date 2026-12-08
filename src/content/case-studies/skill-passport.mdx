@@ -47,16 +47,16 @@ I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem sol
 <DataCard
   eyebrow="From the summit"
   title="Every behavior gets a skill card"
-  caption="One of the 27 behaviors from the summit, lightly edited for length. The quoted lines are made-up examples of what a leader would say. The card format follows Algasova (2026): name a narrow skill, the task it shows up in, and the evidence that proves it."
+  caption="One of the 27 behaviors from the summit, lightly edited for length. The card format follows Algasova (2026): name a narrow skill, the task it shows up in, and the evidence that proves it."
 >
   <SkillCard
     capability="Critical Thinking"
     skill="Makes decisions based on comprehensive data analysis"
     task="An operations manager investigates a problem on the floor, using the data and people in the scenario, and reaches a conclusion."
     behaviors={[
-      'Quotes at least 2 specific numbers before naming a cause: "Pick rate dropped 12% on second shift, and sorter jams doubled the same week."',
-      'Says the cause out loud and ties it to those numbers: "Both point to the sorter, so that\'s where the problem is."',
-      'Checks one other likely cause and says what ruled it out: "Staffing was at plan all week, so it isn\'t a labor gap."',
+      'Cites at least 2 specific numbers from the data before naming a cause',
+      'States the cause and which numbers support it',
+      'Rules out one other likely cause with data, and says why',
     ]}
     proficiency="Shows the behavior on their own, in their own words, during a live scenario. Scored demonstrated or not demonstrated."
     evidence="Exact quotes from the leader's conversation, scored by AI against this card and checked by experts in calibration."
@@ -115,12 +115,12 @@ Skill Passport is live for 99 leaders at 15 sites in 6 business lines.
 
 <DataCard
   eyebrow="Expert time"
-  title="About $7 of expert time per leader, instead of $53 to $196 of manager time"
-  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Dollars use $53.34 an hour, salary and benefits for one operations leader, for both managers and experts."
+  title="About $6 of expert time per leader, instead of $43 to $158 of manager time"
+  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Dollars use $43.19 an hour for both managers and experts: the US median wage for first-line supervisors of transportation and material moving workers, $30.23 in May 2025, with benefits added at the private-industry rate, where wages are 70% of total pay (BLS, 2026a, 2026b). The managers and experts doing this work are usually more senior, so the real savings are likely higher."
 >
   <TimeBlocks rows={[
-    { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', sub: '$53 to $196', accent: 'muted' },
-    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', low: 8, display: 'About 8 min', sub: 'About $7', accent: 'vermillion' },
+    { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', sub: '$43 to $158', accent: 'muted' },
+    { label: 'Skill Passport', note: 'Experts review only the calls the AI is unsure of', low: 8, display: 'About 8 min', sub: 'About $6', accent: 'vermillion' },
   ]} />
 </DataCard>
 
@@ -165,12 +165,14 @@ Skill Passport is still in its first phase. Before a badge can count toward a pr
 
 Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice modality.
 
-Next is tuning that strictness and adding quality levels to each behavior, so Practice Run, the practice mode, can tell a leader they're close.
+Next is tuning that strictness and adding quality levels to each behavior, so [Practice Run](/work/practice-run/), the practice mode, can tell a leader they're close.
 
 </LessonsBlock>
 
 <References>
 
 - Algasova, I. (2026, November 4). *Making impact visible: Skills as a shared language* [Conference session 113]. DevLearn 2026 Conference & Expo, Las Vegas, NV, United States. [Session page](https://devlearn.com/learning-technology-conference-overview/session-details/134ad821-b195-407f-b0ca-43355b28dcf5/)
+- U.S. Bureau of Labor Statistics. (2026a). *Occupational employment and wages, May 2025: First-line supervisors of transportation and material moving workers (53-1047)*. [BLS](https://www.bls.gov/oes/current/oes531047.htm)
+- U.S. Bureau of Labor Statistics. (2026b). *Employer costs for employee compensation, June 2026* [News release]. [BLS](https://www.bls.gov/news.release/ecec.nr0.htm)
 
 </References>
