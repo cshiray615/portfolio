@@ -121,7 +121,7 @@ const total = all.length;
     transform: translateY(-1px);
   }
 
-  .work-search-icon { color: var(--vermillion); flex-shrink: 0; }
+  .work-search-icon { color: var(--vermillion-ink); flex-shrink: 0; }
 
   .work-search-input {
     flex: 1;
@@ -201,13 +201,13 @@ const total = all.length;
   @media (hover: hover) and (pointer: fine) {
     .work-search-chip:hover {
       border-color: var(--vermillion);
-      color: var(--vermillion);
+      color: var(--vermillion-ink);
       background: color-mix(in oklab, var(--vermillion) 8%, transparent);
     }
   }
   .work-search-chip:focus-visible {
     border-color: var(--vermillion);
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     background: color-mix(in oklab, var(--vermillion) 8%, transparent);
   }
   .work-search-chip:active { transform: scale(0.97); }
@@ -233,7 +233,7 @@ const total = all.length;
   .work-empty-link {
     border: 0;
     background: transparent;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     font: inherit;
     text-decoration: underline;
     cursor: pointer;

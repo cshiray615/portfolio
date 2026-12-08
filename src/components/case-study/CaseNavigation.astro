@@ -38,6 +38,9 @@ const { prev, next } = Astro.props;
 
 <style>
   .cs-nav {
+    /* always a dark panel, so keep the bright accents */
+    --vermillion-ink: var(--vermillion);
+    --lime-ink: var(--lime);
     /* Fixed dark band in both themes (does not invert to cream in dark mode) */
     --nav-bg: #201A28;
     --nav-text: #FAF3E0;
@@ -91,11 +94,11 @@ const { prev, next } = Astro.props;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
   .cs-nav-card--next .cs-nav-eyebrow { font-size: 14px; }
   .cs-nav-card--prev .cs-nav-eyebrow { font-size: 14px; opacity: 0.85; }
-  .cs-nav-card--lime .cs-nav-eyebrow { color: var(--lime); }
+  .cs-nav-card--lime .cs-nav-eyebrow { color: var(--lime-ink); }
   .cs-nav-card--plum .cs-nav-eyebrow { color: var(--lavender); }
 
   .cs-nav-title {

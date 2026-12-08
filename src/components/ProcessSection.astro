@@ -1,9 +1,9 @@
 ---
 const steps = [
   { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion' },
-  { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental — and training won\'t touch it.', accent: 'lime' },
-  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause — training, job aid, process change, performance support, incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else.', accent: 'plum' },
-  { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice — to stakeholders, to leadership, to whoever maintains it next.', accent: 'vermillion' },
+  { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime' },
+  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause: training, a job aid, a process change, performance support, an incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else.', accent: 'plum' },
+  { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice to stakeholders, to leadership, and to whoever maintains it next.', accent: 'vermillion' },
 ] as const;
 ---
 
@@ -14,7 +14,7 @@ const steps = [
       <h2>How a <span class="hl hl--lime tilt-r">project</span> runs.</h2>
     </div>
     <p class="section-lead">
-      Four phases, in order, wrapped in <strong>change management</strong>. The mistake most projects make isn't skipping the work — it's skipping the diagnosis and committing to an intervention that addresses the wrong cause.
+      Four phases, in order, wrapped in <strong>change management</strong>. Most projects go wrong by skipping the diagnosis and committing to an intervention aimed at the wrong cause.
     </p>
     <div class="process-grid">
       {steps.map((s) => (
@@ -58,9 +58,9 @@ const steps = [
     font-size: 44px;
     line-height: 1;
     letter-spacing: -0.02em;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
-  .proc-step--lime .proc-num { color: var(--lime); }
+  .proc-step--lime .proc-num { color: var(--lime-ink); }
   .proc-step--plum .proc-num { color: var(--tertiary-loud); }
   .proc-h {
     margin-top: 14px;

@@ -64,9 +64,10 @@ const initials = name
     margin: 32px 0;
     max-width: 760px;
     --cs-learner-accent: var(--vermillion);
+    --cs-learner-ink: var(--vermillion-ink);
   }
-  .cs-learner--lime { --cs-learner-accent: var(--lime); }
-  .cs-learner--plum { --cs-learner-accent: var(--tertiary-loud); }
+  .cs-learner--lime { --cs-learner-accent: var(--lime); --cs-learner-ink: var(--lime-ink); }
+  .cs-learner--plum { --cs-learner-accent: var(--tertiary-loud); --cs-learner-ink: var(--tertiary-loud); }
 
   .cs-learner-card {
     background: color-mix(in oklab, var(--text) 4%, var(--bg));
@@ -90,7 +91,7 @@ const initials = name
     height: 58px;
     border-radius: 50%;
     background: var(--bg);
-    color: var(--cs-learner-accent);
+    color: var(--cs-learner-ink);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -155,7 +156,7 @@ const initials = name
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--cs-learner-accent);
+    color: var(--cs-learner-ink);
     margin-bottom: 12px;
   }
 

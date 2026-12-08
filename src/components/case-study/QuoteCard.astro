@@ -49,6 +49,8 @@ const after = hasMark ? headline.slice(i + (mark as string).length) : '';
   .qc-outer { margin: 56px 0; }
 
   .qc-card {
+    --vermillion-ink: var(--vermillion);
+    --lime-ink: var(--lime);
     position: relative;
     max-width: 840px;
     padding: clamp(32px, 5vw, 56px);
@@ -76,7 +78,7 @@ const after = hasMark ? headline.slice(i + (mark as string).length) : '';
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--lime);
+    color: var(--lime-ink);
     margin-bottom: 22px;
   }
 

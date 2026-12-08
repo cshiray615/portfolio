@@ -36,6 +36,8 @@ const Tag = href ? 'a' : 'div';
 
 <style>
   .hobby-tile {
+    --vermillion-ink: var(--card-vermillion);
+    --lime-ink: var(--card-lime);
     display: grid;
     grid-template-columns: 1fr 1.4fr;
     gap: 36px;
@@ -119,8 +121,8 @@ const Tag = href ? 'a' : 'div';
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
-  .hobby-tile--lime .hobby-tile-link { color: var(--lime); }
+  .hobby-tile--lime .hobby-tile-link { color: var(--lime-ink); }
   .hobby-tile--plum .hobby-tile-link { color: var(--tertiary-soft); }
 </style>

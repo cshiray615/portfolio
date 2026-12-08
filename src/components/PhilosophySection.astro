@@ -1,8 +1,8 @@
 ---
 const cards = [
-  { tag: 'Diagnose first', h: 'Find the real cause.', body: 'Five "whys" before any design move. If the answer is "the process is broken," I say so — and we fix the process, not the people.', accent: 'vermillion' },
+  { tag: 'Diagnose first', h: 'Find the real cause.', body: 'Five "whys" before any design move. If the answer is "the process is broken," I say so, and we fix the process instead of retraining the people.', accent: 'vermillion' },
   { tag: 'Design with evidence', h: 'Less box-check.', body: 'Every design choice cites a principle. Cognitive load, signaling, dual channels, generative activity. If it can\'t earn its place, it doesn\'t ship.', accent: 'lime' },
-  { tag: 'Defend the call', h: 'Stakeholders, partnered.', body: 'A design defense isn\'t "no." It\'s "here\'s what this choice costs the learner — and here\'s a better path." Stakeholders become collaborators, not opponents.', accent: 'plum' },
+  { tag: 'Defend the call', h: 'Stakeholders, partnered.', body: 'When I push back on a request, I bring what the choice costs the learner and a better path. Stakeholders end up working the problem with me.', accent: 'plum' },
 ] as const;
 ---
 
@@ -13,7 +13,7 @@ const cards = [
       <h2>How I <span class="hl hl--vermillion tilt-l">work</span>.</h2>
     </div>
     <p class="section-lead">
-      Most learning problems aren't learning problems. They're <strong>process problems</strong>, <strong>tool problems</strong>, or <strong>seventeen-spreadsheets-all-claiming-to-be-the-single-source-of-truth problems</strong>. The work is figuring out which — before anyone builds a course.
+      Most problems I get handed as learning problems turn out to be <strong>process problems</strong>, <strong>tool problems</strong>, or <strong>seventeen-spreadsheets-all-claiming-to-be-the-single-source-of-truth problems</strong>. The work is figuring out which one, before anyone builds a course.
     </p>
     <div class="philo-grid">
       {cards.map((c) => (
@@ -63,9 +63,9 @@ const cards = [
     letter-spacing: 0.18em;
     text-transform: uppercase;
     margin-bottom: 14px;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
-  .philo-card--lime .philo-tag { color: var(--lime); }
+  .philo-card--lime .philo-tag { color: var(--lime-ink); }
   .philo-card--plum .philo-tag { color: var(--tertiary-loud); }
 
   .philo-h {

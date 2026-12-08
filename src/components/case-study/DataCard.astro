@@ -49,11 +49,12 @@ const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
   .dc {
     --dc-ease: cubic-bezier(0.32, 0.72, 0, 1);
     --dc-accent: var(--vermillion);
+    --dc-ink: var(--vermillion-ink);
     margin: 56px 0;
     max-width: 720px;
   }
-  .dc--lime { --dc-accent: var(--lime); }
-  .dc--plum { --dc-accent: var(--tertiary-loud); }
+  .dc--lime { --dc-accent: var(--lime); --dc-ink: var(--lime-ink); }
+  .dc--plum { --dc-accent: var(--tertiary-loud); --dc-ink: var(--tertiary-loud); }
 
   .dc-shell {
     padding: 6px;
@@ -93,10 +94,13 @@ const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--dc-accent);
+    color: var(--dc-ink);
+    font-weight: 700;
     background: color-mix(in oklab, var(--dc-accent) 12%, transparent);
     margin-bottom: 14px;
   }
+  /* A lighter pill in dark mode keeps the eyebrow text above 4.5:1. */
+  :global([data-theme='dark']) .dc-eyebrow { background: color-mix(in oklab, var(--dc-accent) 7%, transparent); }
   .dc-title {
     font-family: var(--font-display);
     font-size: clamp(22px, 2.6vw, 28px);

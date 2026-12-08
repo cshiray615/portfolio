@@ -10,7 +10,7 @@ const metrics = [
 <section class="metrics section">
   <div class="container">
     <div class="section-hdr">
-      <span class="section-num">02</span>
+      <span class="section-num">01</span>
       <h2>The <span class="hl hl--lime tilt-r">numbers</span>.</h2>
     </div>
     <p class="section-lead">
@@ -95,8 +95,8 @@ const metrics = [
     letter-spacing: -0.025em;
   }
   .metric-unit { font-size: 36px; font-weight: 800; margin-left: 4px; }
-  .metric-unit--vermillion { color: var(--vermillion); }
-  .metric-unit--lime       { color: var(--lime); }
+  .metric-unit--vermillion { color: var(--vermillion-ink); }
+  .metric-unit--lime       { color: var(--lime-ink); }
   .metric-unit--plum       { color: var(--tertiary-loud); }
   .metric-lbl {
     margin-top: 12px;
@@ -113,10 +113,10 @@ const metrics = [
     font-family: var(--font-mono);
     font-size: 18px;
     font-weight: 700;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
     transition: transform var(--dur-base) var(--ease-out);
   }
-  .metric--lime .metric-arrow { color: var(--lime); }
+  .metric--lime .metric-arrow { color: var(--lime-ink); }
   .metric--plum .metric-arrow { color: var(--tertiary-loud); }
   @media (hover: hover) and (pointer: fine) {
     a.metric--link:hover .metric-arrow { transform: translateX(3px); }

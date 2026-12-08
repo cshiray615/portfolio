@@ -27,6 +27,10 @@ const caseStudies = defineCollection({
     cover: z.string().optional(),
     coverBg: z.string().optional(),
     coverCaption: z.string().optional(),
+    // Optional video shown in the cover spot instead of the image. `cover` becomes its poster.
+    coverVideo: z.string().optional(),
+    coverVideoTrack: z.string().optional(),
+    coverVideoLabel: z.string().optional(),
     coverQuote: z.object({
       lines: z.array(z.string()),
       coda: z.string().optional(),

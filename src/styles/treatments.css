@@ -51,6 +51,11 @@
 /* Used in Hero H1 so `<span class="hl">here</span>?` doesn't wrap the `?` to a new line */
 .nobreak { white-space: nowrap; }
 
+/* Highlighted title word + trailing period: no line break between them, but the
+   highlight itself can still wrap onto two lines. */
+.title-tail { white-space: nowrap; }
+.title-tail > .hl { white-space: normal; }
+
 /* --- Rotated name badge --- */
 .name-badge {
   display: inline-block;
@@ -66,5 +71,5 @@
 }
 .name-badge::after {
   content: '\00A0✺';                /* NBSP so the ✺ stays glued to the last word — wraps as Casey / Shiray ✺ */
-  color: var(--lime);               /* signature accent */
+  color: var(--lime-ink);               /* signature accent */
 }

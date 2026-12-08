@@ -56,6 +56,8 @@ const categoryName = category?.data.name ?? project.data.category;
 
 <style>
   .cs-nav {
+    --vermillion-ink: var(--card-vermillion);
+    --lime-ink: var(--card-lime);
     background: var(--card-dark-bg);
     color: var(--card-dark-text);
     margin-top: 64px;
@@ -105,11 +107,11 @@ const categoryName = category?.data.name ?? project.data.category;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--vermillion);
+    color: var(--vermillion-ink);
   }
   .cs-nav-card--next .cs-nav-eyebrow { font-size: 14px; }
   .cs-nav-card--prev .cs-nav-eyebrow { font-size: 14px; opacity: 0.85; }
-  .cs-nav-card--lime .cs-nav-eyebrow { color: var(--lime); }
+  .cs-nav-card--lime .cs-nav-eyebrow { color: var(--lime-ink); }
   .cs-nav-card--plum .cs-nav-eyebrow { color: var(--tertiary-soft); }
 
   .cs-nav-title {
