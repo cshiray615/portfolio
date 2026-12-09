@@ -1,34 +1,34 @@
 ---
-title: "A Sprint Cadence That Stuck."
-tagline: "Scrum training and light, well-run sprint events for an L&D team juggling several programs on one board."
-role: "Course Designer & Sprint Facilitator"
+title: "Making the Workload Visible."
+tagline: "Scrum, capacity planning, and planned-vs-actual hours for a learning team running several programs on one board."
+role: "Sprint Facilitator & Capacity Planning"
 year: 2026
 client: "Central Learning Solutions"
-tag: "Team operations · Scrum · Change management"
+tag: "Team operations · Scrum · Capacity planning"
 accent: lime
-highlight: "Stuck"
-stack: ["Articulate 360", "Asana", "Scrum"]
+highlight: "Visible"
+stack: ["Scrum", "Asana", "Articulate 360", "Data analysis"]
 summary:
-  problem: "An 11-person learning team ran several programs from one sprint board with no shared grounding in Scrum, so planning, retros, and status updates were drifting toward ad hoc."
-  solution: "I built a Scrum course for the team, then ran every sprint event myself. I kept each one light, added a Sprint Review when the retro showed nobody was looking at finished work, and built the tooling that made it cheap to run."
-  outcome: "The team now plans, reviews, and holds a retro every sprint. My manager called the training \"a very helpful baseline for us all\" and turned my Sprint Review guide into an AI agent skill the team uses."
+  problem: "Several programs shared one sprint board with no shared way to rank competing work. People worked long days without knowing what was most urgent, and the team couldn't show what a priority change would cost the org's goals."
+  solution: "I taught the team Scrum, ran every sprint event with a capacity check built in, and compared the hours people planned in Asana with the hours they logged each day."
+  outcome: "The Q3 comparison showed the team logging 142% of its planned hours, most of it in unplanned meetings. The team then set an 85% planning ceiling. In Q4, meeting time fell and fewer days ran past 8 hours."
 results:
-  - { value: "19", label: "Sprint planning sessions run" }
-  - { value: "21", label: "Retrospectives run" }
-  - { value: "7", label: "Sprint Reviews since the first in September" }
+  - { value: "142%", label: "Of planned hours logged in Q3" }
+  - { value: "3.8 → 3.0", label: "Meeting hours a day, Q3 to Q4" }
+  - { value: "37% → 31%", label: "Days over 8 hours, Q3 to Q4" }
 order: -0.5
 featured: false
 next: tamrack-evaluation
 thumb: /case-studies/team-sprint-cadence/card-chart.png
-thumbAlt: "Bar chart of sprint events run from May 29 to October 2026: 19 planning sessions, 21 retrospectives, 7 Sprint Reviews"
+thumbAlt: "Bar chart of Q3 planned vs logged hours: meetings 415 planned and 1,192 logged, task work 1,256 planned and 1,185 logged as focus time"
 thumbFit: contain
 ---
 
 <ProblemBlock>
 
-Our team runs several programs from one sprint board, including an AI-scored certification, an AI fluency program, and a two-day AI leadership sprint. Ten or eleven people join each sprint meeting. In March 2026 we had no shared grounding in Scrum. With that many programs on one board and no common vocabulary, planning, retros, and status updates were at risk of turning ad hoc.
+Our team runs several programs from one sprint board, including an AI-scored certification, an AI fluency program, and a two-day AI leadership sprint. Every program had urgent work, and we had no shared way to decide what came first. People worked long days to keep everything moving without knowing what was most urgent. When leadership changed direction, nobody could show what the change would push back, or which of the org's goals it would affect.
 
-The calendar made it harder. Our sprint meetings fall on Mondays and Fridays, the days people most often take off.
+The team's retro said the same thing. All 6 people who added cards to the Q3 retro flagged direction changes, and those changes fed 7 of the 8 pain themes.
 
 </ProblemBlock>
 
@@ -36,13 +36,13 @@ The calendar made it harder. Our sprint meetings fall on Mondays and Fridays, th
 
 <Callout variant="solution">
 
-I taught the team Scrum first, then ran every sprint event myself and kept each one as light as it could be. When the retro showed what was missing, I added a new event, and I built tools so the cadence cost the team almost nothing to keep up.
+I gave the team a way to plan against the hours it actually had. I taught Scrum, ran every sprint event with a capacity check built in, and put planned hours next to logged hours, so the gap became something we could see and act on.
 
 </Callout>
 
-I built a Scrum intro course in Articulate 360 and ran it as a half-day session on March 6. It gave the team shared terms, like Definition of Done, backlog, and the purpose of each event, before I asked anyone to change how they worked.
+I started with shared vocabulary. In March I built a Scrum intro course in Articulate 360 and ran it as a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events.
 
-I took over running the sprint events on May 29. My biggest question was whether a team spread across several programs would accept a regular cadence at all. I kept every event small. Planning covers priorities, dependencies, and capacity: each person states their Definition of Done for the sprint, names any blockers, and checks their estimated hours. The retro board lives in Asana, and people fill it in before the meeting, so the meeting is spent on discussion.
+Capacity comes in at sprint planning. Each person states their Definition of Done for the sprint, which is what finished looks like for each piece of work. They name blockers and check that their estimated hours in Asana are accurate. Each day, everyone also logs their meeting hours and focus hours. Together, those two records give the team a plan and an actual for the same days.
 
 <DataCard
   eyebrow="The cadence"
@@ -51,58 +51,70 @@ I took over running the sprint events on May 29. My biggest question was whether
   <ProcessDiagram
     accent="lime"
     steps={[
-      { num: '01', label: 'Plan', desc: 'Priorities, dependencies, and capacity. Each person states a Definition of Done.' },
-      { num: '02', label: 'Log', desc: 'A daily log of hours and outcomes feeds capacity and the review.' },
-      { num: '03', label: 'Review', desc: 'Short demos of finished work, then what comes next.' },
-      { num: '04', label: 'Retro', desc: 'Filled in before the meeting, so the time goes to discussion.' },
+      { num: '01', label: 'Plan', desc: 'Priorities, dependencies, and estimated hours. Each person states a Definition of Done.' },
+      { num: '02', label: 'Log', desc: 'Meeting and focus hours every day, the actuals to compare with the plan.' },
+      { num: '03', label: 'Review', desc: 'Finished work against each Definition of Done, then what to reprioritize.' },
+      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting.' },
     ]}
   />
 </DataCard>
 
-The retro showed what the team was missing: a time to look at finished work. In September I added a Sprint Review, built as a working session where people show what they finished. Each person gets 2 to 3 minutes against their Definition of Done, with a live demo when there's something to show. Then my manager, as product owner, leads the conversation about what to reprioritize. I left outside stakeholders out on purpose, because the scope of our sprint work didn't warrant them.
+The retro shaped the cadence too. When the team said it needed time to look at finished work, I added a Sprint Review in September. Each person gets 2 to 3 minutes against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
 
-I also wrote down the habits that break a review, and I added them to the course:
+In October I compared the two records for Q3: 335 logged days across 7 people, from July 1 to September 30. Asana held 1,671 planned hours on those days, and people logged 2,377. Task work was close to plan. Meetings were most of the gap.
 
-- Reading a task list person by person, with no tie to the sprint goal
-- Showing only polished work and quietly skipping what's unfinished
-- Sneaking in work that wasn't in the sprint and calling it a good sprint
-- One demo running 15 minutes through every edge case
-- Ending without the "what's next" conversation
-- Answering feedback with justifications instead of writing it down
+<DataCard
+  eyebrow="Q3 plan vs actual"
+  title="Meetings were the work nobody planned"
+  caption="Hours planned in Asana against hours logged in the daily log, on the same 335 days, July 1 to September 30, 2026. 7 people. Planned hours spread each task's estimate across its dates, the way Asana's workload view does."
+  accent="lime"
+>
+  <BarChart
+    accent="lime"
+    max={1300}
+    labelWidth={170}
+    data={[
+      { label: 'Meetings planned', value: 415, suffix: 'h', accent: 'muted' },
+      { label: 'Meetings logged', value: 1192, suffix: 'h', accent: 'vermillion' },
+      { label: 'Task work planned', value: 1256, suffix: 'h', accent: 'muted' },
+      { label: 'Focus time logged', value: 1185, suffix: 'h' },
+    ]}
+  />
+</DataCard>
 
-Attendance was the last problem. Instead of cancelling meetings when people were out, I offered to review their retro and review items for them on the call. The cadence didn't depend on everyone being in the room.
-
-To make all of this cheap to run, I built an Asana status tool and a meeting audit tool for retros in July, and I set the sprint naming convention. Each sprint gets a name, like "Rubidium Rudbeckia", with a one-line forecast in the team channel. In October I built a Q3 hours dashboard from 335 logged days across 7 people, with planned against actual hours from Asana. It showed my manager where the team's time went from July 1 to September 30.
+I built the agenda for the team's Q4 planning summit from that comparison and the retro. The team set a capacity baseline: commit no more than 85% of each person's time, and leave about 15% for meetings and leadership pivots. Everyone sized their Q4 work against that ceiling. On the first pass nearly everyone came out over 100%, so we moved work below the line before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or direction change arrives mid-quarter: what comes off the plate?
 
 </ProcessBlock>
 
 <OutcomeBlock>
 
+The team now logs capacity every day and can show planned against actual hours for any person, week, or program. A priority change becomes a trade we can show: the hours it takes, and the committed work that moves. Our Q4 commitments went into Asana sized to the 85% ceiling, so the people who depend on us get dates based on the hours we have.
+
 <DataCard
-  eyebrow="Events run"
-  title="47 sprint events in five months"
-  caption="Sprint events I organized from May 29 to October 2026. Sprint Reviews started September 18."
+  eyebrow="Q3 to Q4"
+  title="Less meeting time, fewer long days"
+  caption="The 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. A long day is more than 8 logged meeting and focus hours."
   accent="lime"
 >
   <BarChart
     accent="lime"
-    max={24}
+    max={50}
+    labelWidth={190}
     data={[
-      { label: 'Planning', value: 19 },
-      { label: 'Retros', value: 21 },
-      { label: 'Reviews', value: 7 },
+      { label: 'Long days, Q3', value: 37, suffix: '%', accent: 'muted' },
+      { label: 'Long days, Q4', value: 31, suffix: '%' },
+      { label: 'Meeting time planned, Q3', value: 40, suffix: '%', accent: 'muted' },
+      { label: 'Meeting time planned, Q4', value: 49, suffix: '%' },
     ]}
   />
 </DataCard>
-
-A team that started the year with no shared Scrum vocabulary now plans, reviews, and holds a retro every sprint. My manager called the training "a very helpful baseline for us all," and turned my Sprint Review guide into an AI agent skill for the team. After the first review, one teammate's retro card read "The new Sprint showcase. Thanks Casey!"
 
 </OutcomeBlock>
 
 <LessonsBlock title="What I learned and what's next">
 
-The team accepted the cadence because each event stayed small and had one job. The Sprint Review came from the team's own retro, not from the Scrum guide, so it had a reason to exist before the first meeting.
+Seeing the gap came before closing it. Meetings improved first because they're the easiest work to plan. Task estimates haven't caught up: a person's week still misses their plan by a median of about 7 hours, the same as in Q3.
 
-Leaving stakeholders out of the Sprint Review fit our work this year. As more of our programs reach outside teams, the review should start inviting the people who use what we build.
+Next is estimating task work as carefully as meetings, starting with the plans that run furthest from the logs. When estimates get closer to the hours people actually work, the dates we give the teams that depend on us will hold up better.
 
 </LessonsBlock>
