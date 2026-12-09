@@ -135,8 +135,11 @@ const t = Math.max(0, Math.min(100, target));
     padding-right: 10px;
     border-radius: 0 4px 4px 0;
   }
+  .cs-ts-num { position: relative; z-index: 2; }
+  .cs-ts-left .cs-ts-num { text-shadow: 0 0 3px var(--tertiary-loud), 0 0 3px var(--tertiary-loud); }
   .cs-ts-target {
     position: absolute;
+    z-index: 1;
     top: -6px;
     bottom: -6px;
     width: 0;
@@ -177,5 +180,8 @@ const t = Math.max(0, Math.min(100, target));
   @media (max-width: 540px) {
     .cs-ts-row, .cs-ts-axis { grid-template-columns: 76px 1fr; gap: 10px; }
     .cs-ts-label { font-size: 12px; }
+    .cs-ts-left, .cs-ts-right { font-size: 13px; }
+    .cs-ts-left { padding-left: 5px; }
+    .cs-ts-right { padding-right: 6px; }
   }
 </style>
