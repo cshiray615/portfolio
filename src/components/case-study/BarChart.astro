@@ -11,6 +11,7 @@ export interface Props {
   max?: number;        // y-axis max; default = max(value) * 1.1
   title?: string;
   caption?: string;
+  labelWidth?: number; // px for the label column on wide screens; default 110
 }
 const {
   data,
@@ -18,12 +19,14 @@ const {
   max,
   title,
   caption,
+  labelWidth = 110,
 } = Astro.props;
+const wideLabels = labelWidth > 110;
 
 const computedMax = max ?? (Math.max(...data.map((d) => d.value)) * 1.1 || 100);
 ---
 
-<figure class={`cs-bc cs-bc--${accent}`}>
+<figure class={`cs-bc cs-bc--${accent}${wideLabels ? ' cs-bc--wide-labels' : ''}`} style={`--cs-bc-label:${labelWidth}px`}>
   {title && <div class="cs-bc-title">{title}</div>}
   <ul class="cs-bc-list">
     {data.map((d) => {
@@ -73,12 +76,14 @@ const computedMax = max ?? (Math.max(...data.map((d) => d.value)) * 1.1 || 100);
 
   .cs-bc-row {
     display: grid;
-    grid-template-columns: 110px 1fr auto;
+    grid-template-columns: var(--cs-bc-label, 110px) 1fr auto;
     align-items: center;
     gap: 16px;
   }
   @media (max-width: 540px) {
     .cs-bc-row { grid-template-columns: 80px 1fr auto; gap: 10px; }
+    .cs-bc--wide-labels .cs-bc-row { grid-template-columns: 120px 1fr auto; }
+    .cs-bc--wide-labels .cs-bc-label { font-size: 12px; }
   }
 
   .cs-bc-label {

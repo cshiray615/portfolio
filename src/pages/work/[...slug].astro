@@ -32,6 +32,7 @@ import Callout from '~/components/case-study/Callout.astro';
 import DumbbellChart from '~/components/case-study/DumbbellChart.astro';
 import RingStats from '~/components/case-study/RingStats.astro';
 import PhaseRoadmap from '~/components/case-study/PhaseRoadmap.astro';
+import TalkShare from '~/components/case-study/TalkShare.astro';
 
 export async function getStaticPaths() {
   const studies = await getCollection('case-studies');
@@ -43,5 +44,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare }} />
 </CaseStudy>

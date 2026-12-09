@@ -9,8 +9,8 @@ accent: plum
 highlight: "Couldn't Show"
 stack: ["Focus groups", "Thematic coding", "Triangulation", "Excel"]
 summary:
-  problem: "The Skill Passport pilot had scores and survey ratings, but they couldn't say why leaders rated the scenarios as unrealistic, or whether the AI behaved well in every live conversation."
-  solution: "I built an interview kit, trained the visit team, ran focus groups at 3 sites, coded every answer with a 62-code codebook, and read all 64 live AI conversations. Then I compared the findings with the surveys and scores."
+  problem: "The Skill Passport pilot had scores and survey ratings, but they couldn't say why leaders rated the scenarios as unrealistic, how the AI behaved in every live conversation, or how much the new certification added to a manager's workload."
+  solution: "I wrote the interview kit, coached the visit team on research interviews, and ran focus groups at 3 sites myself. I coded every answer with a 62-code codebook, read all 64 live AI conversations, and compared the findings with the surveys and scores."
   outcome: "Three sources pointed to the same cause: scenarios from parts of the operation the leader had never worked in. The research also led to a same-day fix for the AI's pushback."
 results:
   - { value: "5 of 9", label: "Leaders got scenarios from an area they'd never worked in" }
@@ -20,7 +20,7 @@ order: -2.4
 featured: false
 next: skill-passport
 thumb: /case-studies/pilot-field-research/card-chart.png
-thumbAlt: "Bar chart of what leaders raised without a prompt: felt like real work 6 of 9, tasks added little value 6, scenario outside my area 5, skills don't travel 4, AI conversation stalled 3"
+thumbAlt: "Bar chart of what leaders raised before the research team asked: scenario felt like my real work 6 of 9, required tasks didn't help the job 6, scenario outside my area 5, my record doesn't follow me 4, AI conversation stalled 3"
 thumbFit: contain
 ---
 
@@ -28,7 +28,12 @@ thumbFit: contain
 
 [Skill Passport](/work/skill-passport/) is an AI-scored certification for operations managers. By November 2026 the pilot had plenty of numbers: scores, expert agreement, and survey ratings after every exam. Leaders rated the scenarios low on realism, and the numbers couldn't say why.
 
-Three questions needed answers before the next round of fixes. Were the scenarios measuring skill, or how well a leader knew an unfamiliar part of the building? How did the AI behave across every live conversation, not just the ones someone complained about? And would leaders want a badge like this at all?
+We needed answers to four questions before the next round of fixes:
+
+- Were the scenarios measuring skill, or how well a leader knew an unfamiliar part of the building?
+- How did the AI behave across every live conversation, including the ones nobody complained about?
+- Would leaders want a badge like this at all?
+- What was the workload like for leaders on site? Senior leaders were worried about the manager's gas tank: how much time and energy a new certification journey would take on top of the job.
 
 </ProblemBlock>
 
@@ -36,54 +41,69 @@ Three questions needed answers before the next round of fixes. Were the scenario
 
 <Callout variant="solution">
 
-I went to the leaders and read every transcript. Focus groups at 3 sites gave the reasons behind the ratings, a codebook made those reasons countable, and a read of all 64 live AI conversations showed how the AI actually behaved.
+I wrote the interview kit, coached the visit team on how to run a research interview, and ran the focus groups at 3 sites myself. A codebook turned what leaders said into counts, and I read all 64 live AI conversations to check how the AI behaved.
 
 </Callout>
 
-The visit team was the program team, which is the biggest risk in this kind of research. Leaders soften their answers for the people who built the thing. I wrote a 21-slide interviewer briefing on why leaders hold back the real answer: power, wanting to please, agreeing with the room, and a moderator who built the product. It covered how to ask without leading, to wait after a question, and never to mention that we built it. It ended with five "What do you say?" practice rounds. I also built the interview guide, a facilitator quick guide, and note-taking pages for each session.
+The visit team was the program team, which is the biggest risk in this kind of research. Leaders soften their complaints when they know the person asking built the exam. I wrote a 30-slide interviewer briefing and used it to coach the team before the first visit. It covers why leaders hold back the real answer, how to ask without leading, how to follow up and then wait, and why we never mention that we built it. It ends with five "What do you say?" practice rounds. I also wrote the interview guide, a facilitator quick guide, and a note-taking page for each session.
 
-We ran focus groups with 9 leaders at 3 sites from November 17 to 19, 2026. Leaders rated their own tasks on paper before anyone spoke, so the first answers in the room weren't shaped by ours.
+<ArtifactsGallery images={[
+  { src: '/case-studies/pilot-field-research/briefing-hold-back.png', caption: 'The three pressures every interviewer had to plan around.', alt: 'Briefing slide titled Why leaders hold back the real answer, with icons for power and hierarchy, people-pleasing, and group conformity' },
+  { src: '/case-studies/pilot-field-research/briefing-ask-without-leading.png', caption: 'Leading questions next to neutral versions of the same question.', alt: "Briefing slide titled Ask without leading. Don't: Is there assessment fatigue here? Do: What are you asked to complete, outside of running the operation?" },
+  { src: '/case-studies/pilot-field-research/briefing-practice-round.png', caption: 'The first of five practice rounds.', alt: "Briefing slide titled What do you say? A leader asks: Wait, did your team build this? The suggested reply offers to talk about the team's part at the end." },
+  { src: '/case-studies/pilot-field-research/briefing-debrief.png', caption: 'What the team did after each session, from notes within the hour to the end-of-day debrief.', alt: 'Briefing slide titled Write it down while it is fresh, with steps for within 1 hour, same day, end of day, and within 24 hours' },
+]} />
 
-I transcribed all three sessions and coded every answer against a codebook of 9 themes and 62 codes. Each coded answer also got a moderator-effect flag that marked whether a moderator had suggested it. A finding counted as strong only when leaders raised it without a prompt at more than one site.
+We ran focus groups with 9 leaders at 3 sites from November 17 to 19, 2026. Before any discussion, each leader wrote down everything they'd been asked to complete in the last month outside of running the operation, like trainings, check-ins, and surveys. Then they rated each one from 1 to 5 for how much it helped them do their job. Writing first meant the first answers in the room weren't shaped by ours.
+
+The team transcribed all three sessions, and I coded every answer against a codebook of 9 themes and 62 codes. A code is a short name for one idea, with a definition that says when to use it. Without shared definitions, two people could read the same quote and file it under different ideas, and the counts would depend on who did the reading. Each coded answer also got a flag for whether someone on the research team had suggested the idea first. A finding counted as strong only when leaders raised it on their own at more than one site.
 
 <DataCard
   eyebrow="What leaders raised"
-  title="Most problems came up without a prompt"
-  caption="Leaders who raised each finding at least once with no moderator suggestion, out of 9 leaders at 3 sites, November 17 to 19, 2026. One coder. A second coder hasn't checked the coding yet."
+  title="Most problems came up without a prompt from the research team"
+  caption="Leaders who raised each topic on their own at least once, before anyone on the research team suggested it. Out of 9 leaders at 3 sites, November 17 to 19, 2026. The AI conversation count is 3 of the 4 leaders who took that exam."
   accent="plum"
 >
   <BarChart
     accent="plum"
     max={9}
+    labelWidth={190}
     data={[
-      { label: 'Felt like real work', value: 6 },
-      { label: 'Tasks added little value', value: 6 },
-      { label: 'Outside my area', value: 5, accent: 'vermillion' },
-      { label: "Skills don't travel", value: 4 },
+      { label: 'Scenario felt like my real work', value: 6 },
+      { label: "Required tasks didn't help the job", value: 6 },
+      { label: 'Scenario outside my area', value: 5, accent: 'vermillion' },
+      { label: "My record doesn't follow me", value: 4 },
       { label: 'AI conversation stalled', value: 3, accent: 'vermillion' },
     ]}
   />
 </DataCard>
 
-I audited the moderators too, myself included. Our guide set a target of about 20% of the words in the room coming from the team. The first two sessions ran at 30% and 33%, with too many closed and leading questions. For the third, the team read the idea statement as written, held the program overview until the recording stopped, and asked the open questions word for word. Team talk fell to 22%, and the session ran 5 minutes over plan instead of 22.
+The notepads answered the workload question. Most tasks leaders rated 4 or 5 were their own floor work or projects they chose. Most tasks rated lowest were required training, compliance courses, and extras pushed onto them, and 6 of 9 leaders named one of these before we asked.
+
+After each session, the team held a debrief that started with what we didn't want to hear. I also gave each interviewer feedback based on their notes and the transcript: which questions were open, closed, or leading, and how they followed up. In the second session, 28 of the 44 questions about the session topics could be answered yes or no, and 13 of those suggested the answer.
+
+The interview guide also set a target for who did the talking: about 20% of the words from the research team and the rest from leaders. The first two sessions ran at 30% and 33%. For the third, the team read the idea statement as written, held the program overview until the recording stopped, and asked the open questions word for word. Team talk fell to 22%.
 
 <DataCard
-  eyebrow="Moderator audit"
-  title="The third session got the team closest to listening"
-  caption="Share of transcript words spoken by the moderators and note-taker, by session, up to the end of the closing questions. The guide's target was about 20%."
+  eyebrow="Who did the talking"
+  title="The third session came closest to the 20% target"
+  caption="Share of transcript words by speaker, from the first question to the end of the closing questions. The research team is the moderators and the note-taker."
   accent="plum"
 >
-  <BarChart
-    max={40}
+  <TalkShare
+    leftLabel="Research team"
+    rightLabel="Leaders"
+    targetLabel="Target: 20% research team"
+    target={20}
     data={[
-      { label: 'Session 1', value: 30, suffix: '%', accent: 'muted' },
-      { label: 'Session 2', value: 33, suffix: '%', accent: 'muted' },
-      { label: 'Session 3', value: 22, suffix: '%', accent: 'plum' },
+      { label: 'Session 1', value: 30 },
+      { label: 'Session 2', value: 33 },
+      { label: 'Session 3', value: 22 },
     ]}
   />
 </DataCard>
 
-Then I put the focus groups next to everything else: the exam surveys, 157 quotes from open-ended survey answers, and the scores. Three sources pointed to the same cause. 5 of 9 focus group leaders, plus open-ended answers from both exam formats, said the scenarios read like work from a different part of the operation, and the realism ratings were low. A second pattern matched too. On the exam where the AI asks the questions, 8 or 9 of 10 leaders agreed the instructions were clear. On the two exams where the leader has to ask the AI for data, 2 of 11 did. That's the same stall leaders described in the room.
+Next, I compared the focus groups with the exam surveys, 157 quotes from open-ended survey answers, and the scores. Three sources pointed to the same cause. 5 of 9 focus group leaders, plus open-ended answers from both exam formats, said the scenarios read like work from a different part of the operation, and the realism ratings were low. A second pattern matched too. On the exam where the AI asks the questions, 8 or 9 of 10 leaders agreed the instructions were clear. On the two exams where the leader has to ask the AI for data, 2 of 11 did. That's the same stall leaders described in the room.
 
 I also read all 64 live AI conversations and ranked 251 findings. One leader reported the AI pushing a plan they hadn't proposed. I replayed the 10 known cases 3 times each, traced the problem to example lines in the scenario files, and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30, and repeated questions fell to 0 of 43.
 
@@ -95,14 +115,14 @@ I also read all 64 live AI conversations and ranked 251 findings. One leader rep
   { value: '0 of 43', label: 'Repeated questions after the fix' },
 ]}>
 
-The pilot team now has a concrete change to make: assign scenarios that match the leader's part of the operation. The open question about investigation exams has a specific cause to test, and the pushback fix is live. Leaders' requests for hints and a practice round are part of the case for [Practice Run](/work/practice-run/).
+The pilot team now has a concrete change to make: assign scenarios that match the leader's part of the operation. The gas tank concern holds up. Leaders' time already goes to required tasks they rate low, so the certification has to help with the job they do or it becomes one more of those tasks. The open question about investigation exams has a specific cause to test, and the pushback fix is live. Leaders' requests for hints and a practice round are part of the case for [Practice Run](/work/practice-run/).
 
 </OutcomeBlock>
 
 <LessonsBlock title="What I learned and what's next">
 
-Auditing the moderators changed the research more than any other step. Counting our own words showed how much the team was steering, and the fixes for the third session were small: read the script as written, and hold the overview until the end.
+Reviewing how we asked questions changed the research more than any other step. Counting our own words showed how much the team was steering, and the fixes for the third session were small: read the script as written, and hold the overview until the end.
 
-The counts aren't ready for stakeholders yet. One person coded everything, so a second coder needs to check it first. One session used a different rating scale, so its ratings can't be averaged with the others. The third site still added a new code, so we haven't reached the point where a new site adds nothing. Next is the same script at every remaining site, and sites from business lines we haven't visited.
+The focus groups didn't answer whether leaders want a badge. Only one site heard the idea before the program overview, and its 2 leaders split. One session also used a different rating scale, so its ratings can't be averaged with the others. The third site still turned up a new code, so more sites could still add findings. Next is the same script at every remaining site, and sites from business lines we haven't visited.
 
 </LessonsBlock>
