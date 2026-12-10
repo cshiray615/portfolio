@@ -4,6 +4,7 @@ export interface Bar {
   value: number;
   suffix?: string;                                   // "%", "pt", "min"
   accent?: 'vermillion' | 'lime' | 'plum' | 'muted'; // per-bar override
+  display?: string;   // text shown instead of the value, e.g. "6 of 9"
 }
 export interface Props {
   data: Bar[];
@@ -39,8 +40,8 @@ const computedMax = max ?? (Math.max(...data.map((d) => d.value)) * 1.1 || 100);
             <span class={`cs-bc-fill cs-bc-fill--${fillAccent}`} style={`transform:scaleX(${pct / 100})`}></span>
           </span>
           <span class="cs-bc-value">
-            {d.value}
-            {d.suffix && <span class="cs-bc-suffix">{d.suffix}</span>}
+            {d.display ?? d.value}
+            {!d.display && d.suffix && <span class="cs-bc-suffix">{d.suffix}</span>}
           </span>
         </li>
       );
@@ -125,6 +126,7 @@ const computedMax = max ?? (Math.max(...data.map((d) => d.value)) * 1.1 || 100);
     letter-spacing: -0.01em;
     min-width: 50px;
     text-align: right;
+    white-space: nowrap;
   }
   .cs-bc-suffix {
     font-size: 14px;
