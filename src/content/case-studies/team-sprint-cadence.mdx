@@ -34,7 +34,7 @@ Our priorities kept shifting. Leadership changed direction mid-quarter, and each
 
 Like a lot of L&D teams, we also had trouble showing how much work we did. The people who request training see the finished course, not the hours of meetings, reviews, and rework behind it. Without numbers, every new request looked like it would fit.
 
-The Q3 retro said the same thing. All 6 people who added cards mentioned direction changes, and direction changes were behind 7 of the 8 themes in the retro.
+The team said the same thing in our Q3 retrospective, a meeting where we look back at what got in the way. All 6 people who added notes mentioned direction changes, and direction changes were behind 7 of the 8 themes the team raised.
 
 </ProblemBlock>
 
@@ -48,20 +48,19 @@ I gave the team a way to plan against the hours it actually had. I taught Scrum,
 
 I started with a shared vocabulary. In March I built a Scrum intro course in Articulate 360 and taught it in a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events. In September I added a Sprint Review, because the retro showed the team had no time set aside to look at finished work. Each person gets 2 to 3 minutes to show their work against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
 
-Each event records something the capacity analysis needs. Planning sets the plan, the daily log records what actually happened on the same days, and the review and retro explain the difference.
+I designed our sprint so each meeting answers one of those three problems. The daily log runs underneath all of them, so every conversation starts from real hours.
 
 <DataCard
-  eyebrow="The cadence"
-  title="What each event adds to the analysis"
-  caption="The plan and the logged hours are compared day by day. The review and retro explain why a person's week ran over or under plan."
+  eyebrow="Our sprint"
+  title="Two weeks, four meetings, and a log every day"
+  caption="The plan and the logged hours are compared day by day. The review and the retrospective explain why a person's week ran over or under plan."
 >
-  <ProcessDiagram
-    accent="lime"
-    steps={[
-      { num: '01', label: 'Plan', desc: 'Each person states a Definition of Done and checks their estimated hours in Asana. This is the plan.' },
-      { num: '02', label: 'Log', desc: 'Meeting hours, focus hours, and messages sent, every day. These are the actual hours.' },
-      { num: '03', label: 'Review', desc: 'Each commitment marked done, partly done, or not done. This shows what slipped.' },
-      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting. This explains why.' },
+  <SprintCalendar
+    lanes={[
+      { name: 'Sprint planning', short: 'Plan', days: [0, 5], color: 'lime', what: "Each person states a Definition of Done, meaning what finished looks like for each piece of work, and checks their estimated hours against the 30-hour target.", solves: 'Predictable: commitments fit the hours we have.' },
+      { name: 'Daily log', short: 'Log', days: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], color: 'muted', what: 'Meeting hours, focus hours, and messages sent, recorded every day.', solves: 'Transparent: anyone can see where the hours went.' },
+      { name: 'Sprint review', short: 'Review', days: [4, 9], color: 'plum', what: "Each person shows finished work against their Definition of Done, then the product owner leads the talk about what to reprioritize.", solves: 'Adaptable: a new priority becomes a trade we can see.' },
+      { name: 'Retrospective', short: 'Retro', days: [9], color: 'vermillion', what: 'The team notes what got in the way before the meeting, then agrees on what to change next sprint.', solves: 'Adaptable: the way we work changes with the team.' },
     ]}
   />
 </DataCard>
