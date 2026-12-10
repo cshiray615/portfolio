@@ -42,22 +42,25 @@ I gave the team a way to plan against the hours it actually had. I taught Scrum,
 
 I started with shared vocabulary. In March I built a Scrum intro course in Articulate 360 and ran it as a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events.
 
-Capacity comes in at sprint planning. Each person states their Definition of Done for the sprint, which is what finished looks like for each piece of work. They name blockers and check that their estimated hours in Asana are accurate. Each day, everyone also logs their meeting hours and focus hours. Together, those two records give the team a plan and an actual for the same days.
+Each sprint event collects one piece of the data, and the analysis puts the pieces together. Planning gives the plan. The daily log gives the actuals for the same days. The review and the retro explain the gap between them.
 
 <DataCard
   eyebrow="The cadence"
-  title="Four events, each with one job"
+  title="Each event adds one piece of the analysis"
+  caption="Planned and logged hours are compared on the same days. The review and retro supply the reasons a person's week ran over or under its plan."
 >
   <ProcessDiagram
     accent="lime"
     steps={[
-      { num: '01', label: 'Plan', desc: 'Priorities, dependencies, and estimated hours. Each person states a Definition of Done.' },
-      { num: '02', label: 'Log', desc: 'Meeting and focus hours every day, the actuals to compare with the plan.' },
-      { num: '03', label: 'Review', desc: 'Finished work against each Definition of Done, then what to reprioritize.' },
-      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting.' },
+      { num: '01', label: 'Plan', desc: 'Each person states a Definition of Done and checks their estimated hours in Asana. Feeds the plan.' },
+      { num: '02', label: 'Log', desc: 'Meeting hours, focus hours, and messages sent, every day. Feeds the actuals.' },
+      { num: '03', label: 'Review', desc: 'Each commitment marked done, partly done, or not done against its Definition of Done. Feeds what slipped.' },
+      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting. Feeds why it slipped.' },
     ]}
   />
 </DataCard>
+
+Tracking this by hand every day would have fallen apart in a few weeks, so the team used AI agent skills to keep it consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields every time: meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review follows the same rules, a week from July compares fairly with a week from November.
 
 The retro shaped the cadence too. When the team said it needed time to look at finished work, I added a Sprint Review in September. Each person gets 2 to 3 minutes against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
 
@@ -92,19 +95,22 @@ The team now logs capacity every day and can show planned against actual hours f
 
 <DataCard
   eyebrow="Q3 to Q4"
-  title="Less meeting time, fewer long days"
-  caption="The 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. A long day is more than 8 logged meeting and focus hours."
+  title="Fewer long days, and more meeting time in the plan"
+  caption="The 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. A long day is more than 8 logged meeting and focus hours. Meeting time in the plan is meeting hours with an Asana estimate, as a share of meeting hours logged."
   accent="lime"
 >
-  <BarChart
-    accent="lime"
-    max={100}
-    labelWidth={190}
-    data={[
-      { label: 'Long days, Q3', value: 37, suffix: '%', accent: 'muted' },
-      { label: 'Long days, Q4', value: 31, suffix: '%' },
-      { label: 'Meeting time planned, Q3', value: 40, suffix: '%', accent: 'muted' },
-      { label: 'Meeting time planned, Q4', value: 49, suffix: '%' },
+  <DumbbellChart
+    aLabel="Q3"
+    bLabel="Q4"
+    min={0}
+    max={60}
+    step={20}
+    suffix="%"
+    deltaSuffix=" pts"
+    decimals={0}
+    rows={[
+      { label: 'Days over 8 hours', a: 37, b: 31, good: true },
+      { label: 'Meeting time in the plan', a: 40, b: 49 },
     ]}
   />
 </DataCard>

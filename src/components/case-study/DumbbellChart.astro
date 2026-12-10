@@ -2,18 +2,23 @@
 // Two values per row on one scale (e.g. survey averages for two versions of a
 // test). A labeled axis with gridlines keeps the size of each gap honest.
 // Place inside <DataCard>.
-export interface Row { label: string; a: number; b: number; d?: number; }   // d: gap from unrounded averages, when known
+export interface Row { label: string; a: number; b: number; d?: number; good?: boolean; }   // good: color the change as an improvement even when it goes down   // d: gap from unrounded averages, when known
 export interface Props {
   rows: Row[];
   aLabel: string;
   bLabel: string;
   min?: number;
   max?: number;
+  step?: number;      // gridline spacing; default 1
+  suffix?: string;    // unit after values and the change, e.g. "%" or " pts"
+  decimals?: number;  // decimals shown; default 1
+  deltaSuffix?: string; // unit after the change; defaults to suffix (use " pts" for percentages)
 }
-const { rows, aLabel, bLabel, min = 1, max = 5 } = Astro.props;
+const { rows, aLabel, bLabel, min = 1, max = 5, step = 1, suffix = '', decimals = 1, deltaSuffix } = Astro.props;
+const dUnit = deltaSuffix ?? suffix;
 const pos = (v: number) => ((v - min) / (max - min)) * 100;
-const ticks = Array.from({ length: max - min + 1 }, (_, i) => min + i);
-const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
+const ticks = Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => min + i * step);
+const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
 ---
 <div class="db">
   <div class="db-legend" aria-hidden="true">
@@ -25,10 +30,10 @@ const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
     {rows.map((r, i) => {
       const lo = Math.min(r.a, r.b);
       const hi = Math.max(r.a, r.b);
-      const up = r.b >= r.a;
+      const up = r.good ?? r.b >= r.a;
       return (
         <li class={`db-row ${up ? 'db-row--up' : 'db-row--down'}`} style={`--i:${i}`}
-            aria-label={`${r.label}: ${aLabel} ${r.a.toFixed(1)}, ${bLabel} ${r.b.toFixed(1)}`}>
+            aria-label={`${r.label}: ${aLabel} ${r.a.toFixed(decimals)}${suffix}, ${bLabel} ${r.b.toFixed(decimals)}${suffix}`}>
           <span class="db-lbl">{r.label}</span>
           <span class="db-track">
             {ticks.map((t) => <span class="db-grid" style={`left:${pos(t)}%`}></span>)}
@@ -45,7 +50,7 @@ const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
   <div class="db-axis" aria-hidden="true">
     <span class="db-lbl"></span>
     <span class="db-track">
-      {ticks.map((t) => <span class="db-tick" style={`left:${pos(t)}%`}>{t}</span>)}
+      {ticks.map((t) => <span class="db-tick" style={`left:${pos(t)}%`}>{t}{suffix}</span>)}
     </span>
     <span class="db-delta"></span>
   </div>
@@ -67,7 +72,7 @@ const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
   .db-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .db-row, .db-axis {
     display: grid;
-    grid-template-columns: minmax(130px, 28%) 1fr 44px;
+    grid-template-columns: minmax(130px, 28%) 1fr 64px;
     align-items: center;
     gap: 16px;
     min-height: 38px;
@@ -122,7 +127,7 @@ const fmt = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1));
   }
 
   @media (max-width: 640px) {
-    .db-row, .db-axis { grid-template-columns: 1fr 44px; row-gap: 6px; }
+    .db-row, .db-axis { grid-template-columns: 1fr 64px; row-gap: 6px; }
     .db-row .db-lbl { grid-column: 1 / -1; }
     .db-axis .db-lbl { display: none; }
   }
