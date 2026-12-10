@@ -1,6 +1,6 @@
 ---
 title: "Practice Run."
-tagline: "A practice mode where leaders get feedback on each behavior before it counts."
+tagline: "A practice mode that gives leaders behavior-level feedback before an assessment counts toward a badge."
 role: "Lead Designer"
 year: 2026
 client: "Central Learning Solutions"
@@ -9,12 +9,12 @@ accent: lime
 highlight: "Practice Run"
 stack: ["HTML", "CSS", "JavaScript", "ElevenLabs"]
 summary:
-  problem: "Operations managers take a strict AI-scored certification with no way to practice first. After seeing their scores, they rated its fairness 2.3 out of 5."
-  solution: "Practice Run reuses the Skill Passport scenarios with feedback turned on. A leader works a real scenario, sees what they did, what good looks like, and why it matters, then tries again. Practice never counts toward a badge."
-  outcome: "I built a self-playing prototype and a narrated demo to make the case for building it in 2027. It's a concept and isn't built yet."
+  problem: "Skill Passport assesses behaviors in AI-scored certifications, and leaders had no way to practice before an attempt counted toward a badge. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5."
+  solution: "Practice Run uses the same scenarios and scoring engine with feedback turned on. A leader sees what good looks like, tries a different approach, and gets training tied to the behavior they haven't shown. Practice never counts toward a badge."
+  outcome: "The prototype shows how leaders could build skill before certification without a manager sitting with them. Managers can follow progress between check-ins instead of watching every practice."
 results:
-  - { value: "4", label: "Screens, from practice plan to manager view" }
-  - { value: "4:00", label: "Narrated demo video" }
+  - { value: "On demand", label: "Practice and feedback without a manager-led session" }
+  - { value: "Per behavior", label: "Training tied to the behavior not shown" }
 order: -2.5
 featured: false
 cover: /case-studies/practice-run/cover.jpg
@@ -27,9 +27,9 @@ next: skill-passport
 
 <ProblemBlock>
 
-Operations managers get no safe place to practice the decisions a certification tests. In [Skill Passport](/work/skill-passport/), an AI-scored certification in Lean problem solving, a leader talks through a realistic floor problem and the AI scores each behavior. The first time a leader works one of those scenarios is also the time it counts.
+[Skill Passport](/work/skill-passport/) is a platform for behavior-based assessments. A leader works through a realistic floor problem, and the AI scores each behavior. In the certification, the first attempt counts toward a badge. There is no way to get feedback and try again before that.
 
-The scorer is strict. When experts and the AI disagree on a behavior, the AI is the stricter one 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for the multiple choice version. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round. Their managers can't coach each leader through scenarios by hand, because that takes the same in-person time the observation checklists already use up.
+Practice matters here because the scorer is strict. When experts and the AI disagree on a behavior, the AI is stricter 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for the multiple choice version. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round. Managers can't coach every leader through every scenario by hand. Leaders need a way to get that feedback without another manager-led session.
 
 </ProblemBlock>
 
@@ -37,11 +37,11 @@ The scorer is strict. When experts and the AI disagree on a behavior, the AI is 
 
 <Callout variant="solution">
 
-Practice Run is a practice mode for Skill Passport's AI-scored certification scenarios. A leader works the same kind of scenario, gets feedback on each behavior during the conversation, and can try again. Practice never counts toward a badge, and feedback is always off when a scenario is scored for certification.
+Practice Run uses Skill Passport's scenarios and scoring engine with feedback turned on. A leader works a scenario, sees what good looks like for each behavior, and tries a different approach. Practice never counts toward a badge, and feedback stays off during certification.
 
 </Callout>
 
-I designed the flow around one fictional leader, Jordan. Jordan packed boxes for three years and is now an area manager six months into the role, leading people they used to work beside. Jordan's last checkpoint showed one capability that needs help, Critical Thinking, before the next manager checkpoint.
+I designed the flow around one fictional leader, Jordan. Jordan packed boxes for three years and is now an area manager six months into the role, leading people they used to work beside. Jordan's last manager check-in showed a gap in Critical Thinking.
 
 <DataCard
   eyebrow="The flow"
@@ -59,22 +59,22 @@ I designed the flow around one fictional leader, Jordan. Jordan packed boxes for
   />
 </DataCard>
 
-Every feedback card has three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. When Jordan blames staffing after looking at one dashboard, the card says so, and suggests talking to the packing team or walking the line before deciding.
+Every feedback card has three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. Jordan blames staffing after looking at one dashboard. The card names that gap, then suggests talking to the packing team or walking the line before deciding.
 
 <Figure
   src="/case-studies/practice-run/practice.jpg"
   alt="Practice screen: after feedback, Jordan talks to the packing team and walks the line, and the panel on the right marks three Critical Thinking behaviors as Demonstrated"
   caption="Jordan's next answer, after the feedback. Jordan checks with the packing team and the floor, rules out staffing with data, and three behaviors are marked Demonstrated."
-  wide
+  full
 />
 
-The summary gives each behavior a status: Demonstrated, Demonstrated after feedback, or Not seen yet. Not seen yet is its own status on purpose. A behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words, and the learning plan adds content for the behaviors Jordan hasn't shown yet, instead of a generic course list.
+The summary gives each behavior a status: Demonstrated, Demonstrated after feedback, or Not seen yet. Not seen yet is its own status on purpose. A behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words. The training recommendation is tied to a behavior Jordan hasn't shown yet: "Verifies information accuracy before acting on it" gets the Gemba Go-See Review from the learning library. Every leader gets content for their own gap, instead of the same course list.
 
 <Figure
   src="/case-studies/practice-run/summary.jpg"
-  alt="Practice summary with five Critical Thinking behaviors: three Demonstrated, one of them after feedback, and two Not seen yet with a tip for next time"
-  caption="The practice summary. Each behavior quotes what Jordan said, and the two not seen yet get a tip for next time."
-  wide
+  alt="Practice summary with five Critical Thinking behaviors and a Gemba Go-See Review recommended for Verifies information accuracy before acting on it"
+  caption="The summary quotes Jordan's evidence for each behavior, then ties a training recommendation to the behavior Jordan hasn't shown yet."
+  full
 />
 
 The manager view shows behaviors and trends, never the practice chats. I made that choice so leaders would practice honestly. If a manager could read every attempt, practice would feel like another test.
@@ -83,7 +83,7 @@ The manager view shows behaviors and trends, never the practice chats. I made th
   src="/case-studies/practice-run/journey.jpg"
   alt="Manager view of Jordan's Critical Thinking journey across five practices, with readiness rising from 22% to 45% and feedback moments falling from 4 to 1, and a talking point for the next one-on-one"
   caption="The manager's view of one leader. Readiness climbs across five practices while the feedback needed drops, and the 1:1 card gives one talking point."
-  wide
+  full
 />
 
 I built the prototype as a single HTML page that plays itself, with AI narration and an on-screen cursor timed to the words it names. Most of the revisions were cuts. The overview slide went from about 115 words to about 45.
@@ -91,13 +91,13 @@ I built the prototype as a single HTML page that plays itself, with AI narration
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
-  { value: '4', label: 'Screens, from practice plan to manager view' },
-  { value: '4:00', label: 'Narrated demo video' },
+  { value: 'On demand', label: 'Practice and feedback without a manager-led session' },
+  { value: 'Per behavior', label: 'Training tied to the behavior not shown' },
 ]}>
 
-The prototype and demo video made the case for Practice Run in the team's 2027 plan proposal. Practice Run reuses the Skill Passport engine and scenario pool, so the same scenarios cover both practice and certification.
+The prototype shows how leaders could rehearse before certification without scheduling a manager-led session. The same agent that scores certification scenarios runs each practice, so the feedback uses the same behaviors and standard. Each practice ends with evidence of what the leader showed and a training recommendation tied to the behavior they haven't shown. Managers see progress between check-ins, not the practice chats.
 
-Practice Run is a concept. None of it is built, and it isn't part of the Skill Passport pilot.
+The prototype and narrated demo put that model in the team's 2027 plan proposal. Practice Run is a concept. None of it is built, and it isn't part of the Skill Passport pilot.
 
 </OutcomeBlock>
 
