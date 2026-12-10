@@ -12,9 +12,10 @@ export interface Props {
   step?: number;      // gridline spacing; default 1
   suffix?: string;    // unit after values and the change, e.g. "%" or " pts"
   decimals?: number;  // decimals shown; default 1
+  showValues?: boolean; // print each value above its dot
   deltaSuffix?: string; // unit after the change; defaults to suffix (use " pts" for percentages)
 }
-const { rows, aLabel, bLabel, min = 1, max = 5, step = 1, suffix = '', decimals = 1, deltaSuffix } = Astro.props;
+const { rows, aLabel, bLabel, min = 1, max = 5, step = 1, suffix = '', decimals = 1, deltaSuffix, showValues = false } = Astro.props;
 const dUnit = deltaSuffix ?? suffix;
 const pos = (v: number) => ((v - min) / (max - min)) * 100;
 const ticks = Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => min + i * step);
@@ -26,7 +27,7 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
     <span class="db-key db-key--b"><i></i>{bLabel}</span>
   </div>
 
-  <ul class="db-rows">
+  <ul class={`db-rows${showValues ? ' db-rows--values' : ''}`}>
     {rows.map((r, i) => {
       const lo = Math.min(r.a, r.b);
       const hi = Math.max(r.a, r.b);
@@ -40,6 +41,8 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
             <span class="db-link" style={`left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%`}></span>
             <span class="db-dot db-dot--a" style={`left:${pos(r.a)}%`}></span>
             <span class="db-dot db-dot--b" style={`left:${pos(r.b)}%`}></span>
+            {showValues && <span class="db-val db-val--a" style={`left:${pos(r.a)}%`}>{r.a.toFixed(decimals)}{suffix}</span>}
+            {showValues && <span class="db-val db-val--b" style={`left:${pos(r.b)}%`}>{r.b.toFixed(decimals)}{suffix}</span>}
           </span>
           <span class="db-delta">{fmt(r.d ?? r.b - r.a)}</span>
         </li>
@@ -97,6 +100,13 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
   .db-dot--a { background: var(--bg); box-shadow: inset 0 0 0 2.5px var(--a); z-index: 1; }
   :global([data-theme='dark']) .db-dot--a { background: var(--surf); }
   .db-dot--b { background: var(--b); z-index: 2; box-shadow: 0 0 0 4px color-mix(in oklab, var(--b) 18%, transparent); }
+  .db-val {
+    position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .db-val--a { color: var(--text-soft); }
+  .db-val--b { color: var(--b); }
+  .db-rows--values { gap: 22px; padding-top: 18px; }
   .db-delta {
     font-family: var(--font-mono); font-size: 13px; font-weight: 600;
     text-align: right; color: var(--b);
