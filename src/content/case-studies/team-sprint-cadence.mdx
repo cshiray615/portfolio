@@ -20,7 +20,7 @@ order: -0.5
 featured: false
 next: tamrack-evaluation
 thumb: /case-studies/team-sprint-cadence/card-chart.png
-thumbAlt: "Bar chart of Q3 planned vs logged hours: meetings 415 planned and 1,192 logged, task work 1,256 planned and 1,185 logged as focus time"
+thumbAlt: "Paired bar chart of Q3 planned vs logged hours: meetings 415 planned and 1,192 logged, task work 1,256 planned and 1,185 logged"
 thumbFit: contain
 ---
 
@@ -67,23 +67,24 @@ I designed our sprint so each meeting answers one of those three problems. The d
 
 Logging all of this by hand every day wouldn't have lasted, so the team used AI agent skills to keep the records consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields each time. It counts meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review uses the same rules, a week in July can be compared with a week in November.
 
-In October I compared the plan with the logs for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days Asana held 1,671 planned hours, and people logged 2,377. Focus time came in close to the task work people had planned. Most of the extra hours were meetings.
+In October I compared the plan with the logs for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days Asana held 1,671 planned hours, and people logged 2,377. Task work logged came in close to plan. Most of the extra hours were meetings.
 
 <DataCard
   eyebrow="Q3 plan vs actual"
   title="Logged meetings ran almost 3 times the plan"
-  caption="Hours planned in Asana and hours logged in the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
+  caption="Hours planned in Asana and hours logged in the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Task work logged is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
   accent="lime"
 >
-  <BarChart
-    accent="lime"
+  <GroupedBarChart
+    suffix=" h"
     max={1300}
-    labelWidth={170}
-    data={[
-      { label: 'Meetings planned', value: 415, suffix: 'h', accent: 'muted' },
-      { label: 'Meetings logged', value: 1192, suffix: 'h', accent: 'vermillion' },
-      { label: 'Task work planned', value: 1256, suffix: 'h', accent: 'muted' },
-      { label: 'Focus time logged', value: 1185, suffix: 'h' },
+    series={[
+      { name: 'Planned in Asana', accent: 'muted' },
+      { name: 'Logged in the daily log', accent: 'vermillion' },
+    ]}
+    groups={[
+      { label: 'Meetings', values: [415, 1192] },
+      { label: 'Task work', values: [1256, 1185] },
     ]}
   />
 </DataCard>
