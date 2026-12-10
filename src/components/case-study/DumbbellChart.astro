@@ -12,10 +12,12 @@ export interface Props {
   step?: number;      // gridline spacing; default 1
   suffix?: string;    // unit after values and the change, e.g. "%" or " pts"
   decimals?: number;  // decimals shown; default 1
+  target?: number;      // draws a dashed target line at this value
+  targetLabel?: string; // legend text for the target line
   showValues?: boolean; // print each value above its dot
   deltaSuffix?: string; // unit after the change; defaults to suffix (use " pts" for percentages)
 }
-const { rows, aLabel, bLabel, min = 1, max = 5, step = 1, suffix = '', decimals = 1, deltaSuffix, showValues = false } = Astro.props;
+const { rows, aLabel, bLabel, min = 1, max = 5, step = 1, suffix = '', decimals = 1, deltaSuffix, showValues = false, target, targetLabel } = Astro.props;
 const dUnit = deltaSuffix ?? suffix;
 const pos = (v: number) => ((v - min) / (max - min)) * 100;
 const ticks = Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => min + i * step);
@@ -25,6 +27,7 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
   <div class="db-legend" aria-hidden="true">
     <span class="db-key db-key--a"><i></i>{aLabel}</span>
     <span class="db-key db-key--b"><i></i>{bLabel}</span>
+    {target !== undefined && <span class="db-key db-key--t"><i></i>{targetLabel ?? `Target: ${target}${suffix}`}</span>}
   </div>
 
   <ul class={`db-rows${showValues ? ' db-rows--values' : ''}`}>
@@ -38,6 +41,7 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
           <span class="db-lbl">{r.label}</span>
           <span class="db-track">
             {ticks.map((t) => <span class="db-grid" style={`left:${pos(t)}%`}></span>)}
+            {target !== undefined && <span class="db-target" style={`left:${pos(target)}%`}></span>}
             <span class="db-link" style={`left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%`}></span>
             <span class="db-dot db-dot--a" style={`left:${pos(r.a)}%`}></span>
             <span class="db-dot db-dot--b" style={`left:${pos(r.b)}%`}></span>
@@ -54,6 +58,7 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
     <span class="db-lbl"></span>
     <span class="db-track">
       {ticks.map((t) => <span class="db-tick" style={`left:${pos(t)}%`}>{t}{suffix}</span>)}
+      {target !== undefined && !ticks.includes(target) && <span class="db-tick db-tick--t" style={`left:${pos(target)}%`}>{target}{suffix}</span>}
     </span>
     <span class="db-delta"></span>
   </div>
@@ -71,6 +76,12 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
   .db-key i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .db-key--a i { background: var(--bg); box-shadow: inset 0 0 0 2.5px var(--a); }
   .db-key--b i { background: var(--b); }
+  .db-key--t i { width: 0; height: 16px; border-radius: 0; border-left: 2px dashed var(--text); }
+  .db-target {
+    position: absolute; top: -8px; bottom: -8px; width: 0;
+    border-left: 2px dashed var(--text); transform: translateX(-1px); z-index: 0;
+  }
+  .db-tick--t { font-weight: 700; color: var(--text); }
 
   .db-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .db-row, .db-axis {

@@ -95,23 +95,24 @@ The team now logs capacity every day and can show planned against actual hours f
 
 <DataCard
   eyebrow="Q3 to Q4"
-  title="Fewer long days, and more meeting time in the plan"
-  caption="The 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. A long day is more than 8 logged meeting and focus hours. Meeting time in the plan is meeting hours with an Asana estimate, as a share of meeting hours logged."
+  title="Planned work held at the 30-hour target, and the gap to the real week shrank"
+  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, meetings included. Worked is the meeting and focus hours in the daily log, before Slack and email."
   accent="lime"
 >
   <DumbbellChart
     aLabel="Q3"
     bLabel="Q4"
     min={0}
-    max={60}
-    step={20}
-    suffix="%"
-    deltaSuffix=" pts"
-    decimals={0}
+    max={40}
+    step={10}
+    suffix=" h"
+    decimals={1}
+    target={30}
+    targetLabel="Target: 30 h of planned work a week"
     showValues
     rows={[
-      { label: 'Days over 8 hours', a: 37, b: 31, good: true },
-      { label: 'Meeting time in the plan', a: 40, b: 49 },
+      { label: 'Hours planned', a: 31.0, b: 30.4, good: true },
+      { label: 'Hours worked', a: 35.7, b: 33.0, good: true },
     ]}
   />
 </DataCard>
