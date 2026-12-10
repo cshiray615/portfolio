@@ -45,8 +45,8 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
             <span class="db-link" style={`left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%`}></span>
             <span class="db-dot db-dot--a" style={`left:${pos(r.a)}%`}></span>
             <span class="db-dot db-dot--b" style={`left:${pos(r.b)}%`}></span>
-            {showValues && <span class="db-val db-val--a" style={`left:${pos(r.a)}%`}>{r.a.toFixed(decimals)}{suffix}</span>}
-            {showValues && <span class="db-val db-val--b" style={`left:${pos(r.b)}%`}>{r.b.toFixed(decimals)}{suffix}</span>}
+            {showValues && <span class={`db-val db-val--a ${r.a <= r.b ? 'db-val--left' : 'db-val--right'}`} style={`left:${pos(r.a)}%`}>{r.a.toFixed(decimals)}{suffix}</span>}
+            {showValues && <span class={`db-val db-val--b ${r.b < r.a ? 'db-val--left' : 'db-val--right'}`} style={`left:${pos(r.b)}%`}>{r.b.toFixed(decimals)}{suffix}</span>}
           </span>
           <span class="db-delta">{fmt(r.d ?? r.b - r.a)}</span>
         </li>
@@ -112,12 +112,14 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
   :global([data-theme='dark']) .db-dot--a { background: var(--surf); }
   .db-dot--b { background: var(--b); z-index: 2; box-shadow: 0 0 0 4px color-mix(in oklab, var(--b) 18%, transparent); }
   .db-val {
-    position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%);
+    position: absolute; top: 50%;
     font-family: var(--font-mono); font-size: 12px; font-weight: 700; white-space: nowrap;
   }
+  .db-val--left  { transform: translate(calc(-100% - 12px), -50%); }
+  .db-val--right { transform: translate(12px, -50%); }
   .db-val--a { color: var(--text-soft); }
   .db-val--b { color: var(--b); }
-  .db-rows--values { gap: 22px; padding-top: 18px; }
+  .db-rows--values { gap: 14px; }
   .db-delta {
     font-family: var(--font-mono); font-size: 13px; font-weight: 600;
     text-align: right; color: var(--b);
@@ -128,7 +130,7 @@ const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(decimals)}${dUnit}`;
   .db-axis .db-track { height: 16px; }
   .db-tick {
     position: absolute; transform: translateX(-50%);
-    font-family: var(--font-mono); font-size: 11px; color: var(--text-soft);
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); white-space: nowrap;
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
