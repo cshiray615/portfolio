@@ -1,6 +1,6 @@
 ---
 title: "Making the Workload Visible."
-tagline: "Scrum, capacity planning, and planned-vs-actual hours for a learning team running several programs on one board."
+tagline: "Scrum, capacity planning, and planned versus actual hours for a learning team running several programs on one board."
 role: "Sprint Facilitator & Capacity Planning"
 year: 2026
 client: "Central Learning Solutions"
@@ -9,9 +9,9 @@ accent: lime
 highlight: "Visible"
 stack: ["Scrum", "Asana", "Articulate 360", "Data analysis"]
 summary:
-  problem: "Several programs shared one sprint board with no shared way to rank competing work. People worked long days without knowing what was most urgent, and the team couldn't show what a priority change would cost the org's goals."
-  solution: "I taught the team Scrum, ran every sprint event with a capacity check built in, and compared the hours people planned in Asana with the hours they logged each day."
-  outcome: "The Q3 comparison showed the team logging 142% of its planned hours, most of it in unplanned meetings. The team then set an 85% planning ceiling. In Q4, meeting time fell and fewer days ran past 8 hours."
+  problem: "Several programs shared one sprint board, and the team had no shared way to rank competing work. People worked long days without knowing what was most urgent, and nobody could show what a priority change would cost the org's goals."
+  solution: "I taught the team Scrum, added a capacity check to every sprint event, and compared the hours people planned in Asana with the hours they logged each day."
+  outcome: "In Q3 the team logged 142% of its planned hours, and most of the extra time was meetings nobody had planned. The team then capped planning at 85% of each person's time. In Q4, meeting time fell and fewer days ran past 8 hours."
 results:
   - { value: "142%", label: "Of planned hours logged in Q3" }
   - { value: "3.8 → 3.0", label: "Meeting hours a day, Q3 to Q4" }
@@ -26,9 +26,9 @@ thumbFit: contain
 
 <ProblemBlock>
 
-Our team runs several programs from one sprint board, including an AI-scored certification, an AI fluency program, and a two-day AI leadership sprint. Every program had urgent work, and we had no shared way to decide what came first. People worked long days to keep everything moving without knowing what was most urgent. When leadership changed direction, nobody could show what the change would push back, or which of the org's goals it would affect.
+Our team runs several programs from one sprint board, including an AI-scored certification, an AI fluency program, and a two-day AI leadership sprint. Every program had urgent work, and we had no shared way to decide what came first. People worked long days to keep everything moving without knowing which work mattered most. When leadership changed direction, nobody could show what the change would push back or which of the org's goals it would affect.
 
-The team's retro said the same thing. All 6 people who added cards to the Q3 retro flagged direction changes, and those changes fed 7 of the 8 pain themes.
+The Q3 retro said the same thing. All 6 people who added cards mentioned direction changes, and direction changes were behind 7 of the 8 themes in the retro.
 
 </ProblemBlock>
 
@@ -36,40 +36,38 @@ The team's retro said the same thing. All 6 people who added cards to the Q3 ret
 
 <Callout variant="solution">
 
-I gave the team a way to plan against the hours it actually had. I taught Scrum, ran every sprint event with a capacity check built in, and put planned hours next to logged hours, so the gap became something we could see and act on.
+I gave the team a way to plan against the hours it actually had. I taught Scrum, added a capacity check to every sprint event, and put planned hours next to logged hours, so we could see where a week went over plan and decide what to move.
 
 </Callout>
 
-I started with shared vocabulary. In March I built a Scrum intro course in Articulate 360 and ran it as a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events.
+I started with a shared vocabulary. In March I built a Scrum intro course in Articulate 360 and taught it in a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events. In September I added a Sprint Review, because the retro showed the team had no time set aside to look at finished work. Each person gets 2 to 3 minutes to show their work against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
 
-Each sprint event collects one piece of the data, and the analysis puts the pieces together. Planning gives the plan. The daily log gives the actuals for the same days. The review and the retro explain the gap between them.
+Each event records something the capacity analysis needs. Planning sets the plan, the daily log records what actually happened on the same days, and the review and retro explain the difference.
 
 <DataCard
   eyebrow="The cadence"
-  title="Each event adds one piece of the analysis"
-  caption="Planned and logged hours are compared on the same days. The review and retro supply the reasons a person's week ran over or under its plan."
+  title="What each event adds to the analysis"
+  caption="The plan and the logged hours are compared day by day. The review and retro explain why a person's week ran over or under plan."
 >
   <ProcessDiagram
     accent="lime"
     steps={[
-      { num: '01', label: 'Plan', desc: 'Each person states a Definition of Done and checks their estimated hours in Asana. Feeds the plan.' },
-      { num: '02', label: 'Log', desc: 'Meeting hours, focus hours, and messages sent, every day. Feeds the actuals.' },
-      { num: '03', label: 'Review', desc: 'Each commitment marked done, partly done, or not done against its Definition of Done. Feeds what slipped.' },
-      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting. Feeds why it slipped.' },
+      { num: '01', label: 'Plan', desc: 'Each person states a Definition of Done and checks their estimated hours in Asana. This is the plan.' },
+      { num: '02', label: 'Log', desc: 'Meeting hours, focus hours, and messages sent, every day. These are the actual hours.' },
+      { num: '03', label: 'Review', desc: 'Each commitment marked done, partly done, or not done. This shows what slipped.' },
+      { num: '04', label: 'Retro', desc: 'What got in the way, filled in before the meeting. This explains why.' },
     ]}
   />
 </DataCard>
 
-Tracking this by hand every day would have fallen apart in a few weeks, so the team used AI agent skills to keep it consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields every time: meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review follows the same rules, a week from July compares fairly with a week from November.
+Logging all of this by hand every day wouldn't have lasted, so the team used AI agent skills to keep the records consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields each time. It counts meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review uses the same rules, a week in July can be compared with a week in November.
 
-The retro shaped the cadence too. When the team said it needed time to look at finished work, I added a Sprint Review in September. Each person gets 2 to 3 minutes against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
-
-In October I compared the two records for Q3: 335 logged days across 7 people, from July 1 to September 30. Asana held 1,671 planned hours on those days, and people logged 2,377. Task work was close to plan. Meetings were most of the gap.
+In October I compared the plan with the logs for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days Asana held 1,671 planned hours, and people logged 2,377. Focus time came in close to the task work people had planned. Most of the extra hours were meetings.
 
 <DataCard
   eyebrow="Q3 plan vs actual"
-  title="Meetings were the work nobody planned"
-  caption="Hours planned in Asana against hours logged in the daily log, on the same 335 days, July 1 to September 30, 2026. 7 people. Planned hours spread each task's estimate across its dates, the way Asana's workload view does."
+  title="Logged meetings ran almost 3 times the plan"
+  caption="Hours planned in Asana and hours logged in the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
   accent="lime"
 >
   <BarChart
@@ -85,18 +83,18 @@ In October I compared the two records for Q3: 335 logged days across 7 people, f
   />
 </DataCard>
 
-I built the agenda for the team's Q4 planning summit from that comparison and the retro. The team set a capacity baseline: commit no more than 85% of each person's time, and leave about 15% for meetings and leadership pivots. Everyone sized their Q4 work against that ceiling. On the first pass nearly everyone came out over 100%, so we moved work below the line before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or direction change arrives mid-quarter: what comes off the plate?
+I built the agenda for the team's Q4 planning summit from that comparison and the retro. The team agreed to commit no more than 85% of each person's time and leave about 15% for meetings and leadership changes. On the first pass, nearly everyone was planned over 100%, so we moved lower-priority work out of the Q4 commitments before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or a change in direction arrives mid-quarter: what comes off the plate?
 
 </ProcessBlock>
 
 <OutcomeBlock>
 
-The team now logs capacity every day and can show planned against actual hours for any person, week, or program. A priority change becomes a trade we can show: the hours it takes, and the committed work that moves. Our Q4 commitments went into Asana sized to the 85% ceiling, so the people who depend on us get dates based on the hours we have.
+The team now logs its hours every day and can compare planned and actual hours for any person, week, or program. When a new request comes in, we can show how many hours it takes and which committed work would move to make room. Our Q4 commitments went into Asana sized to the 85% ceiling, so the teams that depend on us get dates based on the hours we actually have.
 
 <DataCard
   eyebrow="Q3 to Q4"
-  title="Planned work held at the 30-hour target, and the gap to the real week shrank"
-  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, meetings included. Worked is the meeting and focus hours in the daily log, before Slack and email."
+  title="Planned hours stayed at the 30-hour target, and worked hours moved closer to it"
+  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, including meetings. Worked is meeting and focus hours from the daily log, not counting time on Slack and email."
   accent="lime"
 >
   <DumbbellChart
@@ -121,8 +119,8 @@ The team now logs capacity every day and can show planned against actual hours f
 
 <LessonsBlock title="What I learned and what's next">
 
-Seeing the gap came before closing it. Meetings improved first because they're the easiest work to plan. Task estimates haven't caught up: a person's week still misses their plan by a median of about 7 hours, the same as in Q3.
+Making the gap visible came first, and closing it is slower. Meetings improved first, since they're the easiest work to put on a plan. Task estimates haven't caught up yet: a person's week still misses its plan by a median of about 7 hours, the same as in Q3.
 
-Next is estimating task work as carefully as meetings, starting with the plans that run furthest from the logs. When estimates get closer to the hours people actually work, the dates we give the teams that depend on us will hold up better.
+Next is estimating task work as carefully as meetings, starting with the weeks where the plan and the log are furthest apart. The closer estimates get to the hours people actually work, the better the dates we give other teams will hold.
 
 </LessonsBlock>
