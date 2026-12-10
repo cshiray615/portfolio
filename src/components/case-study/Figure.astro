@@ -9,12 +9,15 @@ export interface Props {
   // full content width (up to the page container). Use for wide/detailed images
   // that would be illegible when shrunk into the narrow column.
   wide?: boolean;
+  // Like wide, but aligned with the page container instead of the reading
+  // column. Use when wide still leaves the image too small to read.
+  full?: boolean;
 }
-const { src, caption, alt, bg, align = 'left', wide = false } = Astro.props;
+const { src, caption, alt, bg, align = 'left', wide = false, full = false } = Astro.props;
 ---
 
-<div class={wide ? 'container cs-figure-widewrap' : 'cs-figure-bare'}>
-  <figure class={wide ? 'cs-figure cs-figure--wide' : `cs-figure cs-figure--${align}`}>
+<div class={full ? 'cs-figure-fullwrap' : wide ? 'container cs-figure-widewrap' : 'cs-figure-bare'}>
+  <figure class={full ? 'cs-figure cs-figure--full' : wide ? 'cs-figure cs-figure--wide' : `cs-figure cs-figure--${align}`}>
     <button
       type="button"
       class="cs-figure-trigger"
@@ -35,6 +38,21 @@ const { src, caption, alt, bg, align = 'left', wide = false } = Astro.props;
   /* Non-wide wrapper is transparent so existing inline behavior is unchanged */
   .cs-figure-bare { display: contents; }
   .cs-figure-widewrap { margin: 40px auto; }
+
+  /* Full: same width as the page container, aligned to its left edge. */
+  .cs-figure-fullwrap {
+    width: min(1168px, calc(100vw - 112px));
+    width: 100cqw;
+    margin: 40px 0;
+  }
+  .cs-figure.cs-figure--full {
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .cs-figure-fullwrap { width: 100%; }
+  }
 
   .cs-figure {
     margin: 32px 0;
@@ -75,6 +93,9 @@ const { src, caption, alt, bg, align = 'left', wide = false } = Astro.props;
   /* Wide figures: let the image fill the container width */
   .cs-figure--wide .cs-figure-trigger img { width: 100%; }
   .cs-figure--wide figcaption { text-align: center; }
+  .cs-figure--full .cs-figure-trigger { width: 100%; }
+  .cs-figure--full .cs-figure-trigger img { width: 100%; }
+  .cs-figure--full figcaption { text-align: center; }
 
   .cs-figure figcaption {
     margin-top: 10px;
