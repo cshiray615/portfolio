@@ -10,17 +10,17 @@ highlight: "Visible"
 stack: ["Scrum", "Asana", "Articulate 360", "Data analysis"]
 summary:
   problem: "Priorities kept shifting, which made it hard for the team to be transparent about its work, give dates that held, or show what a new priority would push back. Like many L&D teams, we also couldn't show how much work we actually did."
-  solution: "I taught the team Scrum, added a capacity check to every sprint event, and compared the hours people planned in Asana with the hours they logged each day."
-  outcome: "In Q3 the team logged 142% of its planned hours, and most of the extra time was meetings nobody had planned. The team then set a target of 30 hours of planned work per person per week. In Q4, meeting time fell and fewer days ran past 8 hours."
+  solution: "I taught the team Scrum, added a capacity check to every sprint event, and compared planned hours in Asana with actual hours from the daily log."
+  outcome: "In Q3 the team's actual hours came to 142% of plan, and most of the extra time was meetings nobody had planned. The team then set a target of 30 hours of planned work per person per week. In Q4, meeting time fell and fewer days ran past 8 hours."
 results:
-  - { value: "142%", label: "Of planned hours logged in Q3" }
+  - { value: "142%", label: "Actual hours as a share of plan, Q3" }
   - { value: "3.8 → 3.0", label: "Meeting hours a day, Q3 to Q4" }
   - { value: "37% → 31%", label: "Days over 8 hours, Q3 to Q4" }
 order: -0.5
 featured: false
 next: tamrack-evaluation
 thumb: /case-studies/team-sprint-cadence/card-chart.png
-thumbAlt: "Paired bar chart of Q3 planned vs logged hours: meetings 415 planned and 1,192 logged, task work 1,256 planned and 1,185 logged"
+thumbAlt: "Paired bar chart of Q3 planned vs actual hours: meetings 415 planned and 1,192 actual, task work 1,256 planned and 1,185 actual"
 thumbFit: contain
 ---
 
@@ -42,7 +42,7 @@ The team said the same thing in our Q3 retrospective, a meeting where we look ba
 
 <Callout variant="solution">
 
-I gave the team a way to plan against the hours it actually had. I taught Scrum, added a capacity check to every sprint event, and put planned hours next to logged hours, so we could see where a week went over plan and decide what to move.
+I gave the team a way to plan against the hours it actually had. I taught Scrum, added a capacity check to every sprint event, and put planned hours next to actual hours, so we could see where a week went over plan and decide what to move.
 
 </Callout>
 
@@ -53,7 +53,7 @@ I designed our sprint so each meeting answers one of those three problems. The d
 <DataCard
   eyebrow="Our sprint"
   title="Two weeks, five meetings, and a log every day"
-  caption="The plan and the logged hours are compared day by day. The review and the retrospective explain why a person's week ran over or under plan."
+  caption="Planned and actual hours are compared day by day. The review and the retrospective explain why a person's week ran over or under plan."
 >
   <SprintCalendar
     lanes={[
@@ -67,20 +67,20 @@ I designed our sprint so each meeting answers one of those three problems. The d
 
 Logging all of this by hand every day wouldn't have lasted, so the team used AI agent skills to keep the records consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields each time. It counts meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review uses the same rules, a week in July can be compared with a week in November.
 
-In October I compared the plan with the logs for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days Asana held 1,671 planned hours, and people logged 2,377. Task work logged came in close to plan. Most of the extra hours were meetings.
+In October I compared planned and actual hours for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days the plan in Asana held 1,671 hours, and actual hours came to 2,377. Actual task work came in close to plan. Most of the extra hours were meetings.
 
 <DataCard
   eyebrow="Q3 plan vs actual"
-  title="Logged meetings ran almost 3 times the plan"
-  caption="Hours planned in Asana and hours logged in the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Task work logged is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
+  title="Actual meeting hours ran almost 3 times the plan"
+  caption="Planned hours from Asana and actual hours from the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Actual task work is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
   accent="lime"
 >
   <GroupedBarChart
     suffix=" h"
     max={1300}
     series={[
-      { name: 'Planned in Asana', accent: 'muted' },
-      { name: 'Logged in the daily log', accent: 'vermillion' },
+      { name: 'Planned', accent: 'muted' },
+      { name: 'Actual', accent: 'vermillion' },
     ]}
     groups={[
       { label: 'Meetings', values: [415, 1192] },
@@ -99,8 +99,8 @@ The team now logs its hours every day and can compare planned and actual hours f
 
 <DataCard
   eyebrow="Q3 to Q4"
-  title="Planned hours stayed at the 30-hour target, and worked hours moved closer to it"
-  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, including meetings. Worked is meeting and focus hours from the daily log, not counting time on Slack and email."
+  title="From Q3 to Q4, actual hours moved closer to the plan"
+  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, including meetings. Actual is meeting and focus hours from the daily log, not counting time on Slack and email."
   accent="lime"
 >
   <DumbbellChart
@@ -116,7 +116,7 @@ The team now logs its hours every day and can compare planned and actual hours f
     showValues
     rows={[
       { label: 'Hours planned', a: 31.0, b: 30.4, good: true },
-      { label: 'Hours worked', a: 35.7, b: 33.0, good: true },
+      { label: 'Actual hours', a: 35.7, b: 33.0, good: true },
     ]}
   />
 </DataCard>
