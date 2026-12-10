@@ -154,6 +154,9 @@ em { font-family: var(--font-serif); font-style: italic; }
 @media (max-width: 640px) {
   .container { padding: 0 24px; }
 }
+/* Case study blocks are query containers, so a full-width figure can span the
+   container's content box (100cqw) without counting the scrollbar. */
+.cs-block > .container { container-type: inline-size; }
 
 .section {
   padding: 96px 0;
