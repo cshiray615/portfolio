@@ -1,7 +1,8 @@
 ---
 // Three overlapping circles, one per data source, with the shared finding in
-// the middle. Each source gets a label and the figure that supports the
-// finding. Place inside <DataCard>.
+// the middle. Source labels sit outside the circles so no text crosses a
+// circle's edge, and the three-way overlap is large enough to hold the
+// finding. Place inside <DataCard full>.
 export interface Source {
   label: string;   // e.g. "Exam surveys"
   stat: string;    // e.g. "35% and 59% agreed"
@@ -13,13 +14,27 @@ export interface Props {
 }
 const { sources, center } = Astro.props;
 const [a, b, c] = sources;
+
+// Geometry, in viewBox units (1000 x 700). Equal circles, centers 160 apart,
+// so the overlap of all three is about 175 across.
+const R = 180;
+const A = { x: 420, y: 240 };
+const B = { x: 580, y: 240 };
+const C = { x: 500, y: 379 };
 ---
 
 <figure class="tv" aria-label={`${center}. Supported by ${sources.map((s) => `${s.label}: ${s.stat}`).join('; ')}.`}>
-  <svg class="tv-svg" viewBox="0 0 600 520" aria-hidden="true">
-    <circle class="tv-c tv-c--a" cx="210" cy="190" r="165" />
-    <circle class="tv-c tv-c--b" cx="390" cy="190" r="165" />
-    <circle class="tv-c tv-c--c" cx="300" cy="345" r="165" />
+  <svg class="tv-svg" viewBox="0 0 1000 700" aria-hidden="true">
+    <defs>
+      <clipPath id="tv-clip-b"><circle cx={B.x} cy={B.y} r={R} /></clipPath>
+      <clipPath id="tv-clip-c"><circle cx={C.x} cy={C.y} r={R} /></clipPath>
+    </defs>
+    <circle class="tv-c tv-c--a" cx={A.x} cy={A.y} r={R} />
+    <circle class="tv-c tv-c--b" cx={B.x} cy={B.y} r={R} />
+    <circle class="tv-c tv-c--c" cx={C.x} cy={C.y} r={R} />
+    <g clip-path="url(#tv-clip-b)">
+      <circle class="tv-core" cx={A.x} cy={A.y} r={R} clip-path="url(#tv-clip-c)" />
+    </g>
   </svg>
   <div class="tv-lbl tv-lbl--a">
     <b>{a.label}</b>
@@ -42,23 +57,23 @@ const [a, b, c] = sources;
 <style>
   .tv {
     position: relative;
-    margin: 8px auto 0;
-    max-width: 600px;
-    aspect-ratio: 600 / 520;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 1000 / 700;
   }
-  .tv-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .tv-c { stroke-width: 2; }
-  .tv-c--a { fill: color-mix(in oklab, var(--tertiary-loud) 16%, transparent); stroke: var(--tertiary-loud); }
-  .tv-c--b { fill: color-mix(in oklab, var(--vermillion) 14%, transparent); stroke: var(--vermillion); }
-  .tv-c--c { fill: color-mix(in oklab, var(--lime) 16%, transparent); stroke: var(--lime-ink); }
+  .tv-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tv-c { stroke-width: 2.5; }
+  .tv-c--a { fill: color-mix(in oklab, var(--tertiary-loud) 14%, transparent); stroke: var(--tertiary-loud); }
+  .tv-c--b { fill: color-mix(in oklab, var(--vermillion) 12%, transparent); stroke: var(--vermillion); }
+  .tv-c--c { fill: color-mix(in oklab, var(--lime) 14%, transparent); stroke: var(--lime-ink); }
+  .tv-core { fill: color-mix(in oklab, var(--text) 12%, transparent); stroke: none; }
 
   .tv-lbl {
     position: absolute;
-    width: 30%;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    text-align: center;
+    gap: 6px;
     color: var(--text);
   }
   .tv-lbl b {
@@ -68,45 +83,52 @@ const [a, b, c] = sources;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
+  .tv-lbl--a b { color: var(--tertiary-loud); }
+  .tv-lbl--b b { color: var(--vermillion); }
+  .tv-lbl--c b { color: var(--lime-ink); }
   .tv-stat {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(15px, 2.2vw, 20px);
+    font-size: clamp(17px, 2vw, 22px);
     line-height: 1.1;
   }
   .tv-detail {
     font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 14px;
+    line-height: 1.4;
     color: var(--text-soft);
   }
-  .tv-lbl--a { left: 6%;  top: 18%; }
-  .tv-lbl--b { right: 6%; top: 18%; }
-  .tv-lbl--c { left: 35%; bottom: 6%; }
 
+  /* Labels sit in the clear space beside and below the circles:
+     circle A spans x 240-600, B spans 400-760, C reaches y 559. */
+  .tv-lbl--a { left: 0; width: 21%; top: 24%; text-align: right; align-items: flex-end; }
+  .tv-lbl--b { right: 0; width: 21%; top: 24%; text-align: left; align-items: flex-start; }
+  .tv-lbl--c { left: 50%; width: 40%; top: 82%; transform: translateX(-50%); text-align: center; align-items: center; }
+
+  /* The finding, centered on the three-way overlap (500, 286). */
   .tv-center {
     position: absolute;
-    left: 37%;
-    top: 40%;
-    width: 26%;
+    left: 50%;
+    top: 40.9%;
+    width: 15.5%;
+    transform: translate(-50%, -50%);
     text-align: center;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(12px, 1.7vw, 15px);
+    font-size: clamp(12px, 1.45vw, 16px);
     line-height: 1.2;
     color: var(--text);
   }
 
-  @media (max-width: 540px) {
-    .tv { aspect-ratio: auto; }
+  @media (max-width: 720px) {
+    .tv { aspect-ratio: auto; display: flex; flex-direction: column; gap: 14px; }
     .tv-svg { display: none; }
-    .tv-lbl, .tv-center { position: static; width: auto; }
-    .tv { display: flex; flex-direction: column; gap: 14px; }
-    .tv-lbl { padding: 12px 14px; border-radius: 12px; text-align: left; }
+    .tv-lbl, .tv-center { position: static; width: auto; transform: none; }
+    .tv-lbl { padding: 12px 14px; border-radius: 12px; text-align: left; align-items: flex-start; }
     .tv-lbl--a { background: color-mix(in oklab, var(--tertiary-loud) 14%, transparent); }
     .tv-lbl--b { background: color-mix(in oklab, var(--vermillion) 12%, transparent); }
     .tv-lbl--c { background: color-mix(in oklab, var(--lime) 14%, transparent); }
-    .tv-center { order: 4; padding: 12px 14px; border: 2px solid var(--text); border-radius: 12px; font-size: 16px; }
+    .tv-center { order: 4; padding: 12px 14px; border: 2px solid var(--text); border-radius: 12px; font-size: 16px; text-align: left; }
     .tv-center::before { content: 'All three point to: '; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
   }
 </style>
