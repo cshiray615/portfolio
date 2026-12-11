@@ -21,7 +21,16 @@ import ContactBlock from '~/components/ContactBlock.astro';
       </h1>
 
       <p class="about-lede">
-        Senior Tech Instructional Designer, <strong>10 years</strong> in. Most of what I get asked for is a course. Most of what's needed is something else: a job aid, a checklist, a process change, the right tool, or simply removing the nonsense rock from everyone's shoe. Below is how I think about that gap, and the projects where I had to prove it.
+        Senior Tech Instructional Designer, <strong>10 years</strong> in. Most of what I get asked for is a course. Most of what's needed is something else: a job aid, a checklist, a process change, the right tool, or simply removing the nonsense rock from everyone's shoe.
+      </p>
+      <p class="about-lede">
+        This year, the right tool didn't exist. In one month, 99.9% of the in-person checklists for new leaders ended in a pass, so they couldn't tell anyone who was ready. <a href="/work/skill-passport">Skill Passport</a> tests those leaders a different way. Managers work through realistic workplace scenarios, and AI grades the leadership skills they show. I designed it, wrote all of its code, and got it live for 100 managers at 15 sites. When leaders rated the scenarios low on realism, I <a href="/work/pilot-field-research">went to 3 of those sites and asked why</a>. Many of the scenarios came from a part of the operation those leaders don't work in.
+      </p>
+      <p class="about-lede">
+        L&amp;D teams have a hard time showing how much work they do, and mine was no different. I <a href="/work/team-sprint-cadence">ran Scrum for our team of 8</a>, and in Q3 the hours we logged came to 142% of what we'd planned. I also taught other designers how I build with AI, and two of them have since built tools of their own.
+      </p>
+      <p class="about-lede">
+        Below is how I think about the distance between what's asked for and what's needed, and the projects where I had to prove it.
       </p>
     </div>
   </header>
@@ -47,6 +56,14 @@ import ContactBlock from '~/components/ContactBlock.astro';
     font-size: clamp(17px, 1.6vw, 19px);
     line-height: 1.65;
     color: var(--text);
+  }
+  .about-lede + .about-lede { margin-top: 18px; }
+  .about-lede a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--vermillion);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
   .about-lede strong {
     color: var(--vermillion-ink);
