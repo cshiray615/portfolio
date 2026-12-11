@@ -1,67 +1,16 @@
 ---
-const roles = [
-  {
-    period: '2026–Present',
-    title: 'Senior Technical Instructional Designer',
-    org: 'Amazon · Central Learning Solutions',
-    impact: [
-      'Designed and built Skill Passport, an AI scenario assessment platform, writing 670 of its 671 commits. 83% of the first 121 scored scenarios needed no expert review, at $0.24 in AI cost per certification against a $15 target.',
-      'Led the design of the first certification, L5 Continuous Improvement: ran a 3-day summit where 12 leaders mapped 9 behaviors and drafted 14 scenarios, then set up a counterbalanced pilot against a multiple-choice version.',
-      "Set up expert calibration before any badge is issued: 3 of 9 experts score each attempt without seeing the AI's score, and so far they match its pass or fail call on 54 of 69 scenarios (78%).",
-      'Ran focus groups at 3 sites (9 themes, 62 codes) and reviewed all 64 pilot transcripts for 251 ranked findings. Leaders rated the AI version higher on 9 of 10 survey questions, including “felt like my job” (3.8 vs 3.0 of 5).',
-      'Built AI-assisted Scenario and Certification Builders (validation, AI review, 3 peer approvals) so designers can create a certification without new code. The AI Fluency team adopted the model for a Q1 2027 pilot.',
-      'Facilitated two 10X AI Leadership workshops where 42 of 48 leaders built a working AI prototype (NPS +58 and +60).',
-      "Introduced Scrum to an 11-person team (19 plannings, 21 retrospectives, 7 sprint reviews) and built a planned vs actual hours dashboard from 341 daily logs to show where the team's time went.",
-    ],
-  },
-  {
-    period: '2025–2026',
-    title: 'Senior Technical Instructional Designer',
-    org: 'Amazon · NA Customer Fulfillment',
-    impact: [
-      'Built two AWS tools for a 7-designer team: a self-serve QA hub (QA time down 95%, 16 hours a week back per designer) and a version-controlled file system for 200+ files in 6 languages (file time down 80%).',
-    ],
-  },
-  {
-    period: '2022–2025',
-    title: 'Technical Instructional Designer',
-    org: 'Amazon · Global Operations and Rapid and Rural Logistics',
-    impact: [
-      'Expanded just-in-time training into Spain Operations, reaching 100K+ learners and $2.3M in productivity gains.',
-      'Built an intake scorecard for 100+ requests a year, cutting decision time from 3 to 4 days to 6 minutes each.',
-      'Retired 399 outdated courses through a content review process, saving 4,390 designer and 14,450 learner hours.',
-    ],
-  },
-  {
-    period: '2021–2022',
-    title: 'Learning Experience Designer',
-    org: 'Amazon · Specialty Fulfillment',
-    impact: [
-      'Launched just-in-time training for 5 processes in 7 countries, saving $12.6M a year with a 20% shorter learning curve.',
-    ],
-  },
-  {
-    period: '2016–2021',
-    title: 'Instructional Designer and Service Desk Trainer',
-    org: 'BNY Mellon · Technology Services Group',
-    impact: [
-      'Designed and taught instructor-led and virtual training for SaaS products and new-hire onboarding (7 to 8 cohorts a year), and wrote job aids and how-to guides for 50,000+ employees worldwide.',
-    ],
-  },
-];
+import { roles as resumeRoles, education, talks as resumeTalks } from '~/lib/resume-data';
 
-const credentials = [
-  { period: 'Expected 2027', title: 'M.S. Organizational Performance & Workplace Learning', detail: 'Boise State University' },
-  { period: 'Graduated',     title: 'B.A. Japanese · Minor in Multimedia Design',           detail: 'Miami University' },
-  { period: '2024',          title: 'AWS Certified AI Practitioner',                        detail: 'Amazon Web Services' },
-  { period: '2026',          title: 'Agentic AI Applications: From Concept to Code',        detail: 'Amazon Machine Learning University' },
-];
+const roles = resumeRoles.map((r) => ({
+  period: r.years,
+  title: r.title,
+  org: `${r.org} · ${r.team}`,
+  impact: r.bullets,
+}));
 
-const talks = [
-  { period: '2026', title: "Designs That Matter: What AI Can't Replace",         detail: 'DevLearn 2026 · about 100 attendees', href: '/work/designs-that-matter-devlearn-2026' },
-  { period: '2025', title: 'Designs That Matter: Creativity Backed by Science', detail: 'DevLearn 2025 · 200+ attendees', href: '/work/designs-that-matter-devlearn-2025' },
-  { period: '2025', title: 'Let AI Do the Heavy Lifting',                         detail: 'DevLearn 2025 · Automating Storyline content inventory', href: '/work/let-ai-do-the-heavy-lifting' },
-];
+const credentials = education.map((e) => ({ period: e.period, title: e.degree, detail: e.school }));
+
+const talks = resumeTalks.map((t) => ({ period: t.year, title: t.title, detail: `${t.event} · ${t.audience}`, href: t.href }));
 
 const memberships = [
   { period: 'Member', title: 'Association for Talent Development (ATD)',           detail: 'The largest US professional org for talent development and L&D practitioners.' },
