@@ -1,0 +1,153 @@
+---
+title: "Making the Workload Visible."
+tagline: "Scrum, capacity planning, and planned versus actual hours for a team whose priorities kept shifting."
+role: "Sprint Facilitator & Capacity Planning"
+year: 2026
+client: "Central Learning Solutions"
+tag: "Team operations · Scrum · Capacity planning"
+accent: lime
+highlight: "Visible"
+stack: ["Scrum", "Asana", "Articulate 360", "Data analysis"]
+summary:
+  problem: "Priorities kept shifting, which made it hard for the team to be transparent about its work, give dates that held, or show what a new priority would push back. Like many L&D teams, we also couldn't show how much work we actually did."
+  solution: "I taught the team Scrum, added a capacity check to every sprint event, and compared planned hours in Asana with actual hours from the daily log."
+  outcome: "In Q3 the team's actual hours came to 142% of plan, and most of the extra time was meetings nobody had planned. The team then set a target of 30 hours of planned work per person per week. In Q4, task estimates came within 0.8 hours a week of actual on average, and fewer days ran past 8 hours."
+results:
+  - { value: "142%", label: "Actual hours as a share of plan, Q3" }
+  - { value: "4.3 → 0.8 h", label: "Task hours short of plan each week, Q3 to Q4" }
+  - { value: "37% → 31%", label: "Days over 8 hours, Q3 to Q4" }
+order: -0.5
+featured: false
+next: tamrack-evaluation
+thumb: /case-studies/team-sprint-cadence/card-chart.png
+thumbAlt: "Paired bar chart of Q3 planned vs actual hours: meetings 415 planned and 1,192 actual, task work 1,256 planned and 1,185 actual"
+thumbFit: contain
+---
+
+<ProblemBlock>
+
+Our priorities kept shifting. Leadership changed direction mid-quarter, and each change landed on a team that was already working long days. That made it hard for us to be:
+
+- Transparent about what we were working on and how many hours it took
+- Predictable, with dates other teams could count on
+- Adaptable, able to show what a new priority would push back and which of the org's goals it would affect
+
+Like a lot of L&D teams, we also had trouble showing how much work we did. The people who request training see the finished course, not the hours of meetings, reviews, and rework behind it. Without numbers, every new request looked like it would fit.
+
+Q3 was our first full quarter of sprint planning, and the plan was far off. Across 335 logged days for 7 people, from July 1 to September 30, the plan in Asana held 1,671 hours and actual hours came to 2,377, or 142% of plan. Task work came in close to plan. Most of the extra hours were meetings nobody had planned.
+
+<DataCard
+  eyebrow="Q3 plan vs actual"
+  title="Actual meeting hours ran almost 3 times the plan"
+  caption="Planned hours from Asana and actual hours from the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Actual task work is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
+  accent="lime"
+>
+  <GroupedBarChart
+    suffix=" h"
+    max={1300}
+    series={[
+      { name: 'Planned', accent: 'muted' },
+      { name: 'Actual', accent: 'vermillion' },
+    ]}
+    groups={[
+      { label: 'Meetings', values: [415, 1192] },
+      { label: 'Task work', values: [1256, 1185] },
+    ]}
+  />
+</DataCard>
+
+Direction changes came up in our Q3 retrospective too, a meeting where we look back at what got in the way. All 6 people who added notes mentioned direction changes, and direction changes were behind 7 of the 8 themes the team raised.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+I gave the team a way to plan against the hours it actually had. I taught Scrum, added a capacity check to every sprint event, and put planned hours next to actual hours, so we could see where a week went over plan and decide what to move.
+
+</Callout>
+
+I started with a shared vocabulary. In March I built a Scrum intro course in Articulate 360 and taught it in a half-day session on the Definition of Done, the backlog, and what each sprint event is for. In May I took over running the sprint events. In September I added a Sprint Review, because the retro showed the team had no time set aside to look at finished work. Each person gets 2 to 3 minutes to show their work against their Definition of Done, and then my manager, as product owner, leads the conversation about what to reprioritize.
+
+I designed our sprint so each meeting answers one of those three problems. The daily log runs underneath all of them, so every conversation starts from real hours.
+
+<DataCard
+  eyebrow="Our sprint"
+  title="Two weeks, five meetings, and a log every day"
+  caption="Planned and actual hours are compared day by day. The review and the retrospective explain why a person's week ran over or under plan."
+>
+  <SprintCalendar
+    lanes={[
+      { name: 'Sprint planning', short: 'Plan', days: [0, 5], color: 'lime', what: "Each person states a Definition of Done, meaning what finished looks like for each piece of work, and checks their estimated hours against the 30-hour target.", solves: 'Predictable: commitments fit the hours we have.' },
+      { name: 'Daily log', short: 'Log', days: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], color: 'muted', what: 'Meeting hours, focus hours, and messages sent, recorded every day.', solves: 'Transparent: anyone can see where the hours went.' },
+      { name: 'Sprint review', short: 'Review', days: [4, 9], color: 'plum', what: "Each person shows finished work against their Definition of Done, then the product owner leads the talk about what to reprioritize.", solves: 'Adaptable: a new priority becomes a trade we can see.' },
+      { name: 'Retrospective', short: 'Retro', days: [9], color: 'vermillion', what: 'The team notes what got in the way before the meeting, then agrees on what to change next sprint.', solves: 'Adaptable: the way we work changes with the team.' },
+    ]}
+  />
+</DataCard>
+
+Logging all of this by hand every day wouldn't have lasted, so the team used AI agent skills to keep the records consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields each time. It counts meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review uses the same rules, a week in July can be compared with a week in November.
+
+In October I pulled the Q3 numbers shown above and built the agenda for the team's Q4 planning summit from them and the retrospective. The team set a target of 30 hours of planned work per person per week, which leaves room for unplanned requests and leadership changes. On the first pass, nearly everyone was planned over 100%, so we moved lower-priority work out of the Q4 commitments before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or a change in direction arrives mid-quarter: what comes off the plate?
+
+</ProcessBlock>
+
+<OutcomeBlock>
+
+The team now logs its hours every day and can compare planned and actual hours for any person, week, or program. When a new request comes in, we can show how many hours it takes and which committed work would move to make room. For the first time, the team can put a number on how much work it does. Our Q4 commitments went into Asana sized to the 30-hour target, so the teams that depend on us get dates based on the hours we actually have.
+
+<DataCard
+  eyebrow="Q3 to Q4"
+  title="Actual hours moved closer to the 30-hour plan"
+  caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, including meetings. Actual is meeting and focus hours from the daily log, not counting time on Slack and email."
+  accent="lime"
+>
+  <DumbbellChart
+    aLabel="Q3"
+    bLabel="Q4"
+    min={20}
+    max={40}
+    step={5}
+    suffix=" h"
+    decimals={1}
+    target={30}
+    targetLabel="Target: 30 h of planned work a week"
+    showValues
+    rows={[
+      { label: 'Hours planned', a: 31.0, b: 30.4, good: true },
+      { label: 'Actual hours', a: 35.7, b: 33.0, good: true },
+    ]}
+  />
+</DataCard>
+
+The team also got more accurate about planning. On average, actual task hours fell short of plan by 4.3 hours a week in Q3 and by 0.8 hours in Q4, because fewer meetings landed outside the plan and pushed task work aside. Work added after Monday went the other way, from 1.0 to 1.3 hours a day. That's the work the "what comes off the plate?" question is for.
+
+At the end of Q4 I shared the results with the team as a "Sprint Wrapped" recap, one card per finding, in the style of a year-end music recap.
+
+<Carousel
+  maxWidth="440px"
+  images={[
+    { src: '/case-studies/team-sprint-cadence/wrapped-01_title.png', caption: 'Our Q4 2026 Sprint Wrapped: 5 people, October 1 to December 8, 51 person-weeks, 1,378 hours logged.', alt: 'Title card: Our Q4 2026 Wrapped. Our second full quarter of Scrum, compared with the first. 5 people, Oct 1 to Dec 8, 51 person-weeks, 1,378 hours logged.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-02_seven_of_eleven.png', caption: '7 of 11 measures got better in Q4, 2 got worse, and 2 stayed about the same.', alt: 'Card: 7 of 11 measures got better in Q4 compared with Q3. 7 better, 2 worse, 2 about the same.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-03_estimates.png', caption: 'The average weekly shortfall between planned and actual task hours fell from 4.3 hours to 0.8.', alt: 'Card: our top stat, 4.3 to 0.8 hours a week, the average shortfall between planned and actual task hours per person.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-04_meetings.png', caption: 'Meetings not on the sprint plan fell from 2.4 to 1.7 hours a day per person.', alt: 'Card: meetings not on the sprint plan, 2.4 to 1.7 hours a day. Share of meeting time on the plan rose from 40% to 50%, and total meeting time fell from 3.8 to 3.0 hours a day.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-05_long_days.png', caption: 'Days over 8 hours fell from 37% to 31% of logged days.', alt: 'Card: days over 8 hours, 37% to 31% of logged days.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-06_board_caught_up.png', caption: 'Work added mid-sprint now goes on the board that week: late entries fell from 29% to 6% of added hours.', alt: 'Card: the board caught up. Share of added-task hours entered after their week had ended fell from 29% to 6%.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-07_top_adds.png', caption: 'The five biggest sources of work added mid-sprint in Q4, in hours for all five people combined.', alt: 'Card: Q4 top mid-sprint adds. Planning and rhythm of business 64 hours, AI onboarding journeys 56 hours, meetings 38 hours, professional development 33 hours, AI enablement 27 hours.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-08_where_hours_went.png', caption: 'More of each week was on the Monday plan, 51% in Q3 and 54% in Q4.', alt: 'Card: where our hours went. On the Monday plan 51% in Q3 and 54% in Q4, meetings not on the plan 35% and 25%, tasks added after Monday 14% and 21%.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-09_didnt_improve.png', caption: 'What did not improve: mid-sprint adds rose, and single weeks still swing about 6 hours.', alt: 'Card: what did not improve. Tasks added after Monday 1.0 to 1.3 hours a day, weeks within 20% of plan 39% to 33%, median weekly gap 7.4 to 7.4 hours.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-10_next_steps.png', caption: 'Next sprint: log actual time on tasks, size meeting placeholders from last week, and note what moves out when new work lands.', alt: 'Card: next sprint playlist. Log actual time on tasks, size meeting placeholders from last week, and trade instead of stack.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-11_wrap.png', caption: 'Read with care: Q4 was shorter and included holidays, so these are changes that came with our second quarter of Scrum, not proof that Scrum caused them.', alt: 'Closing card: That is a wrap. Q4 was shorter and included holidays, so these changes came with our second quarter of Scrum, not proof that Scrum caused them. Team totals only.' },
+  ]}
+/>
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+Making the gap visible came first, and closing it is slower. Estimates are now close on average, but single weeks still swing about 6 hours over or under plan, and a typical week misses by about 7 hours, the same as in Q3. Nearly half of actual hours, 46% in Q4, still weren't on the Monday plan.
+
+Next is finding which tasks run long. The team doesn't log actual time on tasks yet, so nobody can see where a week's miss came from. A few sprints of task-level actuals, reviewed at each retrospective, would show which estimates to fix first.
+
+</LessonsBlock>

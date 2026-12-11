@@ -1,0 +1,88 @@
+---
+// Paired horizontal bars: each group (e.g. Meetings) gets one bar per series
+// (e.g. Planned and Logged) drawn tight together, with space between groups,
+// so the reader compares within a group. Place inside <DataCard>.
+export interface Group {
+  label: string;
+  values: number[];        // one per series, same order as `series`
+}
+export interface Series {
+  name: string;            // e.g. "Planned in Asana"
+  accent: 'vermillion' | 'lime' | 'plum' | 'muted';
+}
+export interface Props {
+  groups: Group[];
+  series: Series[];
+  max?: number;
+  suffix?: string;         // e.g. " h"
+}
+const { groups, series, max, suffix = '' } = Astro.props;
+const top = max ?? Math.max(...groups.flatMap((g) => g.values)) * 1.1;
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+
+<figure class="gb" aria-label={groups.map((g) => `${g.label}: ${g.values.map((v, i) => `${series[i].name} ${fmt(v)}${suffix}`).join(', ')}`).join('; ')}>
+  <div class="gb-legend" aria-hidden="true">
+    {series.map((s) => <span><i class={`gb-sw gb-sw--${s.accent}`}></i>{s.name}</span>)}
+  </div>
+  <div class="gb-groups">
+    {groups.map((g) => (
+      <div class="gb-group">
+        <div class="gb-label">{g.label}</div>
+        <div class="gb-bars">
+          {g.values.map((v, i) => (
+            <div class="gb-row">
+              <span class="gb-track">
+                <span class={`gb-fill gb-fill--${series[i].accent}`} style={`width:${Math.min(100, (v / top) * 100)}%`}></span>
+              </span>
+              <span class="gb-val">{fmt(v)}<span class="gb-suf">{suffix}</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .gb { margin: 0; max-width: 720px; }
+  .gb-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 20px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft);
+  }
+  .gb-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .gb-sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+
+  .gb-groups { display: grid; gap: 22px; }
+  .gb-group {
+    display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center;
+  }
+  .gb-label {
+    font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); text-align: right;
+  }
+  .gb-bars { display: grid; gap: 4px; }
+  .gb-row { display: grid; grid-template-columns: 1fr 72px; gap: 12px; align-items: center; }
+  .gb-track {
+    position: relative; height: 22px; border-radius: 3px; overflow: hidden;
+    background: color-mix(in oklab, var(--text) 8%, transparent);
+  }
+  .gb-fill { display: block; height: 100%; border-radius: 3px; }
+  .gb-fill--vermillion, .gb-sw--vermillion { background: var(--vermillion); }
+  .gb-fill--lime, .gb-sw--lime             { background: var(--lime); }
+  .gb-fill--plum, .gb-sw--plum             { background: var(--tertiary-loud); }
+  .gb-fill--muted, .gb-sw--muted           { background: color-mix(in oklab, var(--text) 35%, transparent); }
+  .gb-val {
+    font-family: var(--font-display); font-weight: 900; font-size: 18px; line-height: 1;
+    color: var(--text); text-align: right; white-space: nowrap;
+  }
+  .gb-suf { font-size: 13px; margin-left: 2px; color: var(--text-soft); }
+
+  @media (max-width: 540px) {
+    .gb-group { grid-template-columns: 1fr; gap: 8px; }
+    .gb-label { text-align: left; font-size: 12px; }
+    .gb-row { grid-template-columns: 1fr 60px; }
+    .gb-val { font-size: 16px; }
+  }
+</style>
