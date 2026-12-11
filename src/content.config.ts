@@ -36,7 +36,6 @@ const caseStudies = defineCollection({
       coda: z.string().optional(),
       highlight: z.string().optional(),
     }).optional(),
-    next: z.string().optional(),
     // Image on the work card. Falls back to `cover`. Use it when the page has
     // no cover, or when a chart or screenshot reads better at card size.
     thumb: z.string().optional(),

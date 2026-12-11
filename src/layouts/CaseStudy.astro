@@ -4,7 +4,8 @@ import CaseStudyHero from '~/components/case-study/CaseStudyHero.astro';
 import CaseNavigation from '~/components/case-study/CaseNavigation.astro';
 import Lightbox from '~/components/case-study/Lightbox.astro';
 import type { CollectionEntry } from 'astro:content';
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { byWorkOrder } from '~/lib/case-order';
 
 type CaseEntry = CollectionEntry<'case-studies'>;
 
@@ -15,15 +16,13 @@ export interface Props {
 const { caseStudy } = Astro.props;
 const { data } = caseStudy;
 
-// "Next" is the explicit pointer set in frontmatter.
-const nextEntry: CaseEntry | null = data.next
-  ? ((await getEntry('case-studies', data.next)) as CaseEntry | undefined) ?? null
-  : null;
-
-// "Previous" is whichever other case study points TO this one via its `next` field.
-const allCases = await getCollection('case-studies');
-const prevEntry: CaseEntry | null =
-  (allCases.find((c) => c.data.next === caseStudy.id) as CaseEntry | undefined) ?? null;
+// Previous and next follow the Work page order and wrap around at the ends,
+// so every case study links to its neighbors in the list.
+const ordered = (await getCollection('case-studies')).sort(byWorkOrder) as CaseEntry[];
+const i = ordered.findIndex((c) => c.id === caseStudy.id);
+const n = ordered.length;
+const prevEntry: CaseEntry | null = n > 1 ? ordered[(i - 1 + n) % n] : null;
+const nextEntry: CaseEntry | null = n > 1 ? ordered[(i + 1) % n] : null;
 ---
 
 <Base title={`${data.title} · Casey Shiray`} description={data.tagline ?? data.summary.problem}>

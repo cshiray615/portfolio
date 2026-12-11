@@ -1,12 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import WorkCard from './WorkCard.astro';
+import { byWorkOrder } from '~/lib/case-order';
 
 // Reverse chronological: newest year first. order field is the tiebreaker when
 // multiple case studies share a year.
-const all = (await getCollection('case-studies')).sort(
-  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order
-);
+const all = (await getCollection('case-studies')).sort(byWorkOrder);
 const total = all.length;
 ---
 
