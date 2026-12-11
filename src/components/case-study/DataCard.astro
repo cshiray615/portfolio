@@ -8,10 +8,13 @@ export interface Props {
   title: string;
   caption?: string;
   accent?: 'vermillion' | 'lime' | 'plum';
+  // Span the full page container instead of the prose column, like
+  // <Figure full>. Use for charts that need room, such as the Venn.
+  full?: boolean;
 }
-const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
+const { eyebrow, title, caption, accent = 'vermillion', full = false } = Astro.props;
 ---
-<figure class={`dc dc--${accent}`} data-dc>
+<figure class={`dc dc--${accent}${full ? ' dc--full' : ''}`} data-dc>
   <div class="dc-shell">
     <div class="dc-core">
       <header class="dc-hdr">
@@ -53,6 +56,9 @@ const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
     margin: 56px 0;
     max-width: 720px;
   }
+  /* Full: same width as the page container (see .cs-block > .container,
+     a query container), aligned to its left edge. */
+  .dc.dc--full { max-width: none; width: 100cqw; }
   .dc--lime { --dc-accent: var(--lime); --dc-ink: var(--lime-ink); }
   .dc--plum { --dc-accent: var(--tertiary-loud); --dc-ink: var(--tertiary-loud); }
 
@@ -131,6 +137,7 @@ const { eyebrow, title, caption, accent = 'vermillion' } = Astro.props;
 
   @media (max-width: 640px) {
     .dc { margin: 40px 0; }
+    .dc.dc--full { width: 100%; }
     .dc-core { padding: 24px 18px 20px; }
   }
 </style>
