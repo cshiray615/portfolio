@@ -50,7 +50,6 @@ summary:
   outcome: "**Bold metrics** allowed."
 order: 5                    # display order on /work
 featured: true              # show on homepage tease
-next: another-slug          # next case study in the chain
 ---
 
 <ProblemBlock>Long-form problem narrative.</ProblemBlock>
