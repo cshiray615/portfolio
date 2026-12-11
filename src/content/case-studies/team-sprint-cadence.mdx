@@ -123,27 +123,21 @@ The team now logs its hours every day and can compare planned and actual hours f
 
 The team also got more accurate about planning. On average, actual task hours fell short of plan by 4.3 hours a week in Q3 and by 0.8 hours in Q4, because fewer meetings landed outside the plan and pushed task work aside. Work added after Monday went the other way, from 1.0 to 1.3 hours a day. That's the work the "what comes off the plate?" question is for.
 
-<DataCard
-  eyebrow="Planning accuracy"
-  title="From Q3 to Q4, the team got more accurate about planning, on average"
-  caption="Average per person, for the same 5 people. Task hours short of plan is planned task hours minus actual focus hours, per week. Meetings not on the plan is logged meeting time with no planned meeting task that week, per logged day. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026."
-  accent="lime"
->
-  <DumbbellChart
-    aLabel="Q3"
-    bLabel="Q4"
-    min={0}
-    max={5}
-    step={1}
-    suffix=" h"
-    decimals={1}
-    showValues
-    rows={[
-      { label: 'Task hours short of plan, per week', a: 4.3, b: 0.8, good: true },
-      { label: 'Meetings not on the plan, per day', a: 2.4, b: 1.7, good: true },
-    ]}
-  />
-</DataCard>
+At the end of Q4 I shared the results with the team as a "Sprint Wrapped" recap, one card per finding, in the style of a year-end music recap.
+
+<Carousel
+  maxWidth="440px"
+  images={[
+    { src: '/case-studies/team-sprint-cadence/wrapped-02_seven_of_eleven.png', caption: '7 of 11 measures got better in Q4, 2 got worse, and 2 stayed about the same.', alt: 'Card: 7 of 11 measures got better in Q4 compared with Q3. 7 better, 2 worse, 2 about the same.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-03_estimates.png', caption: 'The average weekly shortfall between planned and actual task hours fell from 4.3 hours to 0.8.', alt: 'Card: our top stat, 4.3 to 0.8 hours a week, the average shortfall between planned and actual task hours per person.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-04_meetings.png', caption: 'Meetings not on the sprint plan fell from 2.4 to 1.7 hours a day per person.', alt: 'Card: meetings not on the sprint plan, 2.4 to 1.7 hours a day. Share of meeting time on the plan rose from 40% to 50%, and total meeting time fell from 3.8 to 3.0 hours a day.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-05_long_days.png', caption: 'Days over 8 hours fell from 37% to 31% of logged days.', alt: 'Card: days over 8 hours, 37% to 31% of logged days.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-06_board_caught_up.png', caption: 'Work added mid-sprint now goes on the board that week: late entries fell from 29% to 6% of added hours.', alt: 'Card: the board caught up. Share of added-task hours entered after their week had ended fell from 29% to 6%.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-08_where_hours_went.png', caption: 'More of each week was on the Monday plan, 51% in Q3 and 54% in Q4.', alt: 'Card: where our hours went. On the Monday plan 51% in Q3 and 54% in Q4, meetings not on the plan 35% and 25%, tasks added after Monday 14% and 21%.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-09_didnt_improve.png', caption: 'What did not improve: mid-sprint adds rose, and single weeks still swing about 6 hours.', alt: 'Card: what did not improve. Tasks added after Monday 1.0 to 1.3 hours a day, weeks within 20% of plan 39% to 33%, median weekly gap 7.4 to 7.4 hours.' },
+    { src: '/case-studies/team-sprint-cadence/wrapped-10_next_steps.png', caption: 'Next sprint: log actual time on tasks, size meeting placeholders from last week, and note what moves out when new work lands.', alt: 'Card: next sprint playlist. Log actual time on tasks, size meeting placeholders from last week, and trade instead of stack.' },
+  ]}
+/>
 
 </OutcomeBlock>
 
