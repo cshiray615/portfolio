@@ -11,10 +11,10 @@ stack: ["Scrum", "Asana", "Articulate 360", "Data analysis"]
 summary:
   problem: "Priorities kept shifting, which made it hard for the team to be transparent about its work, give dates that held, or show what a new priority would push back. Like many L&D teams, we also couldn't show how much work we actually did."
   solution: "I taught the team Scrum, added a capacity check to every sprint event, and compared planned hours in Asana with actual hours from the daily log."
-  outcome: "In Q3 the team's actual hours came to 142% of plan, and most of the extra time was meetings nobody had planned. The team then set a target of 30 hours of planned work per person per week. In Q4, meeting time fell and fewer days ran past 8 hours."
+  outcome: "In Q3 the team's actual hours came to 142% of plan, and most of the extra time was meetings nobody had planned. The team then set a target of 30 hours of planned work per person per week. In Q4, task estimates came within 0.8 hours a week of actual on average, and fewer days ran past 8 hours."
 results:
   - { value: "142%", label: "Actual hours as a share of plan, Q3" }
-  - { value: "3.8 → 3.0", label: "Meeting hours a day, Q3 to Q4" }
+  - { value: "4.3 → 0.8 h", label: "Task hours short of plan each week, Q3 to Q4" }
   - { value: "37% → 31%", label: "Days over 8 hours, Q3 to Q4" }
 order: -0.5
 featured: false
@@ -99,7 +99,7 @@ The team now logs its hours every day and can compare planned and actual hours f
 
 <DataCard
   eyebrow="Q3 to Q4"
-  title="From Q3 to Q4, actual hours moved closer to the plan"
+  title="Actual hours moved closer to the 30-hour plan"
   caption="Average hours per person per week, for the 5 people who logged in both quarters. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026. Planned is Estimated time in Asana, including meetings. Actual is meeting and focus hours from the daily log, not counting time on Slack and email."
   accent="lime"
 >
@@ -121,12 +121,36 @@ The team now logs its hours every day and can compare planned and actual hours f
   />
 </DataCard>
 
+The team also got more accurate about planning. On average, actual task hours fell short of plan by 4.3 hours a week in Q3 and by 0.8 hours in Q4, because fewer meetings landed outside the plan and pushed task work aside. Work added after Monday went the other way, from 1.0 to 1.3 hours a day. That's the work the "what comes off the plate?" question is for.
+
+<DataCard
+  eyebrow="Planning accuracy"
+  title="From Q3 to Q4, the team got more accurate about planning, on average"
+  caption="Average per person, for the same 5 people. Task hours short of plan is planned task hours minus actual focus hours, per week. Meetings not on the plan is logged meeting time with no planned meeting task that week, per logged day. Q3 is July 1 to September 30, and Q4 is October 1 to December 8, 2026."
+  accent="lime"
+>
+  <DumbbellChart
+    aLabel="Q3"
+    bLabel="Q4"
+    min={0}
+    max={5}
+    step={1}
+    suffix=" h"
+    decimals={1}
+    showValues
+    rows={[
+      { label: 'Task hours short of plan, per week', a: 4.3, b: 0.8, good: true },
+      { label: 'Meetings not on the plan, per day', a: 2.4, b: 1.7, good: true },
+    ]}
+  />
+</DataCard>
+
 </OutcomeBlock>
 
 <LessonsBlock title="What I learned and what's next">
 
-Making the gap visible came first, and closing it is slower. Meetings improved first, since they're the easiest work to put on a plan. Task estimates haven't caught up yet: a person's week still misses its plan by a median of about 7 hours, the same as in Q3.
+Making the gap visible came first, and closing it is slower. Estimates are now close on average, but single weeks still swing about 6 hours over or under plan, and a typical week misses by about 7 hours, the same as in Q3. Nearly half of actual hours, 46% in Q4, still weren't on the Monday plan.
 
-Next is estimating task work as carefully as meetings, starting with the weeks where the plan and the log are furthest apart. The closer estimates get to the hours people actually work, the better the dates we give other teams will hold.
+Next is finding which tasks run long. The team doesn't log actual time on tasks yet, so nobody can see where a week's miss came from. A few sprints of task-level actuals, reviewed at each retrospective, would show which estimates to fix first.
 
 </LessonsBlock>
