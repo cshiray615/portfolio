@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import { headline, profile, roles, education, talks as speaking, teachingNote as speakingNote, skills, affiliations } from '~/lib/resume-data';
 
 const contact = {
   email: 'casey@caseyshiray.com',
@@ -8,88 +9,12 @@ const contact = {
   site: 'caseyshiray.com',
 };
 
-const headline = 'Senior Technical Instructional Designer';
-
-const profile = `Instructional designer who designs AI-scored assessments and builds the software that runs them. Designed and built Skill Passport, an AI scenario assessment platform now live for 99 operations leaders at 15 sites in 6 business lines.`;
-
-const education = [
-  { school: 'Boise State University',  location: 'Boise, ID',  period: 'Expected 2027', degree: 'M.S., Organizational Performance and Workplace Learning' },
-  { school: 'Miami University',        location: 'Oxford, OH', period: 'Graduated',     degree: 'B.A., Japanese, minor in Multimedia Design' },
-  { school: 'Amazon Web Services',     location: 'Online',     period: '2024',          degree: 'AWS Certified AI Practitioner' },
-  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026',  degree: 'Agentic AI Applications: From Concept to Code' },
-];
-
-const experience = [
-  {
-    title: 'Senior Technical Instructional Designer · Central Learning Solutions',
-    org: 'Amazon',
-    period: 'Feb 2026 – Present',
-    bullets: [
-      "Designed and built Skill Passport, an AI scenario assessment platform, writing 670 of its 671 commits. 83% of the first 121 scored scenarios needed no expert review, at $0.24 in AI cost per certification against a $15 target.",
-      'Led the design of the first certification, L5 Continuous Improvement: ran a 3-day summit where 12 leaders and I wrote 27 measurable behaviors and 14 scenarios to test them, then set up a counterbalanced pilot against a multiple-choice version.',
-      "Set up expert calibration before any badge is issued: 3 of 9 experts score each attempt without seeing the AI's score, and so far they match its pass or fail call on 54 of 69 scenarios (78%).",
-      'Ran focus groups at 3 sites (9 themes, 62 codes) and reviewed all 64 pilot transcripts for 251 ranked findings. Leaders rated the AI version higher on 9 of 10 survey questions, including “felt like my job” (3.8 vs 3.0 of 5).',
-      'Built AI-assisted Scenario and Certification Builders (validation, AI review, 3 peer approvals) so designers can create a certification without new code.',
-      'Facilitated two 10X AI Leadership workshops where 42 of 48 leaders built a working AI prototype (NPS +58 and +60).',
-      "Introduced Scrum to an 11-person team (19 plannings, 21 retrospectives, 7 sprint reviews) and built a planned vs actual hours dashboard from 341 daily logs to show where the team's time went.",
-    ],
-  },
-  {
-    title: 'Senior Technical Instructional Designer · NA Customer Fulfillment',
-    org: 'Amazon',
-    period: 'Oct 2025 – Feb 2026',
-    bullets: [
-      'Built two AWS tools for a 7-designer team: a self-serve QA hub (QA time down 95%, 16 hours a week back per designer) and a version-controlled file system for 200+ files in 6 languages (file time down 80%).',
-    ],
-  },
-  {
-    title: 'Technical Instructional Designer · Global Operations and Rapid and Rural Logistics',
-    org: 'Amazon',
-    period: 'Dec 2022 – Oct 2025',
-    bullets: [
-      'Expanded just-in-time training into Spain Operations, reaching 100K+ learners and $2.3M in productivity gains.',
-      'Built an intake scorecard for 100+ requests a year, cutting decision time from 3 to 4 days to 6 minutes each.',
-      'Retired 399 outdated courses through a content review process, saving 4,390 designer and 14,450 learner hours.',
-    ],
-  },
-  {
-    title: 'Learning Experience Designer · Specialty Fulfillment',
-    org: 'Amazon',
-    period: 'Sep 2021 – Dec 2022',
-    bullets: [
-      'Launched just-in-time training for 5 processes in 7 countries, saving $12.6M a year with a 20% shorter learning curve.',
-    ],
-  },
-  {
-    title: 'Instructional Designer and Service Desk Trainer · Technology Services Group',
-    org: 'BNY Mellon',
-    period: 'Nov 2016 – Sep 2021',
-    bullets: [
-      'Designed and taught instructor-led and virtual training for SaaS products and new-hire onboarding (7 to 8 cohorts a year), and wrote job aids and how-to guides for 50,000+ employees worldwide.',
-    ],
-  },
-];
-
-const DEVLEARN = 'https://devlearn.com/';
-const PRO_LAB_2026 = 'https://devlearn.com/learning-technology-conference-overview/session-details/a0745bc6-066a-49bf-9f37-2ecd0087b0d1/';
-const speaking = [
-  { title: '"Designs That Matter: What AI Can\'t Replace"', href: '/work/designs-that-matter-devlearn-2026', event: 'DevLearn 2026 Pro Lab', eventHref: PRO_LAB_2026, extra: 'about 100 attendees' },
-  { title: '"Designs That Matter: Creativity Backed by Science"', href: '/work/designs-that-matter-devlearn-2025', event: 'DevLearn 2025', eventHref: DEVLEARN, extra: '200+ attendees' },
-  { title: '"Let AI Do the Heavy Lifting: Automating Storyline Content Inventory"', href: '/work/let-ai-do-the-heavy-lifting', event: 'DevLearn 2025', eventHref: DEVLEARN },
-];
-const speakingNote = "Also taught Cognitive Load Theory at a partner team's summit and ran an AI build session for a 12-person design team.";
-
-const skills = [
-  { group: 'Learning design',        items: 'Needs analysis, competency and rubric design, scenario-based assessment, Kirkpatrick evaluation' },
-  { group: 'Research and delivery',  items: "Focus groups, thematic coding, Mayer's principles, Cognitive Load Theory, facilitation, Scrum" },
-  { group: 'AI and development',     items: 'Amazon Bedrock, Claude, AI agents, AI scoring calibration, React, AWS Amplify, Lambda, DynamoDB' },
-  { group: 'Authoring and design',   items: 'Articulate Storyline 360 and Rise 360, Vyond, Figma, Adobe Illustrator, InDesign, Photoshop' },
-];
-
-const affiliations = [
-  { name: 'International Society for Performance Improvement (ISPI)', status: 'Member, Present' },
-  { name: 'Association for Talent Development (ATD)',                 status: 'Member, Present' },
-];
+const experience = roles.map((r) => ({
+  title: `${r.title} · ${r.team}`,
+  org: r.org,
+  period: r.period,
+  bullets: r.bullets,
+}));
 ---
 
 <Base
@@ -152,7 +77,7 @@ const affiliations = [
           <div class="resume-entry-line">
             <a class="resume-entry-title resume-link" href={t.href}>{t.title}</a>
             <span class="resume-entry-meta">
-              <a class="resume-link" href={t.eventHref} target="_blank" rel="noopener noreferrer">{t.event}</a>{t.extra && <> · {t.extra}</>}
+              <a class="resume-link" href={t.eventHref} target="_blank" rel="noopener noreferrer">{t.event}</a>{t.audience && <> · {t.audience}</>}
             </span>
           </div>
         </div>
