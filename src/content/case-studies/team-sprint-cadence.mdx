@@ -34,7 +34,29 @@ Our priorities kept shifting. Leadership changed direction mid-quarter, and each
 
 Like a lot of L&D teams, we also had trouble showing how much work we did. The people who request training see the finished course, not the hours of meetings, reviews, and rework behind it. Without numbers, every new request looked like it would fit.
 
-The team said the same thing in our Q3 retrospective, a meeting where we look back at what got in the way. All 6 people who added notes mentioned direction changes, and direction changes were behind 7 of the 8 themes the team raised.
+Q3 was our first full quarter of sprint planning, and the plan was far off. Across 335 logged days for 7 people, from July 1 to September 30, the plan in Asana held 1,671 hours and actual hours came to 2,377, or 142% of plan. Task work came in close to plan. Most of the extra hours were meetings nobody had planned.
+
+<DataCard
+  eyebrow="Q3 plan vs actual"
+  title="Actual meeting hours ran almost 3 times the plan"
+  caption="Planned hours from Asana and actual hours from the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Actual task work is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
+  accent="lime"
+>
+  <GroupedBarChart
+    suffix=" h"
+    max={1300}
+    series={[
+      { name: 'Planned', accent: 'muted' },
+      { name: 'Actual', accent: 'vermillion' },
+    ]}
+    groups={[
+      { label: 'Meetings', values: [415, 1192] },
+      { label: 'Task work', values: [1256, 1185] },
+    ]}
+  />
+</DataCard>
+
+Direction changes came up in our Q3 retrospective too, a meeting where we look back at what got in the way. All 6 people who added notes mentioned direction changes, and direction changes were behind 7 of the 8 themes the team raised.
 
 </ProblemBlock>
 
@@ -67,29 +89,7 @@ I designed our sprint so each meeting answers one of those three problems. The d
 
 Logging all of this by hand every day wouldn't have lasted, so the team used AI agent skills to keep the records consistent. A daily log skill reads a person's calendar, Slack, and email and fills in the same fields each time. It counts meeting hours with overlapping events counted once, focus hours from solo work blocks, and messages sent. A sprint review skill starts from the week's plan and marks each commitment against its Definition of Done. Because every log and review uses the same rules, a week in July can be compared with a week in November.
 
-In October I compared planned and actual hours for Q3: 335 logged days across 7 people, from July 1 to September 30. On those days the plan in Asana held 1,671 hours, and actual hours came to 2,377. Actual task work came in close to plan. Most of the extra hours were meetings.
-
-<DataCard
-  eyebrow="Q3 plan vs actual"
-  title="Actual meeting hours ran almost 3 times the plan"
-  caption="Planned hours from Asana and actual hours from the daily log, on the same 335 days from July 1 to September 30, 2026, for 7 people. Actual task work is the focus hours in the daily log. Each task's estimate is spread evenly across its start and due dates, the way Asana's workload view counts it."
-  accent="lime"
->
-  <GroupedBarChart
-    suffix=" h"
-    max={1300}
-    series={[
-      { name: 'Planned', accent: 'muted' },
-      { name: 'Actual', accent: 'vermillion' },
-    ]}
-    groups={[
-      { label: 'Meetings', values: [415, 1192] },
-      { label: 'Task work', values: [1256, 1185] },
-    ]}
-  />
-</DataCard>
-
-I built the agenda for the team's Q4 planning summit from that comparison and the retro. The team set a target of 30 hours of planned work per person per week, which leaves room for unplanned requests and leadership changes. On the first pass, nearly everyone was planned over 100%, so we moved lower-priority work out of the Q4 commitments before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or a change in direction arrives mid-quarter: what comes off the plate?
+In October I pulled the Q3 numbers shown above and built the agenda for the team's Q4 planning summit from them and the retrospective. The team set a target of 30 hours of planned work per person per week, which leaves room for unplanned requests and leadership changes. On the first pass, nearly everyone was planned over 100%, so we moved lower-priority work out of the Q4 commitments before the board was final. I also designed a session on priority changes. It gave the team one question to ask when a new request or a change in direction arrives mid-quarter: what comes off the plate?
 
 </ProcessBlock>
 
