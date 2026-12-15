@@ -14,7 +14,7 @@ export interface Role {
 export const headline = 'Senior Technical Instructional Designer';
 
 export const profile =
-  'Senior technical instructional designer with 10 years in eLearning, in-app training, and assessment design. Builds the software behind the learning, including Skill Passport, an AI-graded certification live for 100 managers at 15 sites in 6 business lines.';
+  'Senior technical instructional designer with 10 years in eLearning, in-app training, and assessment design. Builds the software behind the learning, including Skill Passport, an AI-graded certification live for 101 managers at 15 sites in 6 business lines.';
 
 export const roles: Role[] = [
   {
@@ -24,9 +24,9 @@ export const roles: Role[] = [
     period: 'Feb 2026 – Present',
     years: '2026–Present',
     bullets: [
-      'Designed and built Skill Passport, a certification program where operations managers work through realistic workplace scenarios and AI grades the leadership skills they show. Live for 100 managers at 15 sites in 6 business lines.',
-      'Built the platform as its only developer (852 code commits). AI grading costs $0.28 per certification against a $15 target, and 111 of the 135 scenarios the AI has graded (82%) needed no human review.',
-      'Designed AI grading that people can check: for each skill, the AI quotes what the manager said and rates its own confidence, and low-confidence grades go to an expert. Experts agree with the AI on pass or fail in 62 of 75 expert reviews (83%).',
+      'Designed and built Skill Passport, a certification program where operations managers work through realistic workplace scenarios and AI grades the leadership skills they show. Live for 101 managers at 15 sites in 6 business lines.',
+      'Built the platform as its only developer (852 code commits). AI grading costs $0.25 per certification against a $15 target, and 113 of the 137 scenarios the AI has graded (82%) needed no human review.',
+      'Designed AI grading that people can check: for each skill, the AI quotes what the manager said and rates its own confidence, and low-confidence grades go to an expert. Experts agree with the AI on pass or fail in 79 of 93 expert reviews (85%).',
       'Ran a 3-day workshop where 12 operations leaders defined the 9 skills to test and wrote 14 scenarios. In the pilot, managers rated the scenario test above a multiple-choice test on 9 of 10 survey questions.',
       "Ran focus groups with 9 managers at 3 sites and read all 64 transcripts of managers' pilot tests, ranking 251 issues. Fixed the top one the same day: in 30 reruns, the AI challenged a plan step the manager never proposed 0 times, down from 19.",
       'Built AI tools that let designers create a new certification without code: AI suggests the skills to test from uploaded documents and drafts the scenarios. A second Amazon team adopted them and drafted 27 skills for its own pilot.',

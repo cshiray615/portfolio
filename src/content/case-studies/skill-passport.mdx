@@ -12,11 +12,11 @@ stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
   problem: "In-person observation checklists take up to 220 minutes of a manager's time per new leader. In one month, 1,532 of them had a 99.9% pass rate, so they can't tell who's ready. My job was to design a certification that can, and build the software to run it."
   solution: "I designed the certification and built the software (670 of 671 commits). Leaders work realistic scenarios in conversation with AI stakeholders, the AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the calls the AI is unsure of."
-  outcome: "A certification costs $0.24 in AI scoring, against a $15 target, and about 8 minutes of expert time per leader against up to 220 minutes of a manager's. It's live for 99 leaders in 6 business lines, and experts agree with the AI's pass or fail call on <b>78%</b> of the scenarios they've checked."
+  outcome: "A certification costs $0.25 in AI scoring, against a $15 target, and about 8 minutes of expert time per leader against up to 220 minutes of a manager's. It's live for 101 leaders in 6 business lines, and experts agree with the AI's pass or fail call in <b>85%</b> of their reviews, through December 15, 2026."
 results:
-  - { value: "$0.24", label: "AI cost per certification" }
-  - { value: "83%", label: "Scored by the AI alone" }
-  - { value: "99", label: "Leaders at 15 sites" }
+  - { value: "$0.25", label: "AI cost per certification" }
+  - { value: "82%", label: "Scored by the AI alone" }
+  - { value: "101", label: "Leaders at 15 sites" }
 order: -3
 featured: false
 cover: /case-studies/skill-passport/cover.jpg
@@ -101,31 +101,31 @@ I also built Scenario and Certification Builders with validation, AI review, and
 <OutcomeBlock>
 
 <Callout variant="win" stats={[
-  { value: '$0.24', label: 'In AI cost to score a full certification, against a $15 target' },
+  { value: '$0.25', label: 'In AI cost to score a full certification, against a $15 target' },
 ]}>
 
 That covers every AI call across the 9 scenarios in one certification, at billed rates. Outside assessment vendors charge $50 to $200 per assessment.
 
 </Callout>
 
-Skill Passport is live for 99 leaders at 15 sites in 6 business lines. The AI scores 83% of scenarios with no expert involved. Each leader averages about 8 minutes of expert review, against 60 to 220 minutes of a manager watching in-person checklists.
+Skill Passport is live for 101 leaders at 15 sites in 6 business lines. The AI scores 82% of scenarios with no expert involved. Each leader averages about 8 minutes of expert review, against 60 to 220 minutes of a manager watching in-person checklists.
 
 <DataCard
   eyebrow="Scoring"
   title="The AI handles most calls, and experts check its work"
-  caption="Pilot scenarios scored from the week of Oct 5 through Dec 7, 2026. Expert agreement counts completed calibration reviews, where experts score without seeing the AI's score."
+  caption="Pilot scenarios scored from the week of Oct 5 through Dec 15, 2026. Expert agreement counts completed calibration reviews, where experts score without seeing the AI's score."
 >
   <RingStats items={[
-    { pct: 83, label: 'Scored by the AI alone', detail: '101 of 121 scenarios', accent: 'vermillion' },
-    { pct: 78, label: 'Experts agree on pass or fail', detail: '54 of 69 scenarios', accent: 'lime' },
-    { pct: 72, label: 'Experts agree on each behavior', detail: '474 of 657 behaviors', accent: 'plum' },
+    { pct: 82, label: 'Scored by the AI alone', detail: '113 of 137 scenarios', accent: 'vermillion' },
+    { pct: 85, label: 'Experts agree on pass or fail', detail: '79 of 93 expert reviews', accent: 'lime' },
+    { pct: 74, label: 'Experts agree on each behavior', detail: '742 of 999 behaviors', accent: 'plum' },
   ]} />
 </DataCard>
 
 <DataCard
   eyebrow="Expert time"
   title="About $10 of expert time per leader, instead of $76 to $280 of manager time"
-  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Dollars use $76.37 an hour for both managers and experts: the US median wage for transportation, storage, and distribution managers, $51.55 in May 2025, with benefits added at the private-industry rate for management jobs, where wages are 67.5% of total pay (BLS, 2026a, 2026b)."
+  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 24 of 137 scenarios went to expert review, so a 9-scenario certification averages about 1.6 reviews at 4.9 minutes each (11 timed reviews, through Dec 15, 2026). Dollars use $76.37 an hour for both managers and experts: the US median wage for transportation, storage, and distribution managers, $51.55 in May 2025, with benefits added at the private-industry rate for management jobs, where wages are 67.5% of total pay (BLS, 2026a, 2026b)."
 >
   <TimeBlocks rows={[
     { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', sub: '$76 to $280', accent: 'muted' },
@@ -172,7 +172,7 @@ Skill Passport is still in its first phase. Before a badge can count toward a pr
 
 <LessonsBlock title="What I learned and what's next">
 
-Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders notice. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice version.
+Experts agree with the AI's pass or fail in 85% of their reviews, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders notice. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice version.
 
 Next is tuning that strictness and adding quality levels to each behavior, so [Practice Run](/work/practice-run/), the practice mode, can tell a leader they're close.
 

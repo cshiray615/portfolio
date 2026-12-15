@@ -12,10 +12,10 @@ stack: ["HTML", "CSS", "JavaScript", "ElevenLabs"]
 summary:
   problem: "Skill Passport assesses behaviors in AI-scored certifications, and leaders had no way to practice before an attempt counted toward a certification. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5. I set out to design a practice round that gives leaders feedback without a manager sitting with them."
   solution: "I designed Practice Run to use the same scenarios and scoring engine with feedback turned on. A leader sees what good looks like, tries a different approach, and gets training tied to the behavior they haven't shown. Practice never counts toward a certification."
-  outcome: "The prototype and narrated demo put Practice Run into the team's 2027 plan proposal. It's still a concept. It shows how leaders could build skill before certification without a manager sitting with them, while managers follow progress between check-ins."
+  outcome: "The prototype and narrated demo put Practice Run into the team's 2027 plan proposal. It's still a concept. It shows how leaders could build skill before certification without a manager sitting with them. The program expects a certified leader who moves to a new site or business line to skip training on skills already shown, about 56 of the 110.75 onboarding hours in the first three months, and practice is how more leaders get certified."
 results:
+  - { value: "About 56 hrs", label: "Expected onboarding hours a certified leader skips after moving sites, of 110.75 in the first 3 months" }
   - { value: "On demand", label: "Practice and feedback without a manager-led session" }
-  - { value: "Per behavior", label: "Training tied to the behavior not shown" }
 order: -2.5
 featured: false
 cover: /case-studies/practice-run/cover.jpg
@@ -95,11 +95,13 @@ I built the prototype as a single HTML page that plays itself, with AI narration
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
+  { value: 'About 56 hrs', label: 'Expected onboarding hours a certified leader skips after moving sites, of 110.75 in the first 3 months' },
   { value: 'On demand', label: 'Practice and feedback without a manager-led session' },
-  { value: 'Per behavior', label: 'Training tied to the behavior not shown' },
 ]}>
 
 The prototype and narrated demo put the Practice Run model in the team's 2027 plan proposal. Practice Run is still a concept. None of it is built, and it isn't part of the Skill Passport pilot, so there are no results from leaders yet.
+
+The expected result comes from the certification it prepares leaders for. In the program's plan, a certified leader who moves to a new site or business line skips training on skills they've already shown, which is about 56 of the 110.75 onboarding hours in their first three months. Practice Run's job is to get more leaders to that certification, and to get them there without extra manager time. Whether a certification also shortens the time an open role waits for an internal hire hasn't been tested yet.
 
 The prototype shows how leaders could rehearse before certification without scheduling a manager-led session. The same agent that scores certification scenarios runs each practice, so the feedback uses the same behaviors and standard. Each practice ends with evidence of what the leader showed and a training recommendation tied to the behavior they haven't shown. Managers see progress between check-ins, and the practice chats stay private.
 
