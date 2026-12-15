@@ -9,9 +9,9 @@ category: "Tools and platforms"
 accent: lime
 stack: ["React", "AWS Amplify", "Amazon Cognito", "Amazon Pinpoint", "Vite"]
 summary:
-  problem: "Our team built scrappy automation tools for translation, accessibility checks, and Storyline QA. Each one lived as code in someone's shared drive. Sharing meant downloading and running it locally. When the code updated, half the team never picked up the new version."
-  solution: "A centralized, authenticated portal where every tool runs in the browser. Single sign-on, modular apps that update without distribution, analytics to see what's actually being used. The technical scaffolding becomes invisible to the designer."
-  outcome: "Requestors run translations themselves, start to finish. Nobody on the team installs, updates, or babysits scripts anymore."
+  problem: "My team built small automation tools for translation, accessibility checks, and Storyline QA. Each one lived as code on a shared drive, so using one meant downloading and running it locally, and half the team never picked up the new version after an update. I set out to put every tool in one place where designers could run it from a browser without installing anything."
+  solution: "I built the LXD Hub, a signed-in web portal where each tool is its own small web app behind a dashboard card. One sign-in opens every tool, an update to one app reaches everyone without touching the others, and usage analytics show which tools people actually use."
+  outcome: "Translation turnaround fell from 3 days per file to 2 to 4 hours because requestors now run translations themselves, start to finish. In one recent week, 19 source files went through with no manual handoff, and nobody on the team installs, updates, or babysits scripts anymore."
 results:
   - { value: "2 to 4 hrs", label: "Translation turnaround per file, down from 3 days" }
   - { value: "19", label: "Source files processed in one week, no manual handoff" }
@@ -22,19 +22,21 @@ cover: /case-studies/from-shared-drive-to-platform/01-lxd-hub-dashboard.png
 
 <ProblemBlock>
 
-Instructional designers are creative problem-solvers. We build Quality Assurance (QA) checklists when Storyline's spellcheck falls short. We design translation trackers when workflows break. We prototype workarounds when tools don't quite do what we need. The problem isn't a lack of solutions. It's that our best ones live in silos. Tucked away in spreadsheets, shared drives, and personal folders. Hard to share. Harder to maintain.
+Instructional designers build their own fixes: Quality Assurance (QA) checklists when Storyline's spellcheck falls short, translation trackers when a workflow breaks, and small scripts when a tool doesn't do what we need. My team had plenty of these, and they lived in spreadsheets, shared drives, and personal folders, where they were hard to share and harder to maintain.
 
-Our team relied on passing scrappy tools around to speed up tedious work. Each one was a one-off. Sharing meant downloading code from someone's shared drive and running it locally. Updates were verbal: *"hey, grab the new version."* Half the team always ended up on a stale copy. We needed a system that made the technical power invisible to the end user.
+Our tools for translation, accessibility checks, and Storyline QA were each a one-off. Sharing one meant downloading code from someone's shared drive and running it locally. Updates went out by word of mouth (*"hey, grab the new version"*), and half the team always ended up on a stale copy. Translation showed the cost most clearly. Every request went to one teammate, who ran the local version of the translation script, and the standard service-level agreement was three days per file.
+
+My task was to get these tools off the shared drive and into one place where any designer could run them from a browser, with no install, no version to track, and no command line.
 
 </ProblemBlock>
 
 <ProcessBlock>
 
-I built the Learning Experience Design (LXD) Hub. A centralized, authenticated portal for learning and development teams. A single dashboard where designers access automation tools in seconds, each appearing as a clean clickable card. Sign in once, every app launches from the browser. No installation. No version confusion. No technical hoops.
+I built the Learning Experience Design (LXD) Hub, a signed-in portal for learning and development teams. Designers sign in once and land on a dashboard where each tool is a card. Clicking a card opens the tool in the browser, so there's nothing to install and no copy to keep current.
 
-From day one, the focus wasn't the code. It was the user experience. Instructional designers shouldn't need to learn command-line syntax to use a useful tool. They need something that behaves like good learning experiences: intuitive, accessible, friction-free.
+I started from the designers who would use it. Nobody should need command-line syntax to run a QA check or a translation, so every tool had to open with one click and need no setup.
 
-Each tool is its own self-contained web app, so we can update or replace any one of them in isolation without impacting the rest.
+I built each tool as its own self-contained web app inside one signed-in shell. That lets me update or replace any one tool without affecting the rest, and the team gets the update without anyone passing around a new file. I added usage analytics with Amazon Pinpoint so I could see which tools people used.
 
 <Figure
   src="/case-studies/from-shared-drive-to-platform/02-technical-diagram.png"
@@ -64,14 +66,14 @@ architecture: modular web apps behind a single authenticated shell`}
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
-  { value: '3d → 2–4h', label: 'Translation turnaround per file (self-service)' },
+  { value: '2 to 4 hrs', label: 'Translation turnaround per file, down from 3 days (self-service)' },
   { value: '19', label: 'Source files processed in one recent week with zero manual handoff' },
   { value: '0', label: 'Install steps, version drift, or dependency errors' },
 ]}>
 
-Before the LXD Hub, our team spent nearly as much time setting up tools as using them. Translation was the cleanest example: requests previously went to one team member, who ran the local version of a translation script. The standard service-level agreement was three days per file.
+Translation turnaround dropped from three days per file to two to four hours. Requestors now manage their own translation work from submission to completion, so a request no longer waits for the one teammate who used to run the script. In one recent week, 19 source files went through with nobody acting as the bottleneck.
 
-With the Hub, requestors manage their own translation work from submission to completion, in two to four hours. That's not just faster delivery, it's an entire administrative tier removed from the team's plate. Nineteen source files moved through in a single recent week with no one being the bottleneck.
+Before the Hub, we spent nearly as much time setting up tools as using them. Now nobody installs a script, chases the latest version, or fixes a dependency error.
 
 <PullQuote
   accent="vermillion"
@@ -83,6 +85,6 @@ With the Hub, requestors manage their own translation work from submission to co
 
 <LessonsBlock>
 
-Technology doesn't necessarily empower people. Design does. By focusing on usability and centralization, we turned scattered, hard-to-maintain scripts into a cohesive ecosystem that supports creative work instead of distracting from it. When automation becomes effortless, instructional designers can finally spend their energy where it matters: building learning experiences worth shipping.
+The translation script existed before the Hub. Turnaround changed when requestors could run it themselves instead of waiting on the one person who ran it locally. When I look at a team's homemade tools now, the first thing I ask is who can actually run them, because a working script that only one person can run still makes everyone else wait.
 
 </LessonsBlock>

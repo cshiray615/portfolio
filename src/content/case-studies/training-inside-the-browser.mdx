@@ -10,9 +10,9 @@ accent: lime
 highlight: "in the Tool"
 stack: ["JavaScript", "Tampermonkey", "CSS selectors", "Technical specification"]
 summary:
-  problem: "Our in-app training only worked inside apps whose teams had built the training player into their code. Web tools had nothing, so sites taught them face to face or by word of mouth, and each tool team would have had to build its own training."
-  solution: "A browser extension that reads the page a person is on, asks the LMS for training tied to that page, and walks them through it step by step on the page itself. I wrote the specification and built a working prototype on a real internal tool."
-  outcome: "The LMS team is adopting the concept for 2027. Training authors will be able to put step-by-step guides on web tools without each tool team writing new code."
+  problem: "Our in-app training only worked inside apps whose teams had built the training player into their code. Web tools had nothing, so sites taught them face to face or by word of mouth, and each tool team would have had to build its own training. My goal was to find one way to put training on any web tool without asking each tool team to write code."
+  solution: "I designed a browser extension that reads the page a person is on, asks the LMS for training tied to that page, and walks them through it step by step on the page itself. I wrote the specification and built a working prototype on a real internal tool to show it worked."
+  outcome: "The LMS team is adopting the concept for 2027. Training authors will be able to put step-by-step guides on web tools without each tool team writing new code. The completion and onboarding targets in the specification will be measured after launch."
 results:
   - { value: "None", label: "New code each web tool team has to write" }
   - { value: "2027", label: "Year the LMS team adopts the concept" }
@@ -28,11 +28,13 @@ coverCaption: "Recreation of the prototype, 26 seconds, no sound. The original r
 
 <ProblemBlock>
 
-In 2025 I designed in-app training for warehouse software. That training only worked in apps whose teams had built the LMS's training player into their own code. The web tools people used every day didn't have it.
+In 2025 I designed in-app training for warehouse software. That training only worked in apps whose teams had built the learning management system's (LMS) training player into their own code, and the web tools people used every day didn't have it.
 
-So the web tools had no training at all. Sites taught them face to face or relied on whoever already knew the tool, and new hires took 3 to 5 days longer to get up to speed on those tools. People who did find a course usually took it hours or days before they used the tool, then had to remember it at the moment it mattered.
+So the web tools had no training at all. Sites taught them face to face or relied on whoever already knew the tool, and by our estimate new hires took 3 to 5 days longer to get up to speed on those tools. People who did find a course usually took it hours or days before they used the tool, then had to remember it at the moment it mattered.
 
-Fixing that one tool at a time meant every tool team building its own training feature, each one a little different, and each one more code for that team to maintain. Most tool teams had no reason to put that on their roadmap.
+Fixing that one tool at a time meant every tool team building its own training feature, each one a little different and each one more code for that team to maintain. Most tool teams had no reason to put that on their roadmap.
+
+My goal was to find one way to put training on any web tool, at the moment someone uses it, without asking any tool team to change its code.
 
 </ProblemBlock>
 
@@ -65,9 +67,9 @@ The prototype added a Start Training button to the tool's header. Pressing it wa
   />
 </DataCard>
 
-The cards find each button and field the same way a web developer's stylesheet does, with CSS selectors. That's what let the training sit on top of the tool with no change to the tool's code. It also set the privacy rules in the specification. All page reading happens in the person's own browser. The extension reads element names and labels, never what someone types into a form, and it signs in to the LMS with short-lived tokens.
+I had the cards find each button and field the same way a web developer's stylesheet does, with CSS selectors. That choice is what let the training sit on top of the tool with no change to the tool's code. It also shaped the privacy rules I put in the specification. All page reading happens in the person's own browser. The extension reads element names and labels, never what someone types into a form, and it signs in to the LMS with short-lived tokens.
 
-I kept authors in mind too. Training writers already knew the LMS's authoring tools, so the specification kept those tools as they were and only added a way to tie a guide to a web page.
+I planned for training authors too. They already knew the LMS's authoring tools, so the specification kept those tools as they were and only added a way to tie a guide to a web page.
 
 </ProcessBlock>
 
@@ -76,16 +78,13 @@ I kept authors in mind too. Training writers already knew the LMS's authoring to
   { value: '2027', label: 'Year the LMS team adopts the concept' },
 ]}>
 
-The LMS team is adopting the concept for 2027. Training authors will be able to put step-by-step guides on web tools, and the people who use those tools will get the guide the first time they open the page.
+So far, the result is a decision: the LMS team is adopting the concept for 2027. Once it's built, training authors will be able to put step-by-step guides on web tools, and the people who use those tools will get the guide the first time they open the page.
 
-The specification also set targets to measure once it's live: raise completion of training for web tools from 45% to 75%, and shorten the extra 3 to 5 days new hires spend learning those tools. It also lists what to track from day one, such as whether a guide showed up on the right page and how completion differs by page.
+Nothing has been measured yet, because the extension isn't live. The specification sets targets for after launch: raise completion of training for web tools from 45% to 75%, and shorten the estimated 3 to 5 extra days new hires spend learning those tools. It also lists what to track from day one, such as whether a guide showed up on the right page and how completion differs by page.
 
 </OutcomeBlock>
 
 <LessonsBlock title="What I learned and what's next">
 
 I built the prototype so the LMS team could watch the cards point at real buttons on a tool they knew, instead of picturing it from a document.
-
-The proposed targets are still targets. The real test comes after launch, when the completion and onboarding numbers can be measured on live web tools.
-
 </LessonsBlock>

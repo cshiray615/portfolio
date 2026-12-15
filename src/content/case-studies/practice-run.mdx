@@ -10,9 +10,9 @@ accent: lime
 highlight: "Practice Run"
 stack: ["HTML", "CSS", "JavaScript", "ElevenLabs"]
 summary:
-  problem: "Skill Passport assesses behaviors in AI-scored certifications, and leaders had no way to practice before an attempt counted toward a certification. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5."
-  solution: "Practice Run uses the same scenarios and scoring engine with feedback turned on. A leader sees what good looks like, tries a different approach, and gets training tied to the behavior they haven't shown. Practice never counts toward a certification."
-  outcome: "The prototype shows how leaders could build skill before certification without a manager sitting with them. Managers can follow progress between check-ins instead of watching every practice."
+  problem: "Skill Passport assesses behaviors in AI-scored certifications, and leaders had no way to practice before an attempt counted toward a certification. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5. I set out to design a practice round that gives leaders feedback without a manager sitting with them."
+  solution: "I designed Practice Run to use the same scenarios and scoring engine with feedback turned on. A leader sees what good looks like, tries a different approach, and gets training tied to the behavior they haven't shown. Practice never counts toward a certification."
+  outcome: "The prototype and narrated demo put Practice Run into the team's 2027 plan proposal. It's still a concept. It shows how leaders could build skill before certification without a manager sitting with them, while managers follow progress between check-ins."
 results:
   - { value: "On demand", label: "Practice and feedback without a manager-led session" }
   - { value: "Per behavior", label: "Training tied to the behavior not shown" }
@@ -31,7 +31,9 @@ coverVideoLabel: "Practice Run demo video: Jordan, a fictional new area manager,
 
 [Skill Passport](/work/skill-passport/) is a platform for behavior-based assessments. A leader works through a realistic floor problem, and the AI scores each behavior. The first attempt counts toward the certification. There is no way to get feedback and try again before that.
 
-Practice matters here because the scorer is strict. When experts and the AI disagree on a behavior, the AI is stricter 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for the multiple choice version. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round. Managers can't coach every leader through every scenario by hand. Leaders need a way to get that feedback without another manager-led session.
+Practice matters here because the scorer is strict. When experts and the AI disagree on a behavior, the AI is stricter 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for the multiple choice version. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round. Managers can't coach every leader through every scenario by hand.
+
+My job was to design a way for leaders to get feedback and try again before an attempt counts, without another manager-led session, and to show it as a working prototype.
 
 </ProblemBlock>
 
@@ -61,7 +63,7 @@ I designed the flow around one fictional leader, Jordan. Jordan packed boxes for
   />
 </DataCard>
 
-Every feedback card has three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. Jordan blames staffing after looking at one dashboard. The card names that gap, then suggests talking to the packing team or walking the line before deciding.
+I gave every feedback card three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. Jordan blames staffing after looking at one dashboard. The card names that gap, then suggests talking to the packing team or walking the line before deciding.
 
 <Figure
   src="/case-studies/practice-run/practice.jpg"
@@ -70,7 +72,7 @@ Every feedback card has three parts: what you did, what good looks like, and why
   full
 />
 
-The summary gives each behavior a status: Demonstrated, Demonstrated after feedback, or Not seen yet. Not seen yet is its own status on purpose. A behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words. The training recommendation is tied to a behavior Jordan hasn't shown yet: "Verifies information accuracy before acting on it" gets the Gemba Go-See Review from the learning library. Every leader gets content for their own gap, instead of the same course list.
+The summary gives each behavior a status: Demonstrated, Demonstrated after feedback, or Not seen yet. I made Not seen yet its own status because a behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words. I tied the training recommendation to a behavior Jordan hasn't shown yet: "Verifies information accuracy before acting on it" gets the Gemba Go-See Review, a course on checking the floor in person before deciding, from the learning library. That way every leader gets content for their own gap, instead of the same course list.
 
 <Figure
   src="/case-studies/practice-run/summary.jpg"
@@ -97,9 +99,9 @@ I built the prototype as a single HTML page that plays itself, with AI narration
   { value: 'Per behavior', label: 'Training tied to the behavior not shown' },
 ]}>
 
-The prototype shows how leaders could rehearse before certification without scheduling a manager-led session. The same agent that scores certification scenarios runs each practice, so the feedback uses the same behaviors and standard. Each practice ends with evidence of what the leader showed and a training recommendation tied to the behavior they haven't shown. Managers see progress between check-ins, not the practice chats.
+The prototype and narrated demo put the Practice Run model in the team's 2027 plan proposal. Practice Run is still a concept. None of it is built, and it isn't part of the Skill Passport pilot, so there are no results from leaders yet.
 
-The prototype and narrated demo put that model in the team's 2027 plan proposal. Practice Run is a concept. None of it is built, and it isn't part of the Skill Passport pilot.
+The prototype shows how leaders could rehearse before certification without scheduling a manager-led session. The same agent that scores certification scenarios runs each practice, so the feedback uses the same behaviors and standard. Each practice ends with evidence of what the leader showed and a training recommendation tied to the behavior they haven't shown. Managers see progress between check-ins, and the practice chats stay private.
 
 </OutcomeBlock>
 
@@ -107,6 +109,6 @@ The prototype and narrated demo put that model in the team's 2027 plan proposal.
 
 The hardest design question was what to leave out of the manager's view. Showing everything would have made the dashboard richer and practice less honest. I kept the chats private and gave managers the one thing they'd act on: a talking point for the next 1:1.
 
-Next is getting the scorer's strictness right. Practice Run can only tell a leader they're close once each behavior has quality levels, not just pass or fail.
+Next is getting the scorer's strictness right. Practice Run can only tell a leader they're close once each behavior has quality levels beyond pass or fail.
 
 </LessonsBlock>

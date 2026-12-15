@@ -10,9 +10,9 @@ accent: vermillion
 highlight: "Skill Passport"
 stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
-  problem: "In-person observation checklists take up to 220 minutes of a manager's time per new leader. In one month, 1,532 of them had a 99.9% pass rate, so they can't tell who's ready."
-  solution: "Leaders work realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the hard calls. I designed the certification and built the software (670 of 671 commits)."
-  outcome: "AI scoring costs $0.24 per certification, against a $15 target. It's live in 6 business lines, and experts agree with the AI's pass or fail call on <b>78%</b> of the scenarios they've checked."
+  problem: "In-person observation checklists take up to 220 minutes of a manager's time per new leader. In one month, 1,532 of them had a 99.9% pass rate, so they can't tell who's ready. My job was to design a certification that can, and build the software to run it."
+  solution: "I designed the certification and built the software (670 of 671 commits). Leaders work realistic scenarios in conversation with AI stakeholders, the AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the calls the AI is unsure of."
+  outcome: "A certification costs $0.24 in AI scoring, against a $15 target, and about 8 minutes of expert time per leader against up to 220 minutes of a manager's. It's live for 99 leaders in 6 business lines, and experts agree with the AI's pass or fail call on <b>78%</b> of the scenarios they've checked."
 results:
   - { value: "$0.24", label: "AI cost per certification" }
   - { value: "83%", label: "Scored by the AI alone" }
@@ -39,6 +39,8 @@ All that time buys very little signal. That same month, the 1,532 checks had a 9
 
 The results don't travel either. In focus groups at 3 sites, leaders said promotions and transfers depend on who already knows them: one manager's view, a rating, and word of mouth. 4 of 9 said their skills didn't follow them when they moved to a new site.
 
+My job was to design a certification that tells ready leaders from those who need more support and takes far less of a manager's time. I also had to build the software that runs it.
+
 </ProblemBlock>
 
 <ProcessBlock>
@@ -49,7 +51,7 @@ Skill Passport replaces most in-person observation checklists with AI-scored sce
 
 </Callout>
 
-I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. We created 27 measurable behaviors and 14 scenarios to test them.
+I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. Together we wrote 27 measurable behaviors and 14 scenarios to test them.
 
 <DataCard
   eyebrow="From the summit"
@@ -71,7 +73,7 @@ I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem sol
   />
 </DataCard>
 
-In each scenario, a leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. An expert makes the low-confidence calls.
+I designed each scenario as a conversation. A leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. I sent the low-confidence calls to an expert, so expert time goes only where the AI is unsure.
 
 <DataCard
   eyebrow="How it works"
@@ -92,7 +94,7 @@ Before any badge is issued, experts calibrate the AI scorer. 3 of 9 experts scor
 
 I read all 64 pilot transcripts and ranked 251 findings. In one, an AI stakeholder kept steering a leader off their own plan. I traced it to example lines in the scenarios and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30.
 
-So the next certification doesn't need a developer, I built Scenario and Certification Builders with validation, AI review, and 3 peer approvals.
+I also built Scenario and Certification Builders with validation, AI review, and 3 peer approvals, so the next certification doesn't need a developer.
 
 </ProcessBlock>
 
@@ -106,7 +108,7 @@ That covers every AI call across the 9 scenarios in one certification, at billed
 
 </Callout>
 
-Skill Passport is live for 99 leaders at 15 sites in 6 business lines.
+Skill Passport is live for 99 leaders at 15 sites in 6 business lines. The AI scores 83% of scenarios with no expert involved. Each leader averages about 8 minutes of expert review, against 60 to 220 minutes of a manager watching in-person checklists.
 
 <DataCard
   eyebrow="Scoring"
@@ -170,7 +172,7 @@ Skill Passport is still in its first phase. Before a badge can count toward a pr
 
 <LessonsBlock title="What I learned and what's next">
 
-Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice modality.
+Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders notice. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice version.
 
 Next is tuning that strictness and adding quality levels to each behavior, so [Practice Run](/work/practice-run/), the practice mode, can tell a leader they're close.
 

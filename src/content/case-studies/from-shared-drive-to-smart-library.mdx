@@ -9,9 +9,9 @@ category: "Tools and platforms"
 accent: lime
 stack: ["React", "AWS Amplify", "GraphQL", "Amazon S3", "Amazon Cognito", "DynamoDB"]
 summary:
-  problem: "Six languages of Storyline content lived on a team shared drive. Naming standards drifted year over year. Finding the latest version of a file was, charitably, archaeology."
-  solution: "The Vault: a Content Management System built for the way learning teams actually work. Course cards plus file cards, multi-language grouping, check-in/check-out, audit trail, and impact mapping when a module changes."
-  outcome: "When a module changes, the library lists every course that uses it. Nobody goes looking for find_final_v2 anymore."
+  problem: "Six languages of Storyline content lived on a team shared drive. Naming standards drifted year over year, so finding the latest version of a file took real digging, and edits could silently overwrite each other. I set out to replace the drive with a library where anyone could find the current file and see what a change would affect before making it."
+  solution: "I mapped how our designers search, upload, and update files, then built The Vault, a content management system for training files. It has course cards and file cards, multi-language grouping, check-in and check-out, an audit trail, and impact mapping when a module changes."
+  outcome: "The team uses the check-out impact preview every day. When a module changes, the library lists every course that uses it, which replaced the spreadsheet I kept by hand. Every version saves automatically, and nobody goes looking for final_final_v2 anymore."
 results:
   - { value: "6", label: "Languages in one library" }
   - { value: "Every", label: "Version saved automatically" }
@@ -24,17 +24,17 @@ cover: /case-studies/from-shared-drive-to-smart-library/cover.png
 
 Have you ever opened a team shared drive and instantly lost faith in humanity?
 
-My team managed training content in six languages, most of it authored in Articulate Storyline. We had guidelines for naming conventions and file locations. We had standards. But standards drift year over year, and "drift" is the polite word for it. Finding the latest version of a file was, charitably, archaeology.
+My team managed training content in six languages, most of it built in Articulate Storyline. We had naming conventions and rules for where files should go. Those standards drifted a little more every year, and finding the latest version of a file was, charitably, archaeology. Two people could edit the same file without knowing it, and one would silently overwrite the other. When a module changed, the only way to know which courses used it was a cross-referencing spreadsheet I kept up by hand.
 
-So I set out to build a better system.
+So I set out to replace the shared drive with a library where anyone on the team could find the current version of a file in any of the six languages, and see which courses a change would touch before they made it.
 
 </ProblemBlock>
 
 <ProcessBlock>
 
-I approached this the way I approach learning design: start with the user, clarify the workflow, prototype. I mapped how instructional designers actually search, upload, and update content, paying attention to the needs no generic Content Management System (CMS) accounts for. Then I translated those pain points into system behaviors: version control, metadata tagging, linking to Review 360 and the Learning Management System (LMS), and auto-generated course descriptions.
+I ran this the way I run a learning design project: start with the user, map the workflow, then prototype. I mapped how our instructional designers search for, upload, and update content, and noted the needs a generic Content Management System (CMS) doesn't cover. Then I turned each pain point into something the system does on its own: version control, metadata tagging, links to Review 360 and the Learning Management System (LMS), and course descriptions it writes automatically.
 
-The result is The Vault. A smart CMS built specifically for training files: PowerPoint, Storyline, and the metadata around them. Designed for how learning teams think about content, not how a generic file server does.
+The result is The Vault, a CMS built for training files: PowerPoint, Storyline, and the metadata around them. It sorts content into course cards and file cards, groups the same file across languages, and adds check-in and check-out, an audit trail, and impact mapping when a module changes. I organized it around how learning teams think about courses and modules, instead of the folder tree a file server gives you.
 
 <CodeSample
   lang="yaml"
@@ -54,26 +54,26 @@ The result is The Vault. A smart CMS built specifically for training files: Powe
   alt="The Vault technical architecture diagram"
 />
 
-As our content library expands, The Vault scales with more users, more languages, and larger files without losing performance.
+I built it on the same AWS backbone as the LXD Hub so the two can be connected later. I chose services that scale with more users, more languages, and larger files as the library grows.
 
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
   { value: 'every', label: 'Version automatically saved on upload' },
   { value: '6', label: 'Languages managed in one grouped, structured library' },
-  { value: '0', label: 'Trips back to find_final_v2 to confirm it was the right one' },
+  { value: '0', label: 'Trips back to final_final_v2 to confirm it was the right one' },
 ]}>
 
-Chaotic training-content storage became a structured, searchable, auditable library. Every version of every file is automatically saved (no more guessing whether `final_final_v2` was the right one). Check-in/check-out prevents the silent overwrites that used to eat our lunch.
+The team now works from one structured, searchable library with a full audit trail. Every version of every file saves automatically on upload, so nobody has to guess whether `final_final_v2` was the right one. Check-in and check-out ended the silent overwrites.
 
-The feature the team uses every single day, and tells me they couldn't go back without, is the **check-out impact preview**: the moment you check a file out to edit, The Vault shows you every course and module that file is attached to, so you can see exactly what your change will affect *before* you save it. That single behavior turned a category of small disasters into a non-event.
+The feature the team uses every day, and tells me they couldn't go back without, is the **check-out impact preview**. When you check a file out to edit, The Vault lists every course and module that file is attached to, so you know what your change will affect before you save it. It replaced the spreadsheet I used to maintain by hand and turned a steady run of small disasters into a non-event.
 
-Four of the load-bearing features are below. Each one maps to a specific pain the old shared drive used to hand us every week.
+The four features below each fix a specific problem the old shared drive caused us every week.
 
 <Figure
   src="/case-studies/from-shared-drive-to-smart-library/filtering.png"
   alt="Filtering UI in The Vault"
-  caption="Advanced Filtering. Type, tag, language. Slice a six-language library down to the file you actually need without scrolling. The shared-drive era of Cmd+F-then-pray is over."
+  caption="Advanced Filtering. Filter by type, tag, and language to narrow a six-language library down to the file you need without scrolling."
 />
 
 <Figure
@@ -85,13 +85,13 @@ Four of the load-bearing features are below. Each one maps to a specific pain th
 <Figure
   src="/case-studies/from-shared-drive-to-smart-library/multi-language.png"
   alt="Multi-language file grouping"
-  caption="Multi-Language Management. Related files across six languages are grouped and labeled so you don't have to hunt for the Hindi version of the safety module. Translation work used to be its own scavenger hunt."
+  caption="Multi-Language Management. Related files across six languages are grouped and labeled so you don't have to hunt for the Hindi version of the safety module."
 />
 
 <Figure
   src="/case-studies/from-shared-drive-to-smart-library/audit-trail.png"
   alt="Audit trail showing change history"
-  caption="Audit Trail. Every change is logged automatically: who renamed what, who marked a file active, when. The compliance team stopped asking, because the answer is always one click away."
+  caption="Audit Trail. Every change is logged automatically: who renamed what, who marked a file active, and when."
 />
 
 <PullQuote
@@ -104,20 +104,20 @@ Four of the load-bearing features are below. Each one maps to a specific pain th
 
 <Appendix title="What's coming next">
 
-Now that The Vault securely stores every version of our Storyline and PowerPoint source files, the next step is to make those files *smarter*. The Vault and the LXD Hub already share the same AWS backbone, so the plan is to connect the two into one ecosystem.
+Now that The Vault stores every version of our Storyline and PowerPoint source files, the next step is to have it check those files too. The Vault and the LXD Hub already share the same AWS backbone, so the plan is to connect the two.
 
-The goal: every time a new version of a file is uploaded, it triggers automated quality checks powered by AI.
+Once they're connected, every new version of a file that gets uploaded will trigger automated quality checks powered by AI.
 
 - **Automated QA Scoring**: Each upload gets scanned for missing alt text, inconsistent fonts, broken links, and accessibility gaps, using the same Quality Assurance (QA) logic built into our Storyline inspection tools.
-- **Content Search Intelligence**: Text extracted from source files feeds a searchable content index. No more *"which file mentions blue tape?"* moments.
-- **AI-Powered Summaries and Tags**: As files are processed, The Vault auto-generates descriptions and metadata, reducing manual data entry and improving searchability.
+- **Content Search Intelligence**: Text extracted from source files feeds a searchable content index. You can search for a phrase like "blue tape" and find every file that uses it.
+- **AI-Powered Summaries and Tags**: As files are processed, The Vault auto-generates descriptions and metadata, which cuts manual data entry and makes files easier to find.
 
-Together these upgrades turn The Vault from storage into an intelligent CMS that actively supports design work: spotting issues, surfacing insights, reducing maintenance.
+With these in place, The Vault would flag problems in a file and fill in its details on upload, instead of only storing it.
 
 </Appendix>
 
 <LessonsBlock>
 
-Building these applications reinforced a simple truth: good software design and good learning design share the same DNA. Both start by understanding human behavior. How people search, click, and get stuck. Then they design systems that remove the friction so users can concentrate on what actually matters. For instructional designers, that's designing learning experiences. For me, that's building the system that gets out of their way.
+Building The Vault used the same skills as learning design. I started from how people search, click, and get stuck, then built the system around those moments so designers could spend their time on the courses. Next, I want to connect The Vault and the LXD Hub so every upload runs through automated QA checks.
 
 </LessonsBlock>

@@ -10,9 +10,9 @@ accent: lime
 highlight: "Can't Replace"
 stack: ["DevLearn 2026", "About 100 attendees", "Mayer's principles", "Cognitive Load Theory", "Live activities"]
 summary:
-  problem: "AI can turn a manual into slides and write the narration. Used that way, it does the same work faster, and the saved hours fill back up with emails and revisions."
-  solution: "A 40-minute session that sorts design work into judgment, which changes with every learner, and assembly, which comes out the same every time. Then it places all 15 of Mayer's principles on one line, from hand off to AI to keep the judgment human."
-  outcome: "Each attendee left the Storyline & Rise Pro Lab on Nov 3, 2026 with their own sorted task list and <em>one assembly task to hand off the next week.</em>"
+  problem: "AI can turn a manual into slides and write the narration. Used that way, it does the same work faster, and the saved hours fill back up with emails and revisions. I set out to show experienced learning developers which tasks to hand to AI and which to keep."
+  solution: "I built a 40-minute session that sorts design work into judgment, which changes with every learner, and assembly, which comes out the same every time. I placed all 15 of Mayer's principles on one line, from hand off to AI to keep the judgment human, and ran two 3-minute activities: attendees sorted their own tasks, then wrote the checklist they'd give AI for one of them."
+  outcome: "Attendees left the Storyline & Rise Pro Lab on Nov 3, 2026 with their own sorted task list and <em>one assembly task to hand off the next week.</em>"
 results:
   - { value: "~100", label: "Experienced learning developers" }
   - { value: "15", label: "Mayer principles sorted into 3 groups" }
@@ -27,6 +27,8 @@ My 2025 DevLearn talk gave designers words for why a course works. By 2026 the r
 
 In 1865, William Stanley Jevons noticed that more efficient coal engines led to more coal use. Saved hours do the same thing. Free up 10 with no plan, and they fill with more emails and revisions.
 
+My job was to answer that question in 40 minutes, so each attendee left knowing which of their own tasks to hand to AI and what to do with the time it gave back.
+
 </ProblemBlock>
 
 <ProcessBlock>
@@ -37,9 +39,9 @@ In 1865, William Stanley Jevons noticed that more efficient coal engines led to 
   align="center"
 />
 
-Part 1 sorts the work. Judgment depends on who's learning, like choosing between a course and a job aid. Assembly comes out the same every time, like turning a manual into slides. In a 3-minute activity, attendees labeled 4 or 5 of their own recent tasks, then relabeled anything AI could do with good inputs, even the parts they enjoy.
+I built the talk in three parts. Part 1 sorts the work. Judgment depends on who's learning, like choosing between a course and a job aid. Assembly comes out the same every time, like turning a manual into slides. I gave attendees 3 minutes to label 4 or 5 of their own recent tasks, then relabel anything AI could do with good inputs, even the parts they enjoy.
 
-Part 2 adds the science. Cognitive Load Theory sets the limits, and Mayer's principles say how to design within them. I split all 15 into three groups.
+Part 2 adds the science. Cognitive Load Theory sets the limits, and Mayer's principles say how to design within them. I split all 15 principles into three groups: hand off to AI, AI drafts and you sign off, and keep the judgment human.
 
 <Figure
   src="/case-studies/designs-that-matter-devlearn-2026/slide-mayer-sort.png"
@@ -47,7 +49,7 @@ Part 2 adds the science. Cognitive Load Theory sets the limits, and Mayer's prin
   align="center"
 />
 
-Embodiment shows why the last group stays human. People learn more from an on-screen guide that acts human, looking at the content and gesturing toward it. AI can produce a presenter, an illustrated character, or an avatar in seconds, and each one trades something away. It can't tell which one will feel human to your learners and which will feel off.
+I used Embodiment to show why the last group stays human. People learn more from an on-screen guide that acts human, looking at the content and gesturing toward it. AI can produce a presenter, an illustrated character, or an avatar in seconds, and each one trades something away. It can't tell which one will feel human to your learners and which will feel off.
 
 <Figure
   src="/case-studies/designs-that-matter-devlearn-2026/slide-embodiment.png"
@@ -55,7 +57,7 @@ Embodiment shows why the last group stays human. People learn more from an on-sc
   align="center"
 />
 
-In the second activity, attendees wrote the checklist they'd give AI for one assembly task. Writing it shows what AI is missing, which is a model of your learner.
+In the second activity, attendees wrote the checklist they'd give AI for one assembly task. Writing one shows what AI is missing, which is a model of your learner.
 
 <Figure
   src="/case-studies/designs-that-matter-devlearn-2026/slide-the-gap.png"
@@ -63,7 +65,7 @@ In the second activity, attendees wrote the checklist they'd give AI for one ass
   align="center"
 />
 
-Part 3 shows the 10X version. A Storyline .story file is a zip file, so its slide text, quizzes, and completion rules are XML that AI can search. That's how I built LXD Hub, which reads every Storyline file at once. It found 399 out-of-date courses in our library. I wrote the rubric it checks against, and AI wrote the code.
+Part 3 shows what happens when AI does the assembly across a whole library. A Storyline .story file is a zip file, so its slide text, quizzes, and completion rules are XML that AI can search. That's how I built LXD Hub, which reads every Storyline file at once. I wrote the rubric it checks against, and AI wrote the code. It found 399 out-of-date courses in our library.
 
 </ProcessBlock>
 
@@ -79,7 +81,9 @@ Part 3 shows the 10X version. A Storyline .story file is a zip file, so its slid
   align="center"
 />
 
-The talk closed on a plan for the next week and one reframe for their teams: we're learning specialists. AI can build a course. It can't tell when a course is the wrong fix.
+Attendees left with their own sorted task list and one assembly task picked out to hand to AI the following week. I also gave them one reframe to take back to their teams: we're learning specialists, and while AI can build a course, it can't tell when a course is the wrong fix.
+
+I also ran this material as an internal session, and someone on one of the LXD teams wrote this afterward.
 
 <PullQuote
   accent="plum"
@@ -91,7 +95,7 @@ The talk closed on a plan for the next week and one reframe for their teams: we'
 
 <LessonsBlock>
 
-Cutting the talk to fit the slot forced one question: which parts did attendees need to do, not just hear? I kept both activities and cut slides.
+Cutting the talk to fit the 40-minute slot forced one question: which parts did attendees need to do, not just hear? I kept both activities and cut slides instead.
 
 </LessonsBlock>
 
