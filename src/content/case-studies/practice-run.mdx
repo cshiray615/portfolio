@@ -29,11 +29,11 @@ coverVideoLabel: "Practice Run demo video: Jordan, a fictional new area manager,
 
 <ProblemBlock>
 
-[Skill Passport](/work/skill-passport/) is a platform for behavior-based assessments. A leader works through a realistic floor problem, and the AI scores each behavior. The first attempt counts toward the certification. There is no way to get feedback and try again before that.
+[Skill Passport](/work/skill-passport/) is a platform for behavior-based assessments. A leader works through a realistic floor problem, and the AI scores each behavior. The first attempt counts toward the certification, with no way to get feedback and try again first.
 
-Practice matters here because the scorer is strict. When experts and the AI disagree on a behavior, the AI is stricter 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for the multiple choice version. At one site, all 3 leaders in the focus group asked for hints, feedback along the way, or a practice round. Managers can't coach every leader through every scenario by hand.
+Practice matters because the scorer is strict. When experts and the AI disagree on a behavior, the AI is stricter 174 of 183 times. After seeing their scores, leaders rated the fairness of the AI scenarios 2.3 out of 5, against 2.8 for multiple choice. At one site, all 3 focus group leaders asked for hints, feedback along the way, or a practice round.
 
-My job was to design a way for leaders to get feedback and try again before an attempt counts, without another manager-led session, and to show it as a working prototype.
+Managers can't coach every leader through every scenario, so my job was to design a way for leaders to get feedback and try again before an attempt counts, and to show it as a working prototype.
 
 </ProblemBlock>
 
@@ -41,11 +41,11 @@ My job was to design a way for leaders to get feedback and try again before an a
 
 <Callout variant="solution">
 
-Practice Run uses Skill Passport's scenarios and scoring engine with feedback turned on. A leader works a scenario, sees what good looks like for each behavior, and tries a different approach. Practice never counts toward a certification, and feedback stays off during certification.
+Practice Run uses Skill Passport's scenarios and scoring engine with feedback turned on. A leader works a scenario, sees what good looks like for each behavior, and tries a different approach. Practice never counts, and feedback stays off during certification.
 
 </Callout>
 
-I designed the flow around one fictional leader, Jordan. Jordan packed boxes for three years and is now an area manager six months into the role, leading people they used to work beside. Jordan's last manager check-in showed a gap in Critical Thinking.
+I designed the flow around one fictional leader, Jordan, who packed boxes for three years and is now an area manager six months in, leading people they used to work beside. Jordan's last manager check-in showed a gap in Critical Thinking.
 
 <DataCard
   eyebrow="The flow"
@@ -63,7 +63,7 @@ I designed the flow around one fictional leader, Jordan. Jordan packed boxes for
   />
 </DataCard>
 
-I gave every feedback card three parts: what you did, what good looks like, and why it matters. The feedback is about the decision the leader just made. Jordan blames staffing after looking at one dashboard. The card names that gap, then suggests talking to the packing team or walking the line before deciding.
+I gave every feedback card three parts: what you did, what good looks like, and why it matters. When Jordan blames staffing after looking at one dashboard, the card names that gap and suggests talking to the packing team or walking the line before deciding.
 
 <Figure
   src="/case-studies/practice-run/practice.jpg"
@@ -72,7 +72,9 @@ I gave every feedback card three parts: what you did, what good looks like, and 
   full
 />
 
-The summary gives each behavior a status: Demonstrated, Demonstrated after feedback, or Not seen yet. I made Not seen yet its own status because a behavior the scenario never tested shouldn't look like a gap. Each status quotes the leader's own words. I tied the training recommendation to a behavior Jordan hasn't shown yet: "Verifies information accuracy before acting on it" gets the Gemba Go-See Review, a course on checking the floor in person before deciding, from the learning library. That way every leader gets content for their own gap, instead of the same course list.
+The summary gives each behavior one of three statuses and quotes the leader's own words: Demonstrated, Demonstrated after feedback, or Not seen yet. I made Not seen yet its own status because a behavior the scenario never tested shouldn't look like a gap.
+
+The training recommendation targets a behavior Jordan hasn't shown: "Verifies information accuracy before acting on it" gets the Gemba Go-See Review, a course on checking the floor in person before deciding. Each leader gets content for their own gap instead of the same course list.
 
 <Figure
   src="/case-studies/practice-run/summary.jpg"
@@ -81,7 +83,7 @@ The summary gives each behavior a status: Demonstrated, Demonstrated after feedb
   full
 />
 
-The manager view shows behaviors and trends, never the practice chats. I made that choice so leaders would practice honestly. If a manager could read every attempt, practice would feel like another test.
+The manager view shows behaviors and trends, never the practice chats. If a manager could read every attempt, practice would feel like another test.
 
 <Figure
   src="/case-studies/practice-run/journey.jpg"
@@ -90,7 +92,7 @@ The manager view shows behaviors and trends, never the practice chats. I made th
   full
 />
 
-I built the prototype as a single HTML page that plays itself, with AI narration and an on-screen cursor timed to the words it names. Most of the revisions were cuts. The overview slide went from about 115 words to about 45.
+I built the prototype as a single HTML page that plays itself, with AI narration and an on-screen cursor timed to the words it names. Most revisions were cuts: the overview slide went from about 115 words to about 45.
 
 </ProcessBlock>
 
@@ -99,17 +101,15 @@ I built the prototype as a single HTML page that plays itself, with AI narration
   { value: 'On demand', label: 'Practice and feedback without a manager-led session' },
 ]}>
 
-The prototype and narrated demo put the Practice Run model in the team's 2027 plan proposal. Practice Run is still a concept. None of it is built, and it isn't part of the Skill Passport pilot, so there are no results from leaders yet.
+The prototype and narrated demo put Practice Run in the team's 2027 plan proposal. It's still a concept: none of it is built or part of the Skill Passport pilot, so there are no results from leaders yet.
 
-The expected result comes from the certification it prepares leaders for. In the program's plan, a certified leader who moves to a new site or business line skips training on skills they've already shown, which is about 56 of the 110.75 onboarding hours in their first three months. Practice Run's job is to get more leaders to that certification, and to get them there without extra manager time. Whether a certification also shortens the time an open role waits for an internal hire hasn't been tested yet.
-
-The prototype shows how leaders could rehearse before certification without scheduling a manager-led session. The same agent that scores certification scenarios runs each practice, so the feedback uses the same behaviors and standard. Each practice ends with evidence of what the leader showed and a training recommendation tied to the behavior they haven't shown. Managers see progress between check-ins, and the practice chats stay private.
+The expected result comes from certification. In the program's plan, a certified leader who moves to a new site or business line skips training on skills already shown, about 56 of the 110.75 onboarding hours in the first three months. Practice Run's job is to get more leaders certified without extra manager time. Whether certification also shortens how long open roles wait for an internal hire is untested.
 
 </OutcomeBlock>
 
 <LessonsBlock title="What I learned and what's next">
 
-The hardest design question was what to leave out of the manager's view. Showing everything would have made the dashboard richer and practice less honest. I kept the chats private and gave managers the one thing they'd act on: a talking point for the next 1:1.
+The hardest design question was what to leave out of the manager's view. Showing everything would have made the dashboard richer and practice less honest, so I kept the chats private and gave managers the one thing they'd act on: a talking point for the next 1:1.
 
 Next is getting the scorer's strictness right. Practice Run can only tell a leader they're close once each behavior has quality levels beyond pass or fail.
 
