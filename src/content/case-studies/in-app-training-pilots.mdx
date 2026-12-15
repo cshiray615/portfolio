@@ -45,23 +45,26 @@ Training that runs on each associate's own workstation the first time they work 
 
 </Callout>
 
+The pick and sort course and a cart-based stow course used the same 8 modules, from an introduction and safety review to a final assessment and survey. The module that matters most runs on top of the real job. The first item scan opens one lesson and a quantity pick opens another. The guidance thins out at the 5th, 10th, 20th, and 25th item scanned, and after item 25 the associate is on their own. In 2023 I also updated the stow course for ring scanners.
+
 <DataCard
-  eyebrow="The first shift"
-  title="What a new associate goes through in a new job area"
+  eyebrow="On the job"
+  title="The help on screen steps down as the associate works"
   accent="vermillion"
 >
-  <ProcessDiagram
+  <GuidanceFade
     accent="vermillion"
-    steps={[
-      { num: '01', label: 'Log in', desc: 'Signing in to the job app starts the course on the station screen.' },
-      { num: '02', label: 'Learn by doing', desc: 'Training reacts to real actions, like the first scan or a missing item.' },
-      { num: '03', label: 'Get coached', desc: 'A peer trainer watches, fills gaps, and answers questions in person.' },
-      { num: '04', label: 'Rate it', desc: 'The associate fills out a short survey about the course.' },
+    stages={[
+      { from: 1, to: 4, level: 100, label: 'Full detail' },
+      { from: 5, to: 9, level: 70 },
+      { from: 10, to: 19, level: 45 },
+      { from: 20, to: 24, level: 25 },
+      { from: 25, to: 25, level: 10 },
+      { from: 26, level: 0, label: 'On their own' },
     ]}
+    caption="The course cuts back its guidance at the 5th, 10th, 20th, and 25th item scanned. Bar height shows less help at each step, not a measured amount."
   />
 </DataCard>
-
-The pick and sort course and a cart-based stow course used the same 8 modules, from an introduction and safety review to a final assessment and survey. The module that matters most runs on top of the real job. The first item scan opens one lesson and a quantity pick opens another. The guidance thins out at the 5th, 10th, 20th, and 25th item scanned, and after item 25 the associate is on their own. In 2023 I also updated the stow course for ring scanners.
 
 For that to work, the app has to tell the training what the associate just did, and the pick and sort app couldn't yet. I flowcharted the process, including the errors and messages an associate would see, and turned it into a list of app events. The app team wrote the code. I helped them rank the events, showed them how other apps sent events, and tested each one onsite. They hadn't built events like these before, which delayed the launch, so I finished the content first and testing started as soon as the events worked.
 

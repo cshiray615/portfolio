@@ -51,22 +51,7 @@ Another fulfillment network borrowed our training for small same-day sites set u
 
 For content authors, I wrote a 28-point technical checklist for publishing content to the learning platform. The checklist links to guides I wrote that explain the concepts behind its steps, so a designer working through the list learns why they matter. The checklist covered in-app coaching content as well as training. I also piloted a way to install two versions of our authoring software at once and wrote that up, because the workaround people used before was slow and buggy.
 
-The admin troubleshooting tool had no documentation at all. I wrote a walkthrough that teaches its three views in order, from the broad question to the specific one, and recorded how-to videos for platform admins.
-
-<DataCard
-  eyebrow="How the troubleshooting guide is ordered"
-  title="Start broad, then narrow in on what failed"
-  accent="lime"
->
-  <ProcessDiagram
-    accent="lime"
-    steps={[
-      { num: '01', label: 'Check the setup', desc: 'Is the course set up to work at this site at all?' },
-      { num: '02', label: 'Play it', desc: 'Does it launch, is the menu on, and does it behave as designed?' },
-      { num: '03', label: 'Read the timeline', desc: 'Look at the record of app events and training statements from the time it failed.' },
-    ]}
-  />
-</DataCard>
+The admin troubleshooting tool had no documentation at all. I wrote a walkthrough that teaches its three views in order, from the broad question to the specific one, and recorded how-to videos for platform admins. First, an admin checks whether the course is set up to work at that site at all. Next, they play it to see whether it launches, whether the menu is on, and whether it behaves as designed. Last, they read the timeline, the record of app events and training statements from the moment it failed.
 
 Each step in the walkthrough uses a real reported problem as its example, like a course a site couldn't launch or a report that quiz scores were being averaged across attempts. With this order, admins can triage many issues remotely instead of traveling to a site to test every problem by hand.
 

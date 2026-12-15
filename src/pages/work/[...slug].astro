@@ -33,6 +33,7 @@ import DumbbellChart from '~/components/case-study/DumbbellChart.astro';
 import RingStats from '~/components/case-study/RingStats.astro';
 import PhaseRoadmap from '~/components/case-study/PhaseRoadmap.astro';
 import TalkShare from '~/components/case-study/TalkShare.astro';
+import GuidanceFade from '~/components/case-study/GuidanceFade.astro';
 import TriangulationVenn from '~/components/case-study/TriangulationVenn.astro';
 import SprintCalendar from '~/components/case-study/SprintCalendar.astro';
 import GroupedBarChart from '~/components/case-study/GroupedBarChart.astro';
@@ -48,5 +49,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel, GuidanceFade }} />
 </CaseStudy>

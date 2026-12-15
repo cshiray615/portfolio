@@ -106,17 +106,7 @@ Building the app around the schema meant working with an AI coding agent, and I 
 
 The pipeline turned a 2 to 3 week manual audit into hours of designer review, and one designer can now run an audit that used to need three, so the time goes to redesign.
 
-<ProcessDiagram
-  accent="vermillion"
-  orientation="horizontal"
-  steps={[
-    { num: '01', label: 'Extract',   desc: 'Pull slide text, narration, and structural metadata from .story XML.' },
-    { num: '02', label: 'Classify',  desc: 'LLM tags topic, flags dead links, finds duplicate content across modules.' },
-    { num: '03', label: 'Summarize', desc: 'One CSV plus a one-page summary the designer reads in 20 minutes.' },
-    { num: '04', label: 'Decide',    desc: 'Designer makes the judgment calls. Keep, rewrite, or retire.' },
-  ]}
-  caption="The pipeline finds and sorts the content, and the designer decides what to keep, rewrite, or retire."
-/>
+The pipeline pulls the slide text, narration, and structure out of each Storyline file. An LLM tags each topic, flags dead links, and finds content duplicated across modules. The designer gets one spreadsheet and a one-page summary to read in 20 minutes, then decides what to keep, rewrite, or retire.
 
 I presented the approach at DevLearn 2025. The question I heard most afterward was "how do I get my org to stop treating audit work as design work?"
 
