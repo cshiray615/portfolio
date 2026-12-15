@@ -67,7 +67,7 @@ export const roles: Role[] = [
     period: 'Sep 2021 – Dec 2022',
     years: '2021–2022',
     bullets: [
-      'As sole designer and project lead, launched in-app training for 5 work processes in 7 countries. It saved $12.6M a year and cut ramp-up time 20%.',
+      'As sole designer and project lead, launched in-app training for 5 work processes in 7 countries. It cut ramp-up time 20% and saves an estimated $12.6M a year in peer-trainer hours, faster starts on real work, and fewer quality defects.',
     ],
   },
   {
