@@ -52,6 +52,7 @@ const { label, caption } = Astro.props;
         const on = i === index;
         tab.setAttribute('aria-selected', String(on));
         tab.tabIndex = on ? 0 : -1;
+        panels[i].tabIndex = on ? 0 : -1; // hidden panels leave the tab order (WCAG 2.4.3)
         // until-found keeps hidden panels reachable by find-in-page.
         if (on) panels[i].removeAttribute('hidden');
         else panels[i].setAttribute('hidden', 'until-found');

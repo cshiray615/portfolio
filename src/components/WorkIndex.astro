@@ -7,7 +7,7 @@ import { byWorkOrder } from '~/lib/case-order';
 // multiple case studies share a year.
 const all = (await getCollection('case-studies')).sort(byWorkOrder);
 const total = all.length;
-const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology'];
+const categories = ['AI', 'Blended learning', 'eLearning', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology'];
 ---
 
 <section class="section">
@@ -43,8 +43,9 @@ const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluati
           <button type="button" class="work-search-chip is-on" data-filter="" aria-pressed="true">All</button>
           {categories.map((c) => <button type="button" class="work-search-chip" data-filter={c} aria-pressed="false">{c}</button>)}
         </div>
-        <div class="work-search-meta">
-          <span data-work-search-count>{total}</span> of <span>{total}</span>
+        {/* A live region, so screen readers hear the new count after each search or filter (WCAG 4.1.3). */}
+        <div class="work-search-meta" role="status">
+          <span data-work-search-count>{total}</span> of <span>{total}</span><span class="work-sr"> work samples</span><span class="work-sr" data-work-search-none></span>
         </div>
       </div>
     </div>
@@ -118,7 +119,7 @@ const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluati
     transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
   }
   .work-search-field:focus-within {
-    border-color: var(--vermillion);
+    border-color: var(--vermillion-ink);
     box-shadow: 0 0 0 5px color-mix(in oklab, var(--vermillion) 24%, transparent);
     transform: translateY(-1px);
   }
@@ -229,6 +230,7 @@ const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluati
     white-space: nowrap;
   }
   .work-search-meta [data-work-search-count] { color: var(--text); font-weight: 600; }
+  .work-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
   .work-empty {
     margin-top: 28px;
@@ -256,6 +258,7 @@ const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluati
   const cards  = list ? Array.from(list.querySelectorAll<HTMLElement>('[data-work-card]')) : [];
   const count  = document.querySelector<HTMLElement>('[data-work-search-count]');
   const empty  = document.querySelector<HTMLElement>('[data-work-empty]');
+  const none   = document.querySelector<HTMLElement>('[data-work-search-none]');
   const clears = document.querySelectorAll<HTMLElement>('[data-work-search-clear]');
   const chips  = Array.from(document.querySelectorAll<HTMLElement>('[data-filter]'));
   let filter = '';
@@ -271,6 +274,7 @@ const categories = ['AI', 'Blended learning', 'Job aids', 'Research and evaluati
     });
     if (count) count.textContent = String(visible);
     if (empty) empty.hidden = visible !== 0;
+    if (none) none.textContent = visible === 0 ? '. Nothing matches.' : '';
     clears.forEach((btn) => { btn.hidden = q === '' && filter === ''; });
   }
 

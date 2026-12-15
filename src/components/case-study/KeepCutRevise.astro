@@ -5,10 +5,13 @@
 // nothing leaks into the rest of the site.
 ---
 
+<section class="cs-block kcr-section" aria-labelledby="kcr-title">
+<div class="container">
 <div class="kcr">
   <div class="kcr-intro">
-    <h3 class="kcr-title">Keep, cut, or revise</h3>
-    <p class="kcr-lead">This is how one activity in my multimedia design course worked. You look at each part of a cluttered slide and decide what to do with it. The feedback names the Mayer principle behind the right call. At the end, the clean slide builds from the right calls. It takes about 2 minutes.</p>
+    <h2 class="kcr-label">Try it</h2>
+    <h3 class="kcr-title" id="kcr-title">Keep, cut, or revise</h3>
+    <p class="kcr-lead">This is a rebuild of one interaction from an eLearning course I built on Mayer's multimedia principles. You look at each part of a cluttered slide and decide what to do with it. The feedback names the Mayer principle behind the right call. At the end, the clean slide builds from the right calls. It takes about 2 minutes.</p>
     <div class="made-row"><span class="pill--made">Made-up topic</span><span class="pill--made pill--rec">Recreation, not the real course</span></div>
   </div>
 <div class="dm" role="region" aria-label="Course activity recreation">
@@ -82,6 +85,8 @@
 </div>
   <p class="kcr-note">Recreation in the style of a multimedia design course I built. The houseplant topic, the slide, and every line of feedback are made up for this page. The principle names and definitions are Richard Mayer's, from his work on multimedia learning.</p>
 </div>
+</div>
+</section>
 
 <script>
 // @ts-nocheck
@@ -232,11 +237,13 @@ intro();
   --S: 'League Spartan', sans-serif; --M: 'IBM Plex Mono', monospace;
   width: min(1168px, calc(100vw - 112px));
   width: 100cqw;
-  margin: 48px 0;
+  margin: 0;
 }
 @media (max-width: 640px) { .kcr { width: 100%; } }
 /* Intro and note around the activity, in the site's tokens so they follow light and dark mode. */
+.kcr-section { padding: 24px 0 48px; }
 .kcr .kcr-intro { max-width: 720px; margin-bottom: 24px; }
+.kcr .kcr-label { font-family: var(--font-mono); font-size: 18px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vermillion-ink); margin-bottom: 16px; }
 .kcr .kcr-title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 14px; }
 .kcr .kcr-lead { font-size: 18px; line-height: 1.6; margin-bottom: 14px; }
 .kcr .made-row { display: flex; flex-wrap: wrap; gap: 8px; }

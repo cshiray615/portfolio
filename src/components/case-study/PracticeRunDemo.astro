@@ -57,10 +57,10 @@ if (root) (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SKILL = 'Decision making';
 const BEH = [
-  { id: 'FC', name: 'Checks the facts before deciding', tip: 'Next time, check who is out and what is due before you change the plan.' },
-  { id: 'AP', name: 'Asks the people doing the work', tip: 'Next time, ask the people doing the work what they can spare.' },
-  { id: 'MO', name: 'Lays out more than one option', tip: 'Next time, name two ways to fix it before you pick one.' },
-  { id: 'TO', name: 'Says what each choice costs', tip: 'Next time, say what your fix costs before you act.' },
+  { id: 'FC', name: 'Checks the facts before deciding', tip: 'Next time, check who is out and what is due first.' },
+  { id: 'AP', name: 'Asks the people doing the work', tip: 'Next time, ask the team what they can spare.' },
+  { id: 'MO', name: 'Lays out more than one option', tip: 'Next time, name two fixes before you pick one.' },
+  { id: 'TO', name: 'Says what each choice costs', tip: 'Next time, say what your fix costs.' },
   { id: 'TL', name: 'Tells the team what changed and why', tip: 'Next time, tell the team what changed and why.' },
 ];
 const SETUP = "You supervise the morning shift at Maple Street Bakery, a made-up bakery. Two of your eight bakers called out sick. Your lead baker stops you at 5:45 AM.";
@@ -282,7 +282,7 @@ function showSummary() {
   const n = BEH.filter((b) => status(b.id).startsWith('d')).length;
   sum.innerHTML = `<button class="rub-x" type="button" data-close aria-label="Back to the conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="eyebrow">Practice summary · not scored</div><h3 id="prd-sumh" tabindex="-1">You showed ${n} of 5 behaviors</h3>
-    <p>Practice Run doesn't score you. It shows which behaviors you showed, where you got feedback, and what to try next time. The skill and behaviors here are made up.</p>
+    <p>Not scored, and the skill and behaviors here are made up.</p>
     <table class="grid"><caption class="vh">Behaviors you showed in each moment</caption><thead><tr><th scope="col">Behavior</th>${heads}</tr></thead><tbody>${rows}</tbody></table>
     <p class="legend">✓ = shown. ! = feedback given. · = not seen yet.</p>
     <div class="rub-actions"><button class="rub-btn out" type="button" data-close>${BACK_SVG}Back to the conversation</button><button class="rub-btn" type="button" id="prd-again2">Start over</button></div>`;
@@ -588,4 +588,42 @@ start();
 [data-theme='dark'] .prd .st.c { color: var(--vermillion-on-cream); }
 [data-theme='dark'] .prd .rub :focus-visible { outline-color: var(--plum); }
 @media (max-width: 640px) { .prd { padding: 16px 0 40px; } }
+
+/* Fixed-height window. The practice screen never grows or shrinks as messages,
+   coach cards, or response options change. The chat log, coach feed, and
+   response area scroll inside themselves, and the results layer fits inside
+   the same box. One height per container breakpoint. */
+.prd .pr-body { height: 1240px; }
+.prd .pr-main { height: 100%; display: flex; flex-direction: column; }
+.prd .pr-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) 330px; }
+.prd .pr-grid > .panel { min-height: 0; }
+.prd .msgs, .prd .two .panel .msgs { height: auto; flex: 1 1 0; min-height: 0; }
+.prd .replies { height: 380px; flex: none; overflow-y: auto; align-content: start; padding-bottom: 10px; }
+.prd .composer { flex: none; }
+.prd .endhint { flex: none; }
+.prd .feed { max-height: none; flex: 1 1 0; min-height: 0; }
+.prd .two .panel.coach { max-height: none; }
+@container (min-width: 660px) {
+  .prd .pr-body { height: 860px; }
+  .prd .pr-grid { grid-template-rows: minmax(0, 1fr); }
+  .prd .replies { height: 360px; }
+}
+@container (min-width: 960px) {
+  .prd .pr-body { height: 700px; }
+  .prd .replies { height: 214px; }
+}
+
+/* Compact results so the whole summary fits in the window without scrolling. */
+.prd .sum-layer { padding: 12px; }
+.prd .sum-layer .rub { padding: 18px 22px 16px; }
+.prd .rub h3 { font-size: 22px; margin: 4px 0 4px; }
+.prd .rub > p { font-size: 14px; margin-bottom: 8px; }
+.prd .grid th, .prd .grid td { padding: 6px 4px; }
+.prd .grid thead th { padding-top: 0; }
+.prd .grid .bn { display: inline; font-size: 14.5px; margin-right: 8px; }
+.prd .st { margin-top: 0; vertical-align: 1px; }
+.prd .tip { margin-top: 2px; font-size: 13px; line-height: 1.35; }
+.prd .legend { margin-top: 8px; }
+.prd .rub-actions { margin-top: 12px; }
+.prd .rub-x { top: 10px; right: 10px; }
 </style>

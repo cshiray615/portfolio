@@ -69,4 +69,10 @@ const range = (s: Stage) => (s.to ? (s.to === s.from ? `${s.from}` : `${s.from}-
     .cs-gf-range { font-size: 10px; white-space: normal; }
     .cs-gf-label { font-size: 12px; }
   }
+  /* 320px reflow (WCAG 1.4.10): let narrow stages shrink below 72px and wrap their labels. */
+  @media (max-width: 400px) {
+    .cs-gf-track { gap: 4px; }
+    .cs-gf-stage { min-width: 0; }
+    .cs-gf-range, .cs-gf-label { overflow-wrap: anywhere; }
+  }
 </style>

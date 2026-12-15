@@ -59,6 +59,8 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
 </a>
 
 <style>
+  /* Dark mode: the card turns cream, so the small kind label needs more ink to reach 4.5:1. */
+  :global([data-theme='dark']) .work-card { --ink-3: color-mix(in oklab, var(--card-dark-text) 72%, transparent); }
   .work-card {
     --acc: var(--card-vermillion);
     --ink: var(--card-dark-text);
