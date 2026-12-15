@@ -10,6 +10,8 @@ const caseStudies = defineCollection({
     year: z.number(),
     client: z.string(),
     tag: z.string(),
+    // Filter group on the Work page. Keep this list short.
+    category: z.enum(['AI', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Team operations']),
     accent: z.enum(['vermillion', 'lime', 'plum']),
     // Exact phrase within `title` to highlight in the hero + work card.
     // Defaults to the last word of the title when omitted.

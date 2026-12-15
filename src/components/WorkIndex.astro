@@ -7,6 +7,7 @@ import { byWorkOrder } from '~/lib/case-order';
 // multiple case studies share a year.
 const all = (await getCollection('case-studies')).sort(byWorkOrder);
 const total = all.length;
+const categories = ['AI', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Team operations'];
 ---
 
 <section class="section">
@@ -38,13 +39,9 @@ const total = all.length;
       </div>
 
       <div class="work-search-row">
-        <div class="work-search-suggest">
-          <span class="work-search-try">Try</span>
-          <button type="button" class="work-search-chip" data-search-set="aws">AWS</button>
-          <button type="button" class="work-search-chip" data-search-set="onboarding">Onboarding</button>
-          <button type="button" class="work-search-chip" data-search-set="training">Training</button>
-          <button type="button" class="work-search-chip" data-search-set="stakeholder">Stakeholders</button>
-          <button type="button" class="work-search-chip" data-search-set="ai">AI</button>
+        <div class="work-search-suggest" role="group" aria-label="Filter by kind of work">
+          <button type="button" class="work-search-chip is-on" data-filter="" aria-pressed="true">All</button>
+          {categories.map((c) => <button type="button" class="work-search-chip" data-filter={c} aria-pressed="false">{c}</button>)}
         </div>
         <div class="work-search-meta">
           <span data-work-search-count>{total}</span> of <span>{total}</span>
@@ -53,7 +50,7 @@ const total = all.length;
     </div>
 
     <div class="work-list" data-work-list>
-      {all.map((cs, i) => <WorkCard caseStudy={cs} index={i} />)}
+      {all.map((cs) => <WorkCard caseStudy={cs} />)}
     </div>
 
     <p class="work-empty" data-work-empty hidden>
@@ -64,7 +61,13 @@ const total = all.length;
 </section>
 
 <style>
-  .work-list { display: flex; flex-direction: column; gap: 28px; }
+  .work-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 1024px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px)  { .work-list { grid-template-columns: 1fr; } }
 
   .section-hdr {
     display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px;
@@ -210,6 +213,12 @@ const total = all.length;
     background: color-mix(in oklab, var(--vermillion) 8%, transparent);
   }
   .work-search-chip:active { transform: scale(0.97); }
+  .work-search-chip.is-on,
+  .work-search-chip.is-on:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
 
   .work-search-meta {
     font-family: var(--font-mono);
@@ -247,41 +256,48 @@ const total = all.length;
   const count  = document.querySelector<HTMLElement>('[data-work-search-count]');
   const empty  = document.querySelector<HTMLElement>('[data-work-empty]');
   const clears = document.querySelectorAll<HTMLElement>('[data-work-search-clear]');
-  const chips  = document.querySelectorAll<HTMLElement>('[data-search-set]');
+  const chips  = Array.from(document.querySelectorAll<HTMLElement>('[data-filter]'));
+  let filter = '';
 
-  function apply(query: string) {
-    const q = query.trim().toLowerCase();
+  function apply() {
+    const q = (input?.value ?? '').trim().toLowerCase();
     let visible = 0;
     cards.forEach((card) => {
-      const haystack = card.dataset.search ?? '';
-      const match = q === '' || haystack.includes(q);
-      // Use inline style because .work-card has display: grid which overrides [hidden]
+      const inGroup = filter === '' || card.dataset.category === filter;
+      const match = inGroup && (q === '' || (card.dataset.search ?? '').includes(q));
       card.style.display = match ? '' : 'none';
-      // Keep the image alternating sides across the cards still showing.
-      if (match) card.toggleAttribute('data-flip', visible % 2 === 1);
       if (match) visible++;
     });
     if (count) count.textContent = String(visible);
     if (empty) empty.hidden = visible !== 0;
-    clears.forEach((btn) => { btn.hidden = q === ''; });
+    clears.forEach((btn) => { btn.hidden = q === '' && filter === ''; });
   }
 
-  input?.addEventListener('input', (e) => apply((e.target as HTMLInputElement).value));
+  input?.addEventListener('input', apply);
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      filter = chip.dataset.filter ?? '';
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    });
+  });
 
   clears.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (input) input.value = '';
-      apply('');
+      filter = '';
+      chips.forEach((c) => {
+        const on = (c.dataset.filter ?? '') === '';
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      apply();
       input?.focus();
-    });
-  });
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (!input) return;
-      input.value = chip.dataset.searchSet ?? '';
-      apply(input.value);
-      input.focus();
     });
   });
 </script>

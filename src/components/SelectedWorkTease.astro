@@ -26,7 +26,7 @@ const display = featured.length >= 3 ? featured : all.sort(byYearDesc).slice(0, 
       A few projects that turned <strong>"we need training"</strong> into something the business (and the learner) actually wanted.
     </p>
     <div class="work-list">
-      {display.map((cs, i) => <WorkCard caseStudy={cs} index={i} />)}
+      {display.map((cs) => <WorkCard caseStudy={cs} />)}
     </div>
     <a class="see-all" href="/work">See all work samples →</a>
   </div>
@@ -35,8 +35,12 @@ const display = featured.length >= 3 ? featured : all.sort(byYearDesc).slice(0, 
 <style>
   .section-lead { margin-bottom: 56px; }
   .work-list {
-    display: flex; flex-direction: column; gap: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
+  @media (max-width: 1024px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px)  { .work-list { grid-template-columns: 1fr; } }
   .see-all {
     display: inline-block;
     margin-top: 36px;
