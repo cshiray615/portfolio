@@ -114,3 +114,14 @@ export const affiliations = [
   { name: 'International Society for Performance Improvement (ISPI)', status: 'Member, Present' },
   { name: 'Association for Talent Development (ATD)', status: 'Member, Present' },
 ];
+
+// Grouped skills for the About page's "Skills and tools" section. Each group
+// renders as its own card of chips.
+export const skillGroups = [
+  { group: 'Learning design', items: ['Needs analysis', 'Competency and rubric design', 'Scenario-based assessment', 'Learning objectives', 'Microlearning', 'Job aids', 'Instructor-led and virtual training'] },
+  { group: 'Research and evaluation', items: ['Focus groups', 'Thematic coding', 'Program evaluation', 'Kirkpatrick evaluation', 'Pilot design', 'Performance gap analysis'] },
+  { group: 'Learning science', items: ['Cognitive Load Theory', "Mayer's multimedia principles", 'Adult learning', "Gagné's Nine Events", "Bloom's Taxonomy"] },
+  { group: 'AI and development', items: ['Amazon Bedrock', 'Claude and Claude Code', 'AI agents', 'Human-in-the-loop AI grading', 'React and JavaScript', 'Python', 'AWS Amplify, Lambda, and DynamoDB'] },
+  { group: 'Authoring and media', items: ['Articulate Storyline 360', 'Rise 360', 'Vyond', 'Figma', 'Adobe Illustrator, InDesign, and Photoshop', 'Video production', 'AI voiceover'] },
+  { group: 'Program and team operations', items: ['Product requirements', 'Scrum', 'Capacity planning', 'Stakeholder reporting', 'Workshop facilitation', 'Mentoring'] },
+];

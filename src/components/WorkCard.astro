@@ -12,7 +12,7 @@ const { data, id } = caseStudy;
 const href = `/work/${id}`;
 
 // The first part of the tag names the kind of work, e.g. "Conference talk".
-const kind = data.tag.split('·')[0].trim();
+const [kind, ...tags] = data.tag.split('·').map((t) => t.trim()).filter(Boolean);
 
 // Concatenate searchable text (lowercased, HTML stripped) for client-side filter.
 const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '');
@@ -50,7 +50,8 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
     <div class="work-kind">{kind}</div>
     <h3 class="work-title">{data.title.replace(/\.$/, '')}</h3>
     <div class="work-pills">
-      <span class="work-pill work-pill--year">{data.year} · {data.category}</span>
+      <span class="work-pill work-pill--year">{data.year}</span>
+      {tags.map((t) => <span class="work-pill">{t}</span>)}
     </div>
     <p class="work-blurb">{blurb}</p>
     <span class="work-link">Read the case study <span aria-hidden="true">→</span></span>
@@ -140,6 +141,7 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
     border-radius: 999px;
     color: var(--ink);
   }
+  .work-pill { background: color-mix(in oklab, var(--card-dark-text) 9%, transparent); }
   .work-pill--year { background: color-mix(in oklab, var(--acc) 24%, transparent); }
   .work-blurb {
     margin: 2px 0 0;
