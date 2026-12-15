@@ -61,6 +61,7 @@ const C = { x: 500, y: 379 };
     width: 100%;
     max-width: 1000px;
     aspect-ratio: 1000 / 700;
+    container-type: inline-size;
   }
   .tv-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .tv-c { stroke-width: 2.5; }
@@ -105,22 +106,25 @@ const C = { x: 500, y: 379 };
   .tv-lbl--b { right: 0; width: 21%; top: 24%; text-align: left; align-items: flex-start; }
   .tv-lbl--c { left: 50%; width: 40%; top: 82%; transform: translateX(-50%); text-align: center; align-items: center; }
 
-  /* The finding, centered on the three-way overlap (500, 286). */
+  /* The finding, centered on the three-way overlap (500, 286). Regular body
+     weight, sized to the figure's own width (cqw), so it stays readable and
+     inside the overlap as the figure scales. At 1080px and below the figure is
+     too narrow for 15px text, so it stacks instead. */
   .tv-center {
     position: absolute;
     left: 50%;
-    top: 40.9%;
+    top: 40.6%;
     width: 15.5%;
     transform: translate(-50%, -50%);
     text-align: center;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(12px, 1.45vw, 16px);
-    line-height: 1.2;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.7cqw;
+    line-height: 1.3;
     color: var(--text);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 1080px) {
     .tv { aspect-ratio: auto; display: flex; flex-direction: column; gap: 14px; }
     .tv-svg { display: none; }
     .tv-lbl, .tv-center { position: static; width: auto; transform: none; }
@@ -128,7 +132,7 @@ const C = { x: 500, y: 379 };
     .tv-lbl--a { background: color-mix(in oklab, var(--tertiary-loud) 14%, transparent); }
     .tv-lbl--b { background: color-mix(in oklab, var(--vermillion) 12%, transparent); }
     .tv-lbl--c { background: color-mix(in oklab, var(--lime) 14%, transparent); }
-    .tv-center { order: 4; padding: 12px 14px; border: 2px solid var(--text); border-radius: 12px; font-size: 16px; text-align: left; }
+    .tv-center { order: 4; padding: 12px 14px; border: 2px solid var(--text); border-radius: 12px; font-size: 17px; text-align: left; }
     .tv-center::before { content: 'All three point to: '; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
   }
 </style>

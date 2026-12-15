@@ -82,14 +82,11 @@ function isHighlight(part: string, word?: string): boolean {
         <div class="cs-sum-line cs-sum-line--role"><dt>My role</dt><dd>{data.role}</dd></div>
         <div class="cs-sum-line"><dt>Problem</dt><dd>{data.summary.problem}</dd></div>
         <div class="cs-sum-line"><dt>What I did</dt><dd>{data.summary.solution}</dd></div>
+        <div class="cs-sum-line"><dt>Result</dt><dd>{data.summary.outcome}</dd></div>
         {data.evaluation && (
           <div class="cs-sum-line"><dt>Measured</dt><dd>{data.evaluation}</dd></div>
         )}
       </dl>
-      <details class="cs-sum-more">
-        <summary>Read the result</summary>
-        <p class="cs-sum-result">{data.summary.outcome}</p>
-      </details>
       <p class="cs-sum-meta">{data.client} · {data.year}</p>
     </div>
 
@@ -193,8 +190,7 @@ function isHighlight(part: string, word?: string): boolean {
     color: var(--text);
     max-width: 760px;
   }
-  /* Summary block: numbers first, then role, problem, and what I did.
-     The result sits behind a toggle because the numbers already lead. */
+  /* Summary block: numbers first, then role, problem, what I did, and the result. */
   .cs-sum { margin-top: 40px; border-top: 1.5px solid var(--divider); padding-top: 28px; }
   .cs-sum-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .cs-sum-stat b {
@@ -222,34 +218,6 @@ function isHighlight(part: string, word?: string): boolean {
   .cs-sum-line dd { margin: 0; }
   .cs-sum-line--role dt { color: var(--lime-ink); }
   .cs-sum-line--role dd { font-weight: 600; }
-  .cs-sum-more {
-    margin-top: 24px;
-    max-width: 860px;
-    border: 1.5px solid var(--divider);
-    border-radius: 12px;
-    background: color-mix(in oklab, var(--bg) 62%, #ffffff);
-  }
-  :global([data-theme='dark']) .cs-sum-more { background: var(--surf); }
-  .cs-sum-more summary {
-    cursor: pointer;
-    padding: 14px 20px;
-    min-height: 44px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .cs-sum-more summary::-webkit-details-marker { display: none; }
-  .cs-sum-more summary::after { content: '+'; font-size: 20px; line-height: 1; }
-  .cs-sum-more[open] summary::after { content: '\2212'; }
-  .cs-sum-more summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
-  .cs-sum-result { padding: 0 20px 20px; font-size: 17px; line-height: 1.6; }
   .cs-sum-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }
   @media (max-width: 640px) {
     .cs-sum-stats { grid-template-columns: 1fr; gap: 18px; }

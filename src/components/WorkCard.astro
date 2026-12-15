@@ -70,10 +70,13 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background: var(--card-dark-bg);
     color: var(--ink);
     border-radius: 18px;
     overflow: hidden;
+    /* No background here: the body paints it. A rounded card background under
+       the image shows through the anti-aliased top corners as a thin edge,
+       cream in dark mode. isolation keeps the scaled image inside the clip. */
+    isolation: isolate;
     transition: transform 400ms var(--ease);
   }
   .work-card--lime { --acc: var(--card-lime); }
@@ -86,7 +89,6 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
   .work-card:active { transform: translateY(-1px) scale(0.995); }
 
   .work-thumb {
-    border-bottom: 1px solid var(--rule);
     overflow: hidden;
   }
   .work-thumb img {
@@ -109,11 +111,13 @@ const blurb = data.tagline ?? stripHtml(data.summary.problem);
 
   .work-body {
     flex: 1;
+    background: var(--card-dark-bg);
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 22px 24px 24px;
   }
+  .work-thumb + .work-body { border-top: 1px solid var(--rule); }
   .work-kind {
     font-family: var(--font-mono);
     font-size: 12px;

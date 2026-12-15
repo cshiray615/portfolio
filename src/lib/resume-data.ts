@@ -89,6 +89,8 @@ export const education = [
   { school: 'Miami University', location: 'Oxford, OH', period: 'Graduated', degree: 'B.A., Japanese, minor in Multimedia Design' },
   { school: 'Amazon Web Services', location: 'Online', period: '2024', degree: 'AWS Certified AI Practitioner' },
   { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Agentic AI Applications: From Concept to Code' },
+  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Building Generative AI Applications on Amazon Bedrock' },
+  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Agentic AI: Essential Concepts for Builders' },
 ];
 
 const DEVLEARN = 'https://devlearn.com/';
