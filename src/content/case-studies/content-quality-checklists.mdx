@@ -1,0 +1,114 @@
+---
+title: "Quality You Can Check Off."
+tagline: "A warehouse training team had no shared standard for quality or accessibility, so accessibility and format varied from course to course. I wrote job aids for designers and stakeholders, and the two-part sign-off checklist became the team's standard for all new courses and updates."
+role: "Technical Instructional Designer"
+year: 2024
+client: "Amazon · Warehouse associate training team"
+tag: "Job aids · Accessibility · Quality standards"
+category: "Job aids"
+accent: plum
+highlight: "Check Off"
+stack: ["WCAG 2.0", "Mayer's multimedia principles", "APEASE criteria", "Action mapping", "Storyline"]
+summary:
+  problem: "Our training library had grown to 1,251 courses with no shared standard for quality or accessibility, so format, accessibility, and effectiveness varied from course to course. Courses got updated only when someone escalated a problem. I set out to write down what a good course looks like and make it something a designer and a reviewer could check."
+  solution: "I built a two-part sign-off checklist. The developer scores every item first, then a program manager scores it again and gives a pass or fail. The eLearning tab has 84 checks drawn from WCAG and Mayer's multimedia principles, and a learner traits tab explains who each check protects. I also wrote a checklist for stakeholders who ask for training and a guide to choosing static or moving media."
+  outcome: "The checklist became the team's quality and accessibility standard for all new courses and every course update. It was the last step of a wider content clean-up, and every course picked for an update had to pass it."
+results:
+  - { value: "84", label: "Checks every eLearning course passes before sign-off" }
+  - { value: "2", label: "Sign-offs per course, the developer's and then a reviewer's" }
+  - { value: "29", label: "Extra technical checks for in-app training" }
+order: 3
+featured: false
+cover: /case-studies/content-quality-checklists/cover.png
+thumb: /case-studies/content-quality-checklists/cover.png
+thumbAlt: "Illustration: a course sign-off checklist with developer and reviewer columns. One reviewer box is marked with an X and the note 'Slide 6 has 58. Split it.' A purple card reads 'Why this check exists.'"
+coverCaption: "Illustration with made-up content. The course, the checks shown, and the reviewer note are examples, not a real review."
+---
+
+<ProblemBlock>
+
+I worked on a team of instructional designers and program managers who built training for warehouse associates. By 2024 the library held 1,251 courses across 16 business lines, partly because no one had a process for retiring old ones.
+
+The team also had no written standard for what a finished course should look like, so accessibility, format, and effectiveness varied from course to course. Courses got updated only when someone escalated a problem, which meant courses that ran less often didn't get regular reviews.
+
+I owned the goal of setting up a continuous improvement process for that library. My part here was the standard itself. I set out to write down what a good course looks like in a form a designer could check while building and a reviewer could check before launch. I also wanted job aids for the two conversations that come before any build: what the stakeholder is asking for, and which media fits the learning objective.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+Three job aids that cover a course from the first request to launch: a checklist for stakeholders who ask for training, a guide that matches media to the learning objective, and a two-part sign-off checklist that every new course and update passes before it ships.
+
+</Callout>
+
+The sign-off checklist touched every course. I made it a two-part sign-off so the person who built the course was never the only one judging it. The developer fills in the course details and learning objectives, scores every item, and then assigns the review to a program manager with a due date. The reviewer scores the same items, writes down where each problem is, and gives the course a pass or fail. The developer then fixes what the reviewer found.
+
+<DataCard
+  eyebrow="How the sign-off works"
+  title="Two people score the same checklist before a course ships"
+  accent="plum"
+>
+  <ProcessDiagram
+    accent="plum"
+    steps={[
+      { num: "01", label: "Set up", desc: "The developer lists the course, its business lines, its learning objectives, and a review link." },
+      { num: "02", label: "Self-score", desc: "The developer scores each item. For an update, items already met or not applicable get marked first." },
+      { num: "03", label: "Assign", desc: "The developer assigns the review to a program manager with a start and due date." },
+      { num: "04", label: "Review", desc: "The reviewer scores each item again and notes where each problem is." },
+      { num: "05", label: "Pass or fail", desc: "The reviewer rates the course. The developer fixes what failed." },
+    ]}
+  />
+</DataCard>
+
+Each item has a scale instead of a yes or no: already met, not applicable, in progress, not satisfied, or satisfied. That mattered for updates. A designer revising an old course could mark what already passed before touching anything and spend the time on what didn't. The instructions also let the project stakeholders agree to skip items that weren't practical, as long as they decided with the learner's interest in mind.
+
+The eLearning tab has 84 checks in eight groups: designed, styled, predictable, readable, understandable, usable, localized, and tested. Each check has a P1, P2, or P3 priority, a guide link, and an example, so a reviewer could tell a launch blocker from a polish item. Ten checks come from Richard Mayer's multimedia principles, such as using text, graphics, and narration two at a time instead of all three. The checklist cites WCAG 2.0 for its accessibility checks. Tap targets must be at least 44 by 44 pixels, nothing can flash more than three times in one second, color can't be the only way to show meaning, and narrated slides need captions. I also set limits the team could measure: 18-point text or larger, 40 words or fewer per slide, and a sixth-grade reading level.
+
+<BarChart
+  title="Checks per group in the eLearning tab"
+  accent="plum"
+  labelWidth={150}
+  data={[
+    { label: "Designed", value: 19 },
+    { label: "Tested", value: 12 },
+    { label: "Styled", value: 10 },
+    { label: "Understandable", value: 10 },
+    { label: "Localized", value: 10 },
+    { label: "Predictable", value: 9 },
+    { label: "Readable", value: 8 },
+    { label: "Usable", value: 6 },
+  ]}
+  caption="84 checks in all. The designed group has the most, covering learning objectives, assessments, and most of the Mayer principles."
+/>
+
+In-app training runs on top of the warehouse apps associates use, so it can break in ways a regular course can't. I gave it its own tab of 29 technical checks, covering screen size, the code that shows or hides the app behind the training, publish settings, and whether translators had renamed variables the training depends on. The checklist was written for the team's three training formats, and I built course templates to match, so new courses started out close to the standard.
+
+The instructions send reviewers to a learner traits tab, which shows how I chose the checks. It ties each group of checks to a person. "As a learner who is photosensitive, I need content that doesn't flash more than 3 times in 1 second." "As an English as a Second Language learner, I need content written at a sixth grade reading level or lower." A reviewer who wanted to wave off a check could read who it was for.
+
+The other two job aids cover the work before a build. The stakeholder checklist opens with one question: "Have you brought me a problem or a proposed solution?" It then asks for behaviors you could actually see. Its test is "If I took a video of someone being 'customer-focused' or 'engaged,' what would I be filming?" Each candidate behavior gets scored on the six APEASE criteria: acceptability, practicability, effectiveness, affordability, spill-over effects, and equity. The top behaviors then get spelled out as who will do what, how often, where, and for what measured outcome. Interview questions ask what physical and mental skills the behavior takes, how the workplace supports it, and what workers believe about it. A later section borrows from Cathy Moore's action mapping to compare action-focused training with an information dump, line by line.
+
+The media guide starts from one question, whether a still image or a video fits better, and answers it from the learning objective. Static images work for processes, systems, and concepts, because learners control the pace and can look back at earlier frames. Motion works for motor skills and hands-on procedures, and for things you can only see sped up or slowed down. A second table covers how much realistic detail to show: simple illustrations for beginners, and photos or video for experienced learners who need to recognize their own equipment.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: "84", label: "eLearning checks, each with a priority, a guide, and an example" },
+  { value: "10", label: "Checks taken from Mayer's multimedia principles" },
+  { value: "29", label: "Technical checks for in-app training" },
+]}>
+
+The checklist became the team's quality and accessibility standard for all new courses and every course update. Every course got two sign-offs before it shipped, and a reviewer's failing mark came with a note on where the problem was.
+
+The checklist was also the last step of the wider content clean-up I led. That process picked the courses most worth updating each quarter, and each one was updated against the checklist before it went back out. The same clean-up removed 399 outdated courses from two business lines reviewed in 2024, which saved about 4,390 hours of designer maintenance work. Those savings came from retiring courses, not from the checklist itself. The checklist made sure the courses that stayed met one standard.
+
+I don't have numbers on how often courses failed review or which checks failed most.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+The scoring scale did as much work as the checks. Without "already met" and "not applicable," an 84-item list would have meant 84 decisions on every small update. If I built this again, I'd log each reviewer's failing items from the start. That would show which checks need a better template instead of another reminder.
+
+</LessonsBlock>

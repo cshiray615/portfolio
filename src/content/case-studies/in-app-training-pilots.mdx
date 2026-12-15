@@ -1,0 +1,114 @@
+---
+title: "Day One at the Station."
+tagline: "Warehouse apps had no built-in training for new associates. I designed in-app training that runs on the workstation during their first shift and piloted each course before launch. It reached 5 work processes in 7 countries and saved $12.6M a year."
+role: "Sole Designer, Project Lead & Pilot Lead"
+year: 2023
+client: "Amazon · Same-day delivery operations"
+tag: "In-app training · Pilot design · Blended learning"
+category: "Blended learning"
+accent: vermillion
+highlight: "at the Station"
+stack: ["Articulate Storyline", "App event triggers", "Pilot surveys", "Localization review"]
+summary:
+  problem: "A same-day delivery business line had no training built into the apps its warehouse associates used, so nothing on the screen helped a new associate through their first shift in a job area. My job, as sole designer, project lead, and pilot lead, was to build in-app training for each job area and prove in a pilot that it worked before it went to every site."
+  solution: "I designed courses that run on the associate's own workstation their first time in a new job area and react to what they do in the app, like their first scan or their fifth item. A peer trainer coaches face to face afterward, and the associate fills out a short survey. I ran a pilot for each course, sorted every piece of feedback by effort, and fixed the content before launch."
+  outcome: "In-app training launched for 5 work processes in 7 countries, saving $12.6M a year and cutting ramp-up time 20%. Since launch, the pick to rebin course averages 4.4 out of 5 for being easy to understand, and associates in the very narrow aisle stow pilot took 18 minutes on average to reach their first real scan."
+results:
+  - { value: "$12.6M", label: "Saved a year" }
+  - { value: "20%", label: "Less ramp-up time for new associates" }
+  - { value: "7", label: "Countries using the training" }
+order: 3
+featured: false
+cover: /case-studies/in-app-training-pilots/cover.png
+thumb: /case-studies/in-app-training-pilots/cover.png
+thumbAlt: "Illustration: a made-up workstation app called Sort Wall with one chute lit and a training card that reads Item 3 of 25, Place it in the lit chute, next to cards for peer trainer coaching and a survey"
+coverCaption: "Illustration with made-up content. Sort Wall is not a real app. The real courses ran inside the warehouse apps associates use at their stations."
+---
+
+<ProblemBlock>
+
+In early 2022 I was designing training for warehouse associates in a same-day delivery business line. Its sites ran several job areas, like stowing items, picking orders, and sorting them into chutes, and none of the apps for those jobs had training built in. Nothing on the screen helped a new associate through their first shift.
+
+Pick to rebin shows how much a new associate has to learn. The associate has to pick items at a robotic station and place each one in the right chute, with exceptions for damaged, missing, and unscannable items. I went onsite, worked the job myself, and interviewed operations leaders about the most common problems new hires had.
+
+I was the sole designer, the project lead, and the pilot lead. My job was to build training that runs inside each job's app, then run a pilot for each course to prove it worked before it launched to every site.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+Training that runs on the associate's own workstation the first time they work a new job area, followed by face-to-face coaching from a peer trainer and a short survey. Each course goes through a pilot first, and the pilot decides what changes before launch.
+
+</Callout>
+
+<DataCard
+  eyebrow="The first shift"
+  title="What a new associate goes through in a new job area"
+  accent="vermillion"
+>
+  <ProcessDiagram
+    accent="vermillion"
+    steps={[
+      { num: '01', label: 'Log in', desc: 'Signing in to the job app starts the course on the station screen.' },
+      { num: '02', label: 'Learn by doing', desc: 'Training reacts to real actions, like the first scan or a missing item.' },
+      { num: '03', label: 'Get coached', desc: 'A peer trainer watches, fills gaps, and answers questions in person.' },
+      { num: '04', label: 'Rate it', desc: 'The associate fills out a short survey about the course.' },
+    ]}
+  />
+</DataCard>
+
+The pick to rebin course and a cart-based stow course both used the same 8 modules: an introduction, the work area and equipment, a safety review, getting ready, exceptions, the process in action, a final assessment, and the satisfaction survey. The in-action module is where the training sits on top of the real job. On the pick to rebin course, the first item scan opens a lesson, a quantity pick opens a different one, and the guidance changes at the 5th, 10th, 20th, and 25th item placed. After item 25 the guided part ends. In 2023 I also updated the stow course to cover ring scanners.
+
+That only works if the app tells the training what the associate just did. For pick to rebin, nothing like that existed yet. I mapped the process in flowcharts, including the errors, events, and messages an associate would see, and turned that into the list of app events the training needed. The app team wrote the code. I helped them decide which events mattered most, showed them how other apps sent events to the training, and tested each one onsite. The app team hadn't built events like these before, and that delayed the launch. I finished the content ahead of their work, so onsite testing could start as soon as the events worked.
+
+I also planned the pilots. My pilot plan template held two surveys. Peer trainers answered whether the training fit the job, whether it was better than the old way, what they still had to teach, and how long associates took at the station. Associates answered whether it was easy to read and follow, whether the animations made sense, what was missing, and whether this was their first job with the company.
+
+For the very narrow aisle (VNA) stow and pick pilot, which ran July 24 to August 11, 2023, I built the kickoff deck around a chart of who does what. Operations assigned the training, tracked who took it, and gave associates time to finish in one sitting, since we used their time in training to set the course length. An operations integration partner made the call when a content question came up. A process engineering team sent pilot updates twice a week. My team read the feedback every day and fixed what we could.
+
+Every piece of pilot feedback went on a board sorted by effort: high, medium, or low. The pick to rebin pilot produced 38 items. I made 31 of the changes, declined 6, and left 1 open for more information. Some of the feedback that led to changes:
+
+- Colorblind associates couldn't tell the chute lights apart.
+- Associates could close the training with a Hide Training button. I removed it.
+- The pick lessons had too many taps. Associates asked for full detail on the first 5 picks and very little after that.
+- "Select all that apply" questions now say so in bold, after associates picked one answer and got marked wrong.
+
+The Spain sites got their own review. A reviewer at a Spain site went through all 8 modules in Spanish and left comments. Some comments were about words. Spain sites call the job by its English name, and one Spanish word we used means something different from the English term associates actually say. Others were about the site itself, like signs and steps that site didn't have.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '$12.6M', label: 'Saved a year' },
+  { value: '20%', label: 'Less ramp-up time for new associates' },
+  { value: '5 · 7', label: 'Work processes and countries' },
+]}>
+
+In-app training launched for 5 work processes in 7 countries: the US, Mexico, England, France, Germany, Italy, and Spain. It saves $12.6M a year and cut the time it takes a new associate to ramp up by 20%.
+
+The pilots also gave us real training times. In the VNA stow pilot, associates spent 42 minutes in training on average, and they reached their first real item scan after 18 minutes. 93% said the pace was comfortable.
+
+<BarChart
+  title="What associates said after training"
+  accent="vermillion"
+  data={[
+    { label: 'Pick to rebin, rated 10 of 10', value: 51, suffix: '%' },
+    { label: 'VNA stow, rated 10 of 10', value: 44, suffix: '%', accent: 'muted' },
+    { label: 'VNA stow, confident working alone', value: 87, suffix: '%', accent: 'plum' },
+  ]}
+  labelWidth={260}
+  max={100}
+  caption="Share of associates who answered each way in the course survey, since each course launched."
+/>
+
+Since launch, the pick to rebin course averages 4.4 out of 5 for "content was easy to understand" and for "after the training I feel confident that I can work on my own." Its net promoter score is 34. The VNA stow course averages 4.0 out of 5 for being easy to understand.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+Getting sites to finish a pilot was harder than building the course. If an associate got moved to another task before finishing, we lost their timing data. That's why I built the VNA kickoff deck around who does what, and asked sites up front to give associates time to finish in one sitting.
+
+At that kickoff, how we'd measure success was still a list of open questions. Next time I'd settle the measures with operations before the pilot starts, so the pilot data answers them.
+
+</LessonsBlock>

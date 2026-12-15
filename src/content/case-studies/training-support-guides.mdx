@@ -1,0 +1,114 @@
+---
+title: "The Fix Is in the Guide."
+tagline: "Sites, content authors, and platform admins had no written way to fix in-app training problems themselves, so problems waited on a designer. I wrote the troubleshooting guides, setup steps, a publishing checklist, and how-to videos, and the guides have been viewed 5,353 times."
+role: "Technical Instructional Designer"
+year: 2024
+client: "Amazon · Same-day delivery operations"
+tag: "Job aids · Troubleshooting guides · Technical documentation"
+category: "Job aids"
+accent: lime
+highlight: "in the Guide"
+stack: ["Wiki guides", "How-to videos", "Publishing checklist", "xAPI event timelines"]
+summary:
+  problem: "Our in-app training ran on warehouse workstations, and when it broke, site leaders had no clear way to fix it or escalate it. The tools behind it had little or no documentation, so problems waited for a designer, and shifts outside our working hours waited longest. I set out to write down how to set up, publish, and fix this training so the people closest to a problem could solve it."
+  solution: "I wrote a troubleshooting guide for site leaders, setup steps for small sites borrowing our training, a 28-point checklist for publishing content to the learning platform, a walkthrough and how-to videos for the platform's admin troubleshooting tool, and the only how-to guide for building on-the-job learning checklists."
+  outcome: "The five guides I counted for my promotion document had 5,353 page views at the time, 3,532 of them on the guide sites used when the training first launched. The team that owns the admin troubleshooting tool now uses my guide to onboard its new users, and the processes I documented are used across all four of our business lines."
+results:
+  - { value: "5,353", label: "Page views across five guides" }
+  - { value: "3,532", label: "Views of the guide sites used at launch" }
+  - { value: "4", label: "Business lines using the documented processes" }
+order: 4
+featured: false
+cover: /case-studies/training-support-guides/cover.png
+thumb: /case-studies/training-support-guides/cover.png
+thumbAlt: "Illustration: a help guide titled The course won't launch with three numbered checks, a publishing checklist showing 12 of 28 checked, and a how-to video card titled Read a training timeline"
+coverCaption: "Illustration with made-up content. The real guides lived on the company's internal wiki."
+---
+
+<ProblemBlock>
+
+Our in-app training runs on the workstations warehouse associates use, and it starts when they do certain tasks in the app. When it worked, a new associate learned the job on their own screen. When it didn't, the people at the site had very few options.
+
+Site leaders had no clear path to escalate a training problem. Most of the issues they raised had simple fixes, but nothing told them what those fixes were, so they waited for a designer to answer. Teams working shifts outside our normal hours waited the longest.
+
+The people who built and ran the training had the same gap one level up. The platform's admin troubleshooting tool shipped with no documentation or tutorial. The tool for building on-the-job learning checklists, used by several business lines, had never had training at all. Four teams in our organization were running learning programs and onboarding new team members without written steps for the tools they depended on.
+
+I set out to write down how to set up, publish, and fix this training, and to put each guide in front of the people closest to the problem: site trainers, content authors, and platform admins.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+A set of guides, one for each audience, that answer the questions people were escalating. Each one covers a specific job, from turning a course on for a site to reading the record of what happened when it failed.
+
+</Callout>
+
+For site leaders, I wrote a guide that answers the most common questions about in-app training and walks through basic troubleshooting, with a contact section at the end for anything the guide doesn't cover. It was shared with our internal stakeholders to use when they got questions and sent to operations for general use.
+
+Another fulfillment network borrowed our training for small same-day sites set up inside its larger buildings. Those sites needed to set themselves up, so I wrote the steps: creating the permission groups for learning managers and floor trainers, activating the site on the platform, enrolling associates, and checking that each person got the right course. I also listed what our team would not support, like managing their site permissions or reporting their completions, so they knew where to go for those.
+
+For content authors, I wrote a 28-point technical checklist for publishing content to the learning platform. Each item links to a guide I wrote that explains the concept behind it, so a designer working through the list learns why the step matters. The checklist covered in-app coaching content as well as training. I also piloted a way to install two versions of our authoring software at once and wrote that up, because the workaround people used before was slow and buggy.
+
+The admin troubleshooting tool had no documentation at all. I wrote a walkthrough that teaches its three views in order, from the broad question to the specific one, and recorded how-to videos for platform admins.
+
+<DataCard
+  eyebrow="How the troubleshooting guide is ordered"
+  title="Start broad, then narrow in on what failed"
+  accent="lime"
+>
+  <ProcessDiagram
+    accent="lime"
+    steps={[
+      { num: '01', label: 'Check the setup', desc: 'Is the course set up to work at this site at all?' },
+      { num: '02', label: 'Play it', desc: 'Does it launch, is the menu on, and does it behave as designed?' },
+      { num: '03', label: 'Read the timeline', desc: 'Look at the record of app events and training statements from the time it failed.' },
+    ]}
+  />
+</DataCard>
+
+Each step in the walkthrough uses a real reported problem as its example, like a course a site couldn't launch or a report that quiz scores were being averaged across attempts. With this order, admins can triage many issues remotely instead of traveling to a site to test every problem by hand.
+
+I also wrote the how-to guide for building on-the-job learning checklists. The tool belonged to another product team, and no one had written training for it, so I did.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '5,353', label: 'Page views across five guides' },
+  { value: '760', label: 'Views of the only how-to for on-the-job checklists' },
+  { value: '4', label: 'Business lines using the documented processes' },
+]}>
+
+When I counted for my promotion document, the five guides had 5,353 page views. The source doesn't say what period that covers. The guide sites used when the training first launched, which held the troubleshooting steps, had 3,532 views. The general troubleshooting guide had 877, the on-the-job checklist how-to had 760, the admin tool walkthrough had 168, and the authoring software install guide had 16.
+
+<DataCard
+  eyebrow="Page views by guide"
+  title="Site-facing guides got the most use"
+  accent="lime"
+>
+  <BarChart
+    accent="lime"
+    labelWidth={240}
+    data={[
+      { label: 'Launch guide for sites', value: 3532, display: '3,532' },
+      { label: 'General troubleshooting', value: 877 },
+      { label: 'On-the-job checklist how-to', value: 760 },
+      { label: 'Admin tool walkthrough', value: 168 },
+      { label: 'Authoring software install', value: 16 },
+    ]}
+    caption="Page views for each guide at the time I counted them for my promotion document. Total: 5,353."
+  />
+</DataCard>
+
+The team that built the admin troubleshooting tool now uses my guide to onboard new users of that tool. The processes I documented are used across all four of our business lines and support two technical design teams. After I moved to a new team, I kept using the same guides to train teammates on troubleshooting in-app training.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+Real escalations were the best outline I had. The questions sites already asked told me which guide to write and who it was for. Writing down what our team would not support mattered too, because a site that knows where else to go doesn't wait on us.
+
+Next time I would record the period behind page views and count escalations before and after a guide goes live. Page views show the guides were read, but they don't show how many problems got fixed without a designer.
+
+</LessonsBlock>
