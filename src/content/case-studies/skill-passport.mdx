@@ -17,6 +17,7 @@ results:
   - { value: "$0.25", label: "AI cost per certification" }
   - { value: "82%", label: "Scored by the AI alone" }
   - { value: "101", label: "Leaders at 15 sites" }
+evaluation: "Kirkpatrick Levels 1 and 2, reaction and learning"
 order: -3
 featured: false
 cover: /case-studies/skill-passport/cover.jpg
@@ -89,6 +90,40 @@ I designed each scenario as a conversation. A leader talks the problem through w
     ]}
   />
 </DataCard>
+
+Every scenario comes with a rubric that says what each behavior looks like in that situation. The sample below is made up for this page, so it shows the format without giving away a live scenario. Switch between the scenario, its rubric, and an answer scored against it.
+
+<SampleTabs label="Made-up scenario sample" caption="Made up for this page: the bakery, the scenario, the four behavior names, and the answer. Real rubrics use the behaviors leaders wrote at the summit, and real scenarios run as a live conversation with AI stakeholders.">
+  <SampleTab label="Scenario">
+    <h4>Underweight loaves</h4>
+    <p>You run the morning shift at Maple Street Bakery, a made-up commercial bakery. This week, 9 of every 100 loaves came off the line underweight. Last month it was 2. Your shift lead, Sam, stops you before the shift starts.</p>
+    <p class="stab-say">“It's the new mixer. Let's slow the line down until maintenance can look at it.”</p>
+    <p>Write what you'd say to Sam and what you'd do next.</p>
+  </SampleTab>
+  <SampleTab label="Rubric">
+    <table>
+      <thead><tr><th scope="col">Behavior</th><th scope="col">What it looks like here</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asks what changed before agreeing to a fix</th><td data-k="What it looks like here">Asks when the light loaves started and what else changed that week.</td></tr>
+        <tr><th scope="row">Checks a claim against a second source</th><td data-k="What it looks like here">Compares the scale log with what Sam says about the mixer.</td></tr>
+        <tr><th scope="row">Asks the people closest to the work</th><td data-k="What it looks like here">Plans to talk to the bakers at the mixer, not only Sam.</td></tr>
+        <tr><th scope="row">Weighs what the fix would cost</th><td data-k="What it looks like here">Says what a slower line would do to the day's orders.</td></tr>
+      </tbody>
+    </table>
+  </SampleTab>
+  <SampleTab label="Scored answer">
+    <p class="stab-say">“Before we slow anything down, let's pull the scale log and see which hours the light loaves came from. I also want to ask the bakers on the mixer what's different since the new one went in.”</p>
+    <table>
+      <thead><tr><th scope="col">Behavior</th><th scope="col">Score</th><th scope="col">Evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asks what changed before agreeing to a fix</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“Before we slow anything down”</td></tr>
+        <tr><th scope="row">Checks a claim against a second source</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“pull the scale log and see which hours”</td></tr>
+        <tr><th scope="row">Asks the people closest to the work</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“ask the bakers on the mixer”</td></tr>
+        <tr><th scope="row">Weighs what the fix would cost</th><td data-k="Score"><span class="stab-status stab-status--no">Not shown yet</span></td><td data-k="Evidence">No mention of the day's orders</td></tr>
+      </tbody>
+    </table>
+  </SampleTab>
+</SampleTabs>
 
 Before any badge is issued, experts calibrate the AI scorer. 3 of 9 experts score each attempt without seeing the AI's score, and the scorer gets tuned until its calls agree with theirs. Pilot leaders also take a multiple-choice version, in random order, so neither version gets the advantage of going second.
 

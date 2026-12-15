@@ -1,0 +1,147 @@
+---
+// A work sample shown as a readable page: a labeled top strip, a title, the
+// sample itself (slot), and a caption that says what is real and what is made up.
+// Use it for single artifacts like a job aid. For parallel views of one item,
+// use <SampleTabs> instead.
+export interface Props {
+  label: string;
+  title: string;
+  caption?: string;
+  accent?: 'vermillion' | 'lime' | 'plum';
+}
+const { label, title, caption, accent = 'plum' } = Astro.props;
+---
+
+<figure class={`ws ws--${accent}`}>
+  <div class="ws-sheet">
+    <div class="ws-top">{label}</div>
+    <div class="ws-body">
+      <h4 class="ws-title">{title}</h4>
+      <slot />
+    </div>
+  </div>
+  {caption && <figcaption class="ws-cap">{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  .ws { margin: 40px 0; max-width: 720px; }
+  .ws-sheet {
+    background: color-mix(in oklab, var(--bg) 62%, #ffffff);
+    border: 1.5px solid var(--divider);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  [data-theme='dark'] .ws-sheet { background: var(--surf); }
+  .ws-top {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    background: var(--plum);
+    color: #FEF6E4;
+  }
+  .ws--lime .ws-top { background: var(--lime); color: #1D1D1F; }
+  .ws--vermillion .ws-top { background: var(--vermillion); color: #1D1D1F; }
+  .ws-body { padding: 24px 28px 28px; }
+  .ws-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    margin-bottom: 10px;
+  }
+  .ws-body p { margin: 0 0 12px; }
+  .ws-body h5 {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tertiary-loud);
+    margin: 20px 0 8px;
+  }
+  .ws-body table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
+  .ws-body th, .ws-body td {
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 8px;
+    border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent);
+  }
+  .ws-body thead th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-top: 0;
+    color: var(--text-soft);
+  }
+  .ws-body tbody th { font-weight: 600; }
+  .ws-body ul { list-style: disc; padding-left: 1.2em; }
+  .ws-body li + li { margin-top: 4px; }
+
+  /* Numbered steps, for guides that work through checks in order */
+  .ws-steps { display: grid; gap: 12px; margin: 12px 0 0; counter-reset: ws; }
+  .ws-steps > li {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    border: 1.5px solid var(--divider);
+    border-radius: 12px;
+    padding: 14px 16px;
+    counter-increment: ws;
+  }
+  .ws-steps > li::before {
+    content: counter(ws);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .ws-steps b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 19px; line-height: 1.2; }
+  .ws-steps p { margin: 4px 0 0; font-size: 15px; }
+  .ws-steps ul { font-size: 15px; margin-top: 6px; }
+  .ws-foot {
+    margin-top: 16px !important;
+    padding-top: 12px;
+    border-top: 1px dashed color-mix(in oklab, var(--text) 30%, transparent);
+    font-size: 15px;
+  }
+  .ws-cap {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) {
+    .ws-body { padding: 18px 16px 20px; }
+    .ws-steps > li { grid-template-columns: 1fr; gap: 8px; }
+    .ws-body table, .ws-body tbody, .ws-body tr, .ws-body td, .ws-body th { display: block; }
+    .ws-body thead { display: none; }
+    .ws-body tr { border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent); padding: 8px 0; }
+    .ws-body td, .ws-body th { border: 0; padding: 2px 0; }
+    .ws-body td[data-k]::before {
+      content: attr(data-k);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+  }
+</style>

@@ -24,6 +24,8 @@ const caseStudies = defineCollection({
     }),
     // Up to 3 headline numbers shown large on the work card, above the problem.
     results: z.array(z.object({ value: z.string(), label: z.string() })).max(3).optional(),
+    // One short line naming the Kirkpatrick levels the results cover, shown in the summary block.
+    evaluation: z.string().optional(),
     order: z.number(),
     featured: z.boolean().default(false),
     cover: z.string().optional(),

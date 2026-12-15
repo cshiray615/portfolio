@@ -1,0 +1,213 @@
+---
+// Tabs for a work sample whose parts are parallel views of one item, like a
+// scenario, its rubric, and a scored answer. Children are <SampleTab> panels.
+// Without JavaScript (and in print) every panel shows, each under its own
+// heading. The script turns the headings into a tablist, one group at a time,
+// so two groups on a page never affect each other.
+export interface Props {
+  label: string;
+  caption?: string;
+}
+const { label, caption } = Astro.props;
+---
+
+<figure class="stabs-fig">
+  <div class="stabs" data-stabs data-label={label}>
+    <slot />
+  </div>
+  {caption && <figcaption class="stabs-cap">{caption}</figcaption>}
+</figure>
+
+<script>
+  let groupCount = 0;
+  document.querySelectorAll<HTMLElement>('[data-stabs]').forEach((group) => {
+    const panels = [...group.querySelectorAll<HTMLElement>('.stab-panel')].filter(
+      (p) => p.closest('[data-stabs]') === group,
+    );
+    if (panels.length < 2) return;
+    const g = ++groupCount;
+    const list = document.createElement('div');
+    list.className = 'stab-list';
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', group.dataset.label ?? 'Sample');
+
+    const tabs = panels.map((panel, i) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'stab';
+      tab.id = `stab-${g}-${i}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', `stab-panel-${g}-${i}`);
+      tab.textContent = panel.dataset.tabLabel ?? `Part ${i + 1}`;
+      panel.id = `stab-panel-${g}-${i}`;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      list.appendChild(tab);
+      return tab;
+    });
+
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        // until-found keeps hidden panels reachable by find-in-page.
+        if (on) panels[i].removeAttribute('hidden');
+        else panels[i].setAttribute('hidden', 'until-found');
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i, false));
+      tab.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+    panels.forEach((panel, i) => panel.addEventListener('beforematch', () => select(i, false)));
+
+    group.classList.add('stabs--on');
+    group.prepend(list);
+    select(0, false);
+    window.addEventListener('beforeprint', () => panels.forEach((p) => p.removeAttribute('hidden')));
+    window.addEventListener('afterprint', () => select(tabs.findIndex((t) => t.tabIndex === 0), false));
+  });
+</script>
+
+<style is:global>
+  .stabs-fig { margin: 40px 0; max-width: 720px; }
+  .stabs { font-size: 16px; line-height: 1.6; }
+  .stab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1.5px solid var(--divider);
+  }
+  .stab {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    min-height: 44px;
+    border: 1.5px solid transparent;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: -1.5px;
+    color: var(--text-soft);
+  }
+  .stab[aria-selected='true'] {
+    color: var(--text);
+    background: color-mix(in oklab, var(--bg) 62%, #ffffff);
+    border-color: var(--divider);
+  }
+  [data-theme='dark'] .stab[aria-selected='true'] { background: var(--surf); }
+  .stab:focus-visible { outline-offset: -4px; }
+
+  .stab-panel {
+    background: color-mix(in oklab, var(--bg) 62%, #ffffff);
+    border: 1.5px solid var(--divider);
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  [data-theme='dark'] .stab-panel { background: var(--surf); }
+  .stab-panel + .stab-panel { margin-top: 16px; }
+  .stabs--on .stab-panel { border-top: 0; border-radius: 0 0 14px 14px; margin-top: 0; }
+  /* hidden="until-found" keeps the box (content-visibility), so drop its frame. */
+  .stabs--on .stab-panel[hidden] { padding: 0; border: 0; }
+  .stabs--on .stab-panel .stab-h { display: none; }
+  .stab-panel .stab-h {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+  .stab-panel h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .stab-panel p { margin: 0; }
+  .stab-panel p + p { margin-top: 10px; }
+  .stab-panel table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .stab-panel th, .stab-panel td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 8px;
+    border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent);
+  }
+  .stab-panel thead th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-top: 0;
+    color: var(--text-soft);
+  }
+  .stab-panel tbody th { font-weight: 600; }
+  .stab-say {
+    font-family: var(--font-serif);
+    font-style: italic;
+    border-left: 4px solid var(--tertiary-loud);
+    padding-left: 12px;
+    margin: 12px 0 !important;
+  }
+  .stab-status {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 99px;
+    border: 1.5px solid;
+    white-space: nowrap;
+  }
+  .stab-status--yes { color: #2F5A0E; background: #E6F2D6; border-color: #9CC46A; }
+  .stab-status--no { color: #8A3417; background: #FDEDE6; border-color: #F0A98F; }
+  .stabs-cap {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) {
+    .stab { padding: 10px 12px; font-size: 13px; }
+    .stab-panel { padding: 18px 14px; }
+    .stab-panel table, .stab-panel tbody, .stab-panel tr, .stab-panel td, .stab-panel th { display: block; }
+    .stab-panel thead { display: none; }
+    .stab-panel tr { border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent); padding: 8px 0; }
+    .stab-panel td, .stab-panel th { border: 0; padding: 2px 0; }
+    .stab-panel td[data-k]::before {
+      content: attr(data-k);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+  }
+  @media print {
+    .stab-panel[hidden] { display: block !important; content-visibility: visible !important; }
+    .stab-list { display: none; }
+    .stabs--on .stab-panel .stab-h { display: block; }
+    .stabs--on .stab-panel[hidden] { padding: 24px 26px; border: 1.5px solid var(--divider); }
+  }
+</style>
