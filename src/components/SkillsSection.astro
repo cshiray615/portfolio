@@ -1,5 +1,8 @@
 ---
-import { skillGroups } from '~/lib/resume-data';
+import { getCollection } from 'astro:content';
+import { skillGroups, skillExamples } from '~/lib/resume-data';
+
+const titles = Object.fromEntries((await getCollection('case-studies')).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
 ---
 
 <section class="section" id="skills">
@@ -11,6 +14,7 @@ import { skillGroups } from '~/lib/resume-data';
       </div>
       <p class="skills-lead">
         I write the needs analysis and the rubric, build the app that runs it, and run the focus groups that test it.
+        <span class="skills-note">Skills with an arrow link to an example.</span>
       </p>
     </div>
 
@@ -19,7 +23,12 @@ import { skillGroups } from '~/lib/resume-data';
         <div class="skills-card">
           <h3 class="skills-h">{g.group}</h3>
           <ul class="skills-chips">
-            {g.items.map((i) => <li>{i}</li>)}
+            {g.items.map((i) => {
+              const slug = skillExamples[i];
+              return slug && titles[slug]
+                ? <li class="skills-chip--link"><a href={`/work/${slug}/`}>{i}<span class="skills-sr">: see {titles[slug]}</span><span class="skills-arrow" aria-hidden="true">→</span></a></li>
+                : <li>{i}</li>;
+            })}
           </ul>
         </div>
       ))}
@@ -81,4 +90,27 @@ import { skillGroups } from '~/lib/resume-data';
     background: var(--bg);
     color: var(--text);
   }
+  .skills-note { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; color: var(--text-soft); }
+  /* Linked chips: the arrow is the cue that doesn't rely on color (WCAG 1.4.1). */
+  .skills-chips li.skills-chip--link { padding: 0; }
+  .skills-chip--link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--text) 22%, transparent);
+  }
+  .skills-chip--link a:hover,
+  .skills-chip--link a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--vermillion);
+    text-underline-offset: 3px;
+  }
+  .skills-arrow { color: var(--vermillion-ink); font-weight: 700; }
+  .skills-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 </style>

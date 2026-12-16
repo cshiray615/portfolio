@@ -15,6 +15,7 @@ const experience = roles.map((r) => ({
   period: r.period,
   bullets: r.bullets,
 }));
+import ClosingQuote from '~/components/ClosingQuote.astro';
 ---
 
 <Base
@@ -110,6 +111,7 @@ const experience = roles.map((r) => ({
       ))}
     </section>
   </article>
+  <ClosingQuote page="resume" exclude={['about']} accent="lime" />
 </Base>
 
 <style>

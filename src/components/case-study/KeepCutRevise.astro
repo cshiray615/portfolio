@@ -11,13 +11,12 @@
   <div class="kcr-intro">
     <h2 class="kcr-label">Try it</h2>
     <h3 class="kcr-title" id="kcr-title">Keep, cut, or revise</h3>
-    <p class="kcr-lead">This is a rebuild of one interaction from an eLearning course I built on Mayer's multimedia principles. You look at each part of a cluttered slide and decide what to do with it. The feedback names the Mayer principle behind the right call. At the end, the clean slide builds from the right calls. It takes about 2 minutes.</p>
+    <p class="kcr-lead">This is a simplified rebuild of one pass of an activity from an eLearning course I built. In the course, learners judge the same cluttered screen three times: a gut call, then a defense of what each call costs, then the principle behind it. The course never marks a call right or wrong. To keep this version to about 2 minutes, it marks each call and names a Mayer principle right away, which the course saves for the last pass.</p>
     <div class="made-row"><span class="pill--made">Made-up topic</span><span class="pill--made pill--rec">Recreation, not the real course</span></div>
   </div>
 <div class="dm" role="region" aria-label="Course activity recreation">
   <div class="bar bar-lime"></div>
   <div class="dm-top">
-    <span class="dm-tag">Activity · Slide 6 of 14</span>
     <ol class="pp" id="kcr-pp" aria-label="Progress"></ol>
   </div>
   <div class="dm-grid">
@@ -252,6 +251,23 @@ intro();
 .kcr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .kcr .kcr-note { max-width: 720px; margin-top: 20px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; line-height: 1.5; color: var(--text-soft); }
 .kcr .dm { box-shadow: 6px 6px 0 var(--tertiary-loud); }
+/* Fixed-height activity. The card keeps one height per breakpoint across the
+   intro, each part, its feedback, and the score, and its action button sits at
+   the bottom, so the module never grows or shrinks between steps. */
+.kcr .dm-top { justify-content: flex-end; }
+.kcr { --kc-h: 600px; }
+@media (max-width: 360px) { .kcr { --kc-h: 720px; } }
+.kcr .dm .kc-card { display: flex; flex-direction: column; height: var(--kc-h); overflow-y: auto; }
+.kcr .kc-card .go { margin-top: auto; padding-top: 16px; }
+.kcr .dm .dm-cap { min-height: 2.6em; }
+@media (max-width: 999px) { .kcr .dm .dm-cap { min-height: 4.4em; } }
+.kcr .dm .score { font-size: 48px; }
+.kcr .dm .sumlist { margin-top: 10px; }
+.kcr .dm .sumlist li { padding: 5px 0; font-size: 13.5px; line-height: 1.4; }
+.kcr .dm .sumlist .p { display: inline; margin-left: 6px; }
+.kcr .dm .kc-card .go { margin-top: auto; padding-top: 16px; }
+.kcr .kc-card .go .btn-l, .kcr .kc-card .go .btn-o { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+@media (min-width: 1000px) { .kcr .dm-grid { align-items: center; } }
 @keyframes kcr-fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
 @keyframes kcr-fadeIn { from{opacity:0} to{opacity:1} }
 @keyframes kcr-slideR { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:translateX(0)} }

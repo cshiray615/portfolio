@@ -8,11 +8,13 @@ export interface Props {
   title: string;
   caption?: string;
   accent?: 'vermillion' | 'lime' | 'plum';
+  // Break out of the 720px text column on desktop, the same way Figure's `full` does.
+  wide?: boolean;
 }
-const { label, title, caption, accent = 'plum' } = Astro.props;
+const { label, title, caption, accent = 'plum', wide = false } = Astro.props;
 ---
 
-<figure class={`ws ws--${accent}`}>
+<figure class={`ws ws--${accent}${wide ? ' ws--wide' : ''}`}>
   <div class="ws-sheet">
     <div class="ws-top">{label}</div>
     <div class="ws-body">
@@ -25,6 +27,8 @@ const { label, title, caption, accent = 'plum' } = Astro.props;
 
 <style is:global>
   .ws { margin: 40px 0; max-width: 720px; }
+  .ws--wide { width: min(980px, 100cqw); max-width: none; }
+  @media (max-width: 640px) { .ws--wide { width: 100%; } }
   .ws-sheet {
     background: color-mix(in oklab, var(--bg) 62%, #ffffff);
     border: 1.5px solid var(--divider);

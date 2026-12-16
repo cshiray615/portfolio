@@ -1,6 +1,10 @@
 ---
+import { quoteById } from '~/lib/quotes';
+
 export interface Props {
-  quote: string;
+  // Either an `id` from src/lib/quotes.ts, or the quote text itself.
+  id?: string;
+  quote?: string;
   attribution?: string;             // "Name, Role" or context
   image?: {
     src: string;
@@ -10,13 +14,14 @@ export interface Props {
   position?: 'left' | 'right';      // image side; default 'left'
   accent?: 'vermillion' | 'lime' | 'plum';  // colors the quotation mark
 }
+const pooled = Astro.props.id ? quoteById(Astro.props.id) : undefined;
 const {
-  quote,
-  attribution,
   image,
   position = 'left',
   accent = 'vermillion',
 } = Astro.props;
+const quote = pooled?.quote ?? Astro.props.quote ?? '';
+const attribution = pooled ? pooled.role : Astro.props.attribution;
 ---
 
 <figure class={`cs-pq cs-pq--${position} cs-pq--${accent}`}>

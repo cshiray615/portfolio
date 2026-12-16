@@ -3,6 +3,7 @@ import Base from '~/layouts/Base.astro';
 import CaseStudyHero from '~/components/case-study/CaseStudyHero.astro';
 import CaseNavigation from '~/components/case-study/CaseNavigation.astro';
 import Lightbox from '~/components/case-study/Lightbox.astro';
+import ClosingQuote from '~/components/ClosingQuote.astro';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { byWorkOrder } from '~/lib/case-order';
@@ -28,6 +29,7 @@ const nextEntry: CaseEntry | null = n > 1 ? ordered[(i + 1) % n] : null;
 <Base title={`${data.title} · Casey Shiray`} description={data.tagline ?? data.summary.problem}>
   <CaseStudyHero caseStudy={caseStudy} />
   <slot />
+  <ClosingQuote page={caseStudy.id} seed={i} exclude={['about', caseStudy.id]} accent={data.accent} />
   <CaseNavigation prev={prevEntry} next={nextEntry} />
   <Lightbox />
 </Base>

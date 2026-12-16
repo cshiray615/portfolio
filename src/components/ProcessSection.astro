@@ -1,9 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
+
+// Each step links to one case study that shows it. Keyed by slug; the title
+// comes from the page itself, so a retitled page stays in sync.
+const titles = Object.fromEntries((await getCollection('case-studies')).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
 const steps = [
-  { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion' },
-  { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime' },
-  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause: training, a job aid, a process change, performance support, an incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else.', accent: 'plum' },
-  { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice to stakeholders, to leadership, and to whoever maintains it next.', accent: 'vermillion' },
+  { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion', ex: 'safety-training-request-cause-analysis' },
+  { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime', ex: 'late-projects-gap-analysis-to-lesson-plan' },
+  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause: training, a job aid, a process change, performance support, an incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else.', accent: 'plum', ex: 'finding-non-training-solutions' },
+  { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice to stakeholders, to leadership, and to whoever maintains it next.', accent: 'vermillion', ex: 'designs-that-matter-devlearn-2025' },
 ] as const;
 ---
 
@@ -22,6 +27,9 @@ const steps = [
           <div class="proc-num">{s.num}</div>
           <h3 class="proc-h">{s.h}</h3>
           <p class="proc-body">{s.body}</p>
+          {titles[s.ex] && (
+            <p class="proc-ex">See it in: <a href={`/work/${s.ex}/`}>{titles[s.ex]} <span aria-hidden="true">→</span></a></p>
+          )}
         </div>
       ))}
     </div>
@@ -47,6 +55,8 @@ const steps = [
   @media (max-width: 640px)  { .process-grid { grid-template-columns: 1fr; } }
 
   .proc-step {
+    display: flex;
+    flex-direction: column;
     background: var(--surf);
     border: 1.5px solid var(--divider);
     border-radius: 14px;
@@ -73,4 +83,22 @@ const steps = [
     color: var(--text-soft);
     line-height: 1.65;
   }
+  /* Example link pinned to the bottom, so the four cards stay equal height. */
+  .proc-ex {
+    margin-top: auto;
+    padding-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  .proc-ex a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--vermillion);
+    text-underline-offset: 3px;
+  }
+  .proc-ex a:hover { color: var(--vermillion-ink); }
 </style>

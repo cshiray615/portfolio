@@ -47,6 +47,26 @@
 [data-theme="dark"] .hl--vermillion { color: var(--bg); }
 [data-theme="dark"] .hl--lime       { color: var(--bg); }
 
+/* --- Flowing highlight for titles that can wrap ------------------------
+   An inline-block .hl that wraps paints one block as wide as the title box.
+   .hl--flow stays inline, so the color hugs the words on each line, and
+   box-decoration-break gives every line its own padding. The gradient crops
+   the colored band to the caps, like the ::before block above, so it doesn't
+   cover the descenders of the line above. Transforms don't apply to inline
+   boxes, so the tilt drops when this modifier is on. */
+.hl.hl--flow {
+  display: inline;
+  padding: var(--hl-pad-top, 0.06em) 0.14em 0;
+  line-height: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(to bottom, transparent 0 var(--hl-top, 0em), var(--hl-c) var(--hl-top, 0em) calc(100% - var(--hl-bot, 0.1em)), transparent calc(100% - var(--hl-bot, 0.1em)));
+}
+.hl.hl--flow::before { content: none; }
+.hl--flow.hl--vermillion { --hl-c: var(--vermillion); }
+.hl--flow.hl--lime       { --hl-c: var(--lime); }
+.hl--flow.hl--plum       { --hl-c: var(--plum); }
+
 /* --- Line-break utility: keep adjacent inline-block + trailing punctuation together --- */
 /* Used in Hero H1 so `<span class="hl">here</span>?` doesn't wrap the `?` to a new line */
 .nobreak { white-space: nowrap; }

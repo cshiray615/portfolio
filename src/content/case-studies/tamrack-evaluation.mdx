@@ -16,12 +16,12 @@ summary:
 results:
   - { value: "4.81 / 5", label: "Welcome rating from new hires" }
   - { value: "100%", label: "Met their manager in week one" }
-  - { value: "3.63 / 5", label: "Self-paced learning, the lowest-rated item" }
+  - { value: "2 of 2", label: "Program goals that met expectations" }
 evaluation: "Kirkpatrick Level 1, reaction"
 order: 0
 featured: false
 thumb: /case-studies/tamrack-evaluation/card-chart.png
-thumbAlt: "Bar chart of Likert means: Welcome 4.81, Manager readiness 4.68, Participant readiness 4.55, Self-paced learning 3.63"
+thumbAlt: "3 of 4 items rated 4.5 or higher. Bar chart of survey means out of 5: Welcome 4.81, manager view of readiness 4.68, new-hire view of readiness 4.55, self-paced learning 3.63"
 thumbFit: contain
 ---
 
@@ -467,10 +467,9 @@ I compiled the survey and interview data and coded interviews. The team coded op
 `}</style>
 
 <OutcomeBlock metrics={[
-  { value: 'Met', label: 'Both dimensions (triangulated)' },
+  { value: '2 of 2', label: 'Program goals that met expectations, after triangulation' },
   { value: '4.81 / 5', label: 'Participant welcome composite' },
   { value: '100%', label: 'New hires who met with their manager in week one' },
-  { value: '3.63 / 5', label: 'Self-paced learning, the lowest-rated item' },
 ]}>
 
 Both dimensions met expectations after triangulation, so NEO is meeting its main goals. The 2025 cohort felt welcome (4.81 out of 5), every new hire met their manager in week one, and managers confirmed baseline role readiness. Respondents kept naming the Day 1 synchronous orientation, the values messaging, and the team-level introductions as strengths.
@@ -485,8 +484,8 @@ In Kirkpatrick's four levels of training evaluation, our survey ratings are Leve
   max={5}
   data={[
     { label: 'Welcome',       value: 4.81 },
-    { label: 'Mgr Readiness', value: 4.68 },
-    { label: 'Pp Readiness',  value: 4.55 },
+    { label: 'Manager view of readiness', value: 4.68 },
+    { label: 'New-hire view of readiness', value: 4.55 },
     { label: 'Self-paced',    value: 3.63, accent: 'vermillion' },
   ]}
   caption="The other items in this chart scored above 4.5. Self-paced learning scored 3.63 and was the only item with any disagreement on the Likert scale."

@@ -127,3 +127,34 @@ export const skillGroups = [
   { group: 'Authoring and media', items: ['Articulate Storyline 360', 'Rise 360', 'Vyond', 'Figma', 'Adobe Illustrator, InDesign, and Photoshop', 'Video production', 'AI voiceover'] },
   { group: 'Program and team operations', items: ['Product requirements', 'Scrum', 'Capacity planning', 'Stakeholder reporting', 'Workshop facilitation', 'Mentoring'] },
 ];
+
+// Skill chip -> slug of the case study that best shows it. A chip with no
+// entry has no real example on the site yet and stays plain text. Keyed by
+// slug, so a retitled page keeps its link. Review: portfolio-notes/opwl-build/skills-map.md
+export const skillExamples: Record<string, string> = {
+  'Competency and rubric design': 'skill-passport',
+  'Scenario-based assessment': 'skill-passport',
+  'Learning objectives': 'late-projects-gap-analysis-to-lesson-plan',
+  'Job aids': 'finding-non-training-solutions',
+  'Focus groups': 'pilot-field-research',
+  'Thematic coding': 'pilot-field-research',
+  'Program evaluation': 'tamrack-evaluation',
+  'Kirkpatrick evaluation': 'kirkpatrick-evaluation-audit',
+  'Pilot design': 'in-app-training-pilots',
+  'Performance gap analysis': 'late-projects-gap-analysis-to-lesson-plan',
+  'Cognitive Load Theory': 'designs-that-matter-devlearn-2026',
+  "Mayer's multimedia principles": 'mayer-multimedia-checklist',
+  "Gagné's Nine Events": 'late-projects-gap-analysis-to-lesson-plan',
+  'Amazon Bedrock': 'skill-passport',
+  'Claude and Claude Code': 'two-days-with-fable-5',
+  'AI agents': 'let-ai-do-the-heavy-lifting',
+  'Human-in-the-loop AI grading': 'skill-passport',
+  'React and JavaScript': 'skill-passport',
+  'Python': 'let-ai-do-the-heavy-lifting',
+  'AWS Amplify, Lambda, and DynamoDB': 'skill-passport',
+  'Articulate Storyline 360': 'let-ai-do-the-heavy-lifting',
+  'Video production': 'finding-non-training-solutions',
+  'AI voiceover': 'practice-run',
+  'Scrum': 'team-sprint-cadence',
+  'Capacity planning': 'team-sprint-cadence',
+};

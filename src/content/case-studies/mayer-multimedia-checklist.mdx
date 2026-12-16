@@ -37,7 +37,16 @@ The 12 principles sit in three sections:
 
 The five principles from the talk are in it, so attendees could start with the ones they'd just seen in action.
 
-<WorkSample label="Job aid · Design review checklist" title="Mayer's Principles of Multimedia Design Checklist" caption="The full checklist as text, with the same sections, rules, and questions as the printable PDF below.">
+<Figure
+  src="/case-studies/mayer-multimedia-checklist/checklist-page.jpg"
+  alt="The one-page Mayer's Principles of Multimedia Design checklist. It has three sections. Designing for Clarity: pre-training, signaling, segmenting, and alignment. Designing for Balance: coherence, multimedia, modality, and redundancy. Designing for Connection: personalization, voice, image, and embodiment. Each principle has a short rule and two questions. The full text is in the text version below."
+  caption="The checklist as handed out. Select it to see it full size."
+/>
+
+<details class="mc-text">
+  <summary>Text version of the checklist</summary>
+  <div class="mc-text-body">
+
   <h5>Designing for Clarity</h5>
   <table>
     <thead><tr><th scope="col">Principle</th><th scope="col">Ask yourself</th></tr></thead>
@@ -68,7 +77,8 @@ The five principles from the talk are in it, so attendees could start with the o
       <tr><th scope="row">Embodiment<span class="mc-rule">Guide attention with social cues</span></th><td data-k="Ask yourself"><ul class="mc-q"><li>Do the speaker’s movements help highlight what matters?</li><li>Does it feel like I’m just watching a digital puppet?</li></ul></td></tr>
     </tbody>
   </table>
-</WorkSample>
+  </div>
+</details>
 
 <DownloadCard
   href="/case-studies/designs-that-matter-devlearn-2025/mayers-principles-handout.pdf"
@@ -85,9 +95,17 @@ The five principles from the talk are in it, so attendees could start with the o
 </ProcessBlock>
 
 <style>{`
+  .mc-text { max-width: 720px; margin: 8px 0 32px; border: 1.5px solid var(--divider); border-radius: 12px; }
+  .mc-text summary { cursor: pointer; padding: 12px 18px; min-height: 44px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .mc-text-body { padding: 0 18px 18px; font-size: 15px; }
+  .mc-text-body h5 { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tertiary-loud); margin: 18px 0 8px; }
+  .mc-text-body table { width: 100%; border-collapse: collapse; }
+  .mc-text-body th, .mc-text-body td { text-align: left; vertical-align: top; padding: 8px; border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent); }
+  .mc-text-body thead th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); border-top: 0; }
+  .mc-text-body .mc-q { list-style: disc; padding-left: 1.2em; margin: 0; }
+  @media (max-width: 640px) { .mc-text-body table, .mc-text-body tbody, .mc-text-body tr, .mc-text-body td, .mc-text-body th { display: block; } .mc-text-body thead { display: none; } .mc-text-body td, .mc-text-body th { padding: 4px 0; border: 0; } .mc-text-body tr { border-top: 1px solid color-mix(in oklab, var(--text) 14%, transparent); padding: 8px 0; } }
   .mc-rule { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0.02em; color: var(--text-soft); }
-  .ws-body .mc-q { list-style: disc; padding-left: 1.2em; margin: 0; }
-  .ws-body .mc-q li + li { margin-top: 4px; }
+  .mc-q li + li { margin-top: 4px; }
 `}</style>
 
 <OutcomeBlock>
