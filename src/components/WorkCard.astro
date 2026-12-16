@@ -30,7 +30,7 @@ const searchText = [
 ].join(' ').toLowerCase();
 const thumb = data.thumb ?? data.cover;
 const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
-const blurb = data.tagline ?? stripHtml(data.summary.problem);
+const blurb = data.cardSummary ?? data.tagline ?? stripHtml(data.summary.problem);
 ---
 
 <a

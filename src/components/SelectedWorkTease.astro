@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedCaseStudies } from '~/lib/case-order';
 import WorkCard from './WorkCard.astro';
 
-const all = await getCollection('case-studies');
+const all = await getPublishedCaseStudies();
 // Reverse chronological: newest year first; order field breaks ties within a year.
 const byYearDesc = (a: typeof all[number], b: typeof all[number]) =>
   b.data.year - a.data.year || a.data.order - b.data.order;

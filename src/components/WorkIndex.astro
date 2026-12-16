@@ -1,13 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import WorkCard from './WorkCard.astro';
-import { byWorkOrder } from '~/lib/case-order';
+import { byWorkOrder, getPublishedCaseStudies } from '~/lib/case-order';
 
 // Reverse chronological: newest year first. order field is the tiebreaker when
 // multiple case studies share a year.
-const all = (await getCollection('case-studies')).sort(byWorkOrder);
+const all = (await getPublishedCaseStudies()).sort(byWorkOrder);
 const total = all.length;
-const categories = ['AI', 'Blended learning', 'eLearning', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology'];
+// Filter chips in this order. A category with no published post gets no chip.
+const categories = ['AI', 'Course development', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology'].filter((c) => all.some((cs) => cs.data.category === c));
 ---
 
 <section class="section">

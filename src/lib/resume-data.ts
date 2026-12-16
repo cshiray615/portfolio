@@ -146,7 +146,7 @@ export const skillExamples: Record<string, string> = {
   "Mayer's multimedia principles": 'mayer-multimedia-checklist',
   "Gagné's Nine Events": 'late-projects-gap-analysis-to-lesson-plan',
   'Amazon Bedrock': 'skill-passport',
-  'Claude and Claude Code': 'two-days-with-fable-5',
+  'Claude and Claude Code': 'skill-passport',
   'AI agents': 'let-ai-do-the-heavy-lifting',
   'Human-in-the-loop AI grading': 'skill-passport',
   'React and JavaScript': 'skill-passport',

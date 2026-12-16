@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedCaseStudies } from '~/lib/case-order';
 import { skillGroups, skillExamples } from '~/lib/resume-data';
 
-const titles = Object.fromEntries((await getCollection('case-studies')).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
+const titles = Object.fromEntries((await getPublishedCaseStudies()).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
 ---
 
 <section class="section" id="skills">

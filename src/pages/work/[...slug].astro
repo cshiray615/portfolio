@@ -1,4 +1,5 @@
 ---
+import { getPublishedCaseStudies } from '~/lib/case-order';
 import { getCollection, render } from 'astro:content';
 import CaseStudy from '~/layouts/CaseStudy.astro';
 import ProblemBlock from '~/components/case-study/ProblemBlock.astro';
@@ -45,7 +46,7 @@ import PracticeRunDemo from '~/components/case-study/PracticeRunDemo.astro';
 import KeepCutRevise from '~/components/case-study/KeepCutRevise.astro';
 
 export async function getStaticPaths() {
-  const studies = await getCollection('case-studies');
+  const studies = await getPublishedCaseStudies();
   return studies.map((cs) => ({ params: { slug: cs.id }, props: { caseStudy: cs } }));
 }
 

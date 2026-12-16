@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedCaseStudies } from '~/lib/case-order';
 
 // Each step links to one case study that shows it. Keyed by slug; the title
 // comes from the page itself, so a retitled page stays in sync.
-const titles = Object.fromEntries((await getCollection('case-studies')).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
+const titles = Object.fromEntries((await getPublishedCaseStudies()).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
 const steps = [
   { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion', ex: 'safety-training-request-cause-analysis' },
   { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime', ex: 'late-projects-gap-analysis-to-lesson-plan' },
