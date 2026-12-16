@@ -44,6 +44,7 @@ import SampleTab from '~/components/case-study/SampleTab.astro';
 import WorkSample from '~/components/case-study/WorkSample.astro';
 import PracticeRunDemo from '~/components/case-study/PracticeRunDemo.astro';
 import KeepCutRevise from '~/components/case-study/KeepCutRevise.astro';
+import ScannerSim from '~/components/case-study/ScannerSim.astro';
 
 export async function getStaticPaths() {
   const studies = await getPublishedCaseStudies();
@@ -55,5 +56,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel, GuidanceFade, SampleTabs, SampleTab, WorkSample, PracticeRunDemo, KeepCutRevise }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel, GuidanceFade, SampleTabs, SampleTab, WorkSample, PracticeRunDemo, KeepCutRevise, ScannerSim }} />
 </CaseStudy>

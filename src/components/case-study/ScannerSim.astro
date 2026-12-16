@@ -1,0 +1,298 @@
+---
+// Playable recreation of the scanner keyboard simulations in the forklift
+// picking course. It copies the mechanics only: an orange key that turns on
+// letters, hot keys for the problem menu, a message on a wrong key, and help
+// that fades over four tasks. The screen, bins, items, and menu wording are
+// made up. Keys work only while focus is inside the simulation (WCAG 2.1.4).
+// All CSS is scoped under .ssim and all ids start with ssim-.
+---
+
+<figure class="ssim" aria-labelledby="ssim-title">
+  <div class="ssim-head">
+    <p class="ssim-label">Try it</p>
+    <h3 class="ssim-title" id="ssim-title">Report a problem from the scanner</h3>
+    <p class="ssim-lead">A short recreation of how the course taught the scanner keys. Click or tab into the scanner, then use your keyboard or tap the keys. Your keyboard's Shift key works as the orange key.</p>
+    <div class="ssim-pills"><span class="ssim-pill">Recreation · screen content is made up</span></div>
+  </div>
+
+  <div class="ssim-box">
+    <div class="ssim-top">
+      <ol class="ssim-steps" id="ssim-steps" aria-label="Progress"></ol>
+      <p class="ssim-kb" id="ssim-kb" aria-hidden="true">Keyboard off · click the scanner</p>
+    </div>
+    <div class="ssim-grid">
+      <div class="ssim-device" id="ssim-device" role="group" tabindex="0" aria-label="Practice scanner. Type keys here, or tap the keys below." aria-describedby="ssim-task">
+        <div class="ssim-screen" id="ssim-screen" aria-live="polite"></div>
+        <div class="ssim-pad" role="group" aria-label="Scanner keys">
+          <button type="button" class="ssim-k ssim-k--orange" data-k="orange" aria-label="Orange key, turns letters on or off" aria-pressed="false"><span aria-hidden="true">ABC</span></button>
+          <button type="button" class="ssim-k" data-k="1">1</button>
+          <button type="button" class="ssim-k" data-k="2">2</button>
+          <button type="button" class="ssim-k" data-k="3">3</button>
+          <button type="button" class="ssim-k" data-k="b">B</button>
+          <button type="button" class="ssim-k" data-k="d">D</button>
+          <button type="button" class="ssim-k" data-k="e">E</button>
+          <button type="button" class="ssim-k" data-k="p">P</button>
+          <button type="button" class="ssim-k" data-k="s">S</button>
+          <button type="button" class="ssim-k ssim-k--enter" data-k="enter">Enter</button>
+        </div>
+      </div>
+      <div class="ssim-card">
+        <div class="ssim-task" id="ssim-task"></div>
+        <div class="ssim-fb" id="ssim-fb" role="status" aria-live="polite"></div>
+        <div class="ssim-go" id="ssim-go"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="ssim-note">Recreation of the mechanics in my Storyline scanner simulations. The scanner screen, bin and item names, and menu wording are made up for this page. In the course, a wrong key brought up a similar reminder, and the help stepped down as the associate practiced.</figcaption>
+</figure>
+
+<script>
+// @ts-nocheck
+// Scanner key practice. Made-up screen content. No network calls.
+const root = document.querySelector('.ssim');
+if (root) (() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s) => root.querySelector(s);
+const device = $('#ssim-device'), screen = $('#ssim-screen'), taskEl = $('#ssim-task'), fb = $('#ssim-fb'), go = $('#ssim-go'), steps = $('#ssim-steps'), kb = $('#ssim-kb');
+const orangeBtn = root.querySelector('[data-k="orange"]');
+const HELP = ['Full help', 'Some help', 'Less help', 'No help'];
+
+// Each task lists the keys in order. "screen" says what the scanner shows after each key.
+const T = [
+  { item: 'Ceramic mug, blue', qty: 1, bin: '3-C-118', goal: 'The mug is cracked. Report it as damaged.',
+    keys: ['orange', 'p', 'd'], done: 'Reported as dented or broken. Set the mug aside for the damage cart.',
+    help: ['Press the orange key to turn on letters. The top of the screen changes to Letters on.', 'Press P to open the Problem menu.', 'Press D for Dented or broken.'] },
+  { item: 'Box of 12 pencils', qty: 1, bin: '3-C-121', goal: 'The bin is empty. Report the pencils as missing.',
+    keys: ['orange', 'p', 'e'], done: 'Reported as an empty spot. The scanner moves you to the next bin.',
+    help: ['Turn on letters.', 'Open the Problem menu.', 'Choose the option for an item that isn\'t there.'] },
+  { item: 'Puzzle, 500 pieces', qty: 3, bin: '3-D-204', goal: 'You picked 3 puzzles. Enter the quantity.',
+    keys: ['3', 'enter'], done: 'Quantity confirmed. 3 puzzles in the cart.',
+    help: ['Type the number you picked, then confirm.'] },
+  { item: 'Desk lamp', qty: 1, bin: '3-D-210', goal: 'The bin label won\'t scan. Report it.',
+    keys: ['orange', 'p', 'b', 'orange', '1'], done: 'Bin issue reported. Nice work, that one had no help at all.',
+    help: [] },
+];
+// Plain steps for "Show me the keys" and for the help that appears after two wrong keys.
+const SAY = { p: 'Press P to open the Problem menu.', d: 'Press D for Dented or broken.', e: 'Press E for Empty spot.', b: 'Press B for Bin issue.', 1: 'Press 1 for Label won\'t scan.', 3: 'Type 3.', enter: 'Press Enter to confirm.' };
+function keySteps(keys) {
+  let on = false;
+  return keys.map((k) => { if (k === 'orange') { on = !on; return on ? 'Press the orange key to turn letters on.' : 'Press the orange key again to turn letters off, so the number keys work.'; } return SAY[k]; });
+}
+
+let t = 0, pos = 0, letters = false, typed = '', wrong = 0, hinted = false, stats = [], phase = 'task';
+
+function stepper() {
+  steps.innerHTML = T.map((x, n) => {
+    const cls = n < t || phase === 'end' ? 'ok' : n === t ? 'cur' : '';
+    const st = n < t || phase === 'end' ? 'done' : n === t ? 'current' : 'to do';
+    return `<li class="${cls}"><span aria-hidden="true">${n + 1}</span><span class="ssim-vh">Task ${n + 1}, ${HELP[n]}, ${st}</span><em aria-hidden="true">${HELP[n]}</em></li>`;
+  }).join('');
+}
+function view() {
+  const x = T[t], k = x.keys[pos];
+  // Which scanner screen to show depends on how far into the key sequence the learner is.
+  const menuOpen = x.keys.slice(0, pos).includes('p');
+  const binMenu = x.keys.slice(0, pos).includes('b');
+  let body;
+  if (phase === 'done' || phase === 'end') {
+    body = `<p class="ssim-s-ok">✓ ${x.done}</p>`;
+  } else if (binMenu) {
+    body = `<p class="ssim-s-h">Bin issue</p><ul class="ssim-menu"><li><b>[1]</b> Label won't scan</li><li><b>[2]</b> Bin too full</li><li><b>[3]</b> Bin not safe</li></ul>`;
+  } else if (menuOpen) {
+    body = `<p class="ssim-s-h">Problem menu</p><ul class="ssim-menu"><li><b>[D]</b> Dented or broken</li><li><b>[E]</b> Empty spot</li><li><b>[S]</b> Stuck item</li><li><b>[B]</b> Bin issue</li></ul>`;
+  } else if (x.keys[0] !== 'orange') {
+    body = `<p class="ssim-s-h">How many did you pick?</p><p class="ssim-qty"><span class="ssim-qbox">${typed || '&nbsp;'}</span> of ${x.qty}</p><p class="ssim-s-sm">Confirm [Enter]</p>`;
+  } else {
+    body = `<p class="ssim-s-sm">Bin ${x.bin}</p><p class="ssim-s-h">${x.item}</p><p class="ssim-s-sm">Pick ${x.qty} · Problem? [P]</p>`;
+  }
+  screen.innerHTML = `<div class="ssim-bar"><span>Pick</span><span class="ssim-dot${letters ? ' on' : ''}">${letters ? 'Letters on' : 'Numbers'}</span></div><div class="ssim-body">${body}</div>`;
+  orangeBtn.setAttribute('aria-pressed', String(letters));
+  // Full help on task 1 also points at the next key on the keypad.
+  root.querySelectorAll('.ssim-k').forEach((b) => b.classList.toggle('ssim-k--next', phase === 'task' && (t === 0 || hinted) && b.dataset.k === k));
+}
+function task() {
+  phase = 'task'; pos = 0; typed = ''; wrong = 0; hinted = false; letters = false;
+  const x = T[t];
+  const list = x.help.length > 1 ? `<ol class="ssim-help">${x.help.map((h, n) => `<li data-n="${n}">${h}</li>`).join('')}</ol>` : x.help.length ? `<p class="ssim-help1">${x.help[0]}</p>` : '';
+  taskEl.innerHTML = `<p class="ssim-tag">Task ${t + 1} of ${T.length} · ${HELP[t]}</p><h4 tabindex="-1">${x.goal}</h4>${list}`;
+  fb.textContent = '';
+  go.innerHTML = t === 0 ? '' : `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-hint">Show me the keys</button>`;
+  const h = $('#ssim-hint'); if (h) h.onclick = showHint;
+  stepper(); view(); marks();
+}
+function marks() {
+  taskEl.querySelectorAll('.ssim-help li').forEach((li) => {
+    const n = +li.dataset.n;
+    li.classList.toggle('ok', n < pos); li.classList.toggle('cur', n === pos);
+  });
+}
+function showHint() {
+  hinted = true; stats[t] = Object.assign(stats[t] || {}, { hint: true });
+  fb.innerHTML = `<span class="ssim-fb-t">Keys for this task</span> ${keySteps(T[t].keys).join(' ')}`;
+  const h = $('#ssim-hint'); if (h) h.remove();
+  view();
+}
+function press(k) {
+  if (phase === 'done' && k === 'enter') { next(); return; }
+  if (phase !== 'task') return;
+  const x = T[t];
+  // If letters are already set the way an orange-key step wants, skip that step.
+  while (x.keys[pos] === 'orange' && letters === (x.keys.slice(0, pos + 1).filter((q) => q === 'orange').length % 2 === 1)) pos++;
+  const want = x.keys[pos];
+  const isLetter = /^[a-z]$/.test(k), isDigit = /^\d$/.test(k);
+  // A letter only works with letters on, and a number only with letters off, like on the real scanner.
+  if (k === want && !(isLetter && !letters) && !(isDigit && letters)) {
+    if (k === 'orange') letters = !letters;
+    if (/^\d$/.test(k) && x.keys[0] !== 'orange') typed = k;
+    pos++; fb.textContent = '';
+    if (pos === x.keys.length) return complete();
+    view(); marks(); return;
+  }
+  // The orange key out of order. If it fixes the letters setting the next key needs, it isn't a mistake.
+  if (k === 'orange') {
+    letters = !letters;
+    const fixes = (/^[a-z]$/.test(want) && letters) || (/^\d$/.test(want) && !letters);
+    if (fixes) { fb.textContent = letters ? 'Letters are on. Keep going.' : 'Letters are off, so the number keys work. Keep going.'; view(); return; }
+  }
+  // Wrong key. Say why when we can, the way the course's reminders did.
+  wrong++; stats[t] = Object.assign(stats[t] || {}, { wrong });
+  let msg;
+  if (k === 'orange') msg = letters ? 'Letters are on now, but that wasn\'t the next step. Check the task.' : 'Letters are off now, but that wasn\'t the next step. Check the task.';
+  else if (isLetter && !letters) msg = `Letters are off, so ${k.toUpperCase()} did nothing. Press the orange key first to turn on letters.`;
+  else if (isDigit && letters) msg = `Letters are on, so the number keys don't work. Press the orange key to turn letters off.`;
+  else msg = `${k === 'enter' ? 'Enter' : k.toUpperCase()} isn't the right key here. Follow the steps on the screen and try again.`;
+  fb.innerHTML = `<span class="ssim-fb-no">Not that key.</span> ${msg}`;
+  if (wrong >= 2 && !hinted && t > 0) { showHint(); fb.insertAdjacentHTML('afterbegin', `<span class="ssim-fb-no">Here's some help.</span> `); }
+  view();
+}
+function complete() {
+  phase = 'done';
+  const last = t === T.length - 1;
+  fb.innerHTML = `<span class="ssim-fb-ok">Done.</span> ${T[t].done}`;
+  go.innerHTML = `<button type="button" class="ssim-btn" id="ssim-next">${last ? 'See how you did' : `Next: task ${t + 2}`}</button>`;
+  $('#ssim-next').onclick = () => { next(); };
+  view(); marks();
+}
+function next() {
+  if (t === T.length - 1) return finish();
+  t++; task(); device.focus({ preventScroll: true });
+}
+function finish() {
+  phase = 'end'; stepper(); view();
+  const rows = T.map((x, n) => { const s = stats[n] || {}; return `<li><b>Task ${n + 1}</b> · ${HELP[n]}: ${s.wrong ? `${s.wrong} wrong key${s.wrong > 1 ? 's' : ''}` : 'no wrong keys'}${s.hint ? ', used the key list' : ''}</li>`; }).join('');
+  taskEl.innerHTML = `<p class="ssim-tag">All 4 tasks done</p><h4 tabindex="-1">The help faded and you still got there</h4><ul class="ssim-sum">${rows}</ul>`;
+  fb.textContent = '';
+  go.innerHTML = `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-again">Start over</button>`;
+  $('#ssim-again').onclick = () => { t = 0; stats = []; task(); device.focus({ preventScroll: true }); };
+  taskEl.querySelector('h4').focus({ preventScroll: true });
+}
+
+// Taps and clicks on the on-screen keys.
+root.querySelectorAll('.ssim-k').forEach((b) => b.addEventListener('click', () => press(b.dataset.k)));
+// Keyboard keys count only while focus is inside the scanner (keys or screen), never page-wide.
+device.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const onKey = ev.target.closest && ev.target.closest('.ssim-k');
+  let k = null;
+  if (ev.key === 'Shift') k = 'orange';
+  else if (ev.key === 'Enter') { if (onKey) return; k = 'enter'; }
+  else if (/^[a-z0-9]$/i.test(ev.key)) k = ev.key.toLowerCase();
+  if (!k) return;
+  if (ev.repeat) return;
+  ev.preventDefault(); press(k);
+});
+device.addEventListener('focusin', () => { root.classList.add('ssim--live'); kb.textContent = 'Keyboard on'; });
+device.addEventListener('focusout', (ev) => { if (!device.contains(ev.relatedTarget)) { root.classList.remove('ssim--live'); kb.textContent = 'Keyboard off · click the scanner'; } });
+if (RM) root.classList.add('ssim--rm');
+task();
+})();
+</script>
+
+<style is:global>
+.ssim {
+  --ssim-dark: #1C0E2E; --ssim-surf: #281440; --ssim-bdr: #4A2868; --ssim-text: #F0EAF8; --ssim-muted: #B9A6C8;
+  --ssim-card: #FFFFFF; --ssim-ink: #1C0E2E; --ssim-soft: #5E4D6C; --ssim-line: #E0D8E8;
+  --ssim-orange: #FF9F1C; --ssim-ok: #4A7317; --ssim-no: #B01A33;
+  margin: 40px 0; width: min(980px, 100cqw); max-width: none;
+}
+@media (max-width: 640px) { .ssim { width: 100%; } }
+.ssim-head { max-width: 720px; margin-bottom: 18px; }
+.ssim .ssim-label { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lime-ink); margin: 0 0 8px; }
+.ssim .ssim-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.05; text-transform: none; margin: 0 0 10px; }
+.ssim .ssim-lead { margin: 0 0 12px; }
+.ssim-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ssim-pill { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--lavender); color: #1D1D1F; }
+.ssim-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Fixed-height module: same height on every task and on the summary. */
+.ssim-box { position: relative; background: var(--ssim-dark); color: var(--ssim-text); border-radius: 18px; padding: 22px 24px 24px; box-shadow: 6px 6px 0 var(--tertiary-loud); font-family: var(--font-mono); height: 560px; display: flex; flex-direction: column; }
+@media (max-width: 860px) { .ssim-box { height: 980px; } }
+@media (max-width: 400px) { .ssim-box { height: 1060px; padding: 18px 12px 16px; } }
+.ssim-box :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.ssim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.ssim-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ssim-steps li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1.5px solid var(--ssim-bdr); border-radius: 6px; color: var(--ssim-muted); font-size: 12px; }
+.ssim-steps li > span[aria-hidden] { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-weight: 700; background: var(--ssim-surf); color: var(--ssim-text); }
+.ssim .ssim-steps li em { font-style: normal; font-family: var(--font-mono); }
+.ssim-steps li.cur { border-color: var(--lime); color: var(--ssim-text); }
+.ssim-steps li.ok { border-color: var(--lime); }
+.ssim-steps li.ok > span[aria-hidden] { background: var(--lime); color: #000; }
+.ssim-kb { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--ssim-muted); }
+.ssim--live .ssim-kb { color: var(--lime); }
+.ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+@media (max-width: 860px) { .ssim-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
+
+.ssim-device { align-self: start; width: 100%; max-width: 300px; margin: 0 auto; background: #2B2B30; border: 2px solid #55555C; border-radius: 22px; padding: 14px 14px 16px; }
+.ssim-device:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.ssim--live .ssim-device { border-color: var(--lime); }
+.ssim-screen { background: #F4F6F8; color: #14161A; border-radius: 8px; height: 196px; overflow: hidden; font-family: var(--font-body); }
+.ssim-bar { display: flex; justify-content: space-between; align-items: center; background: #23395B; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; }
+.ssim-dot { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1.5px solid #9FB0C8; color: #DCE4EE; }
+.ssim-dot.on { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; }
+.ssim-body { padding: 10px 12px; }
+.ssim-body p { margin: 0 0 6px; }
+.ssim-s-h { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.ssim-s-sm { font-size: 13px; color: #3C4450; }
+.ssim-s-ok { font-weight: 700; font-size: 15px; color: #2F5A0D; line-height: 1.35; }
+.ssim-menu { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.ssim-menu li { padding: 4px 0; border-top: 1px solid #D5DBE2; }
+.ssim-menu b { display: inline-block; width: 32px; font-family: var(--font-mono); }
+.ssim-qty { font-size: 15px; }
+.ssim-qbox { display: inline-block; min-width: 40px; padding: 2px 8px; border: 2px solid #23395B; border-radius: 4px; font-family: var(--font-mono); font-weight: 700; text-align: center; background: #fff; }
+
+.ssim-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.ssim-k { min-height: 44px; border-radius: 8px; border: 1.5px solid #6A6A72; background: #3D3D44; color: #F4F4F6; font-family: var(--font-mono); font-size: 16px; font-weight: 700; cursor: pointer; }
+.ssim-k:hover { background: #4A4A52; }
+.ssim-k:active { transform: translateY(1px); }
+.ssim-k--orange { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; font-size: 13px; }
+.ssim-k--orange:hover { background: #FFB347; }
+.ssim-k--orange[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #1D1D1F; }
+.ssim-k--enter { grid-column: span 3; }
+.ssim-k--next { border-color: var(--lime); box-shadow: 0 0 0 3px var(--lime); }
+.ssim:not(.ssim--rm) .ssim-k--next { animation: ssim-pulse 1.4s ease-in-out infinite; }
+@keyframes ssim-pulse { 50% { box-shadow: 0 0 0 6px rgba(136,194,62,.45); } }
+
+.ssim-card { display: flex; flex-direction: column; min-height: 0; background: var(--ssim-card); color: var(--ssim-ink); border-top: 6px solid var(--lime); border-radius: 14px; padding: 20px 22px; font-size: 15px; line-height: 1.55; overflow-y: auto; }
+.ssim-card :focus-visible { outline: 3px solid #7A5490; outline-offset: 3px; }
+.ssim-tag { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ssim-ok); }
+.ssim-card h4 { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; text-transform: none; margin: 6px 0 12px; }
+.ssim-card h4:focus { outline: none; }
+.ssim-help { margin: 0; padding-left: 0; list-style: none; counter-reset: s; }
+.ssim-help li { counter-increment: s; position: relative; padding: 6px 0 6px 34px; border-top: 1px solid var(--ssim-line); }
+.ssim-help li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--ssim-line); color: var(--ssim-ink); }
+.ssim-help li.cur::before { background: var(--lime); color: #000; }
+.ssim-help li.ok { color: var(--ssim-soft); }
+.ssim-help li.ok::before { content: "✓"; background: var(--ssim-ok); color: #fff; }
+.ssim-help1 { margin: 0; color: var(--ssim-ink); }
+.ssim-fb { margin-top: 14px; min-height: 4.8em; font-size: 14.5px; }
+.ssim-fb-no { font-weight: 700; color: var(--ssim-no); }
+.ssim-fb-ok { font-weight: 700; color: var(--ssim-ok); }
+.ssim-fb-t { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5C3A75; }
+.ssim-go { margin-top: auto; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+.ssim-btn { min-height: 44px; padding: 8px 18px; border-radius: 6px; border: 0; background: var(--lime); color: #000; font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.ssim-btn--o { background: transparent; border: 1.5px solid #7A5490; color: var(--ssim-ink); }
+.ssim-sum { margin: 0; padding: 0; list-style: none; }
+.ssim-sum li { padding: 8px 0; border-top: 1px solid var(--ssim-line); font-size: 14px; }
+.ssim-note { max-width: 720px; margin-top: 16px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.02em; line-height: 1.5; color: var(--text-soft); }
+@media (prefers-reduced-motion: reduce) { .ssim-k--next { animation: none !important; } .ssim-k:active { transform: none; } }
+</style>
