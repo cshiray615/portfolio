@@ -8,7 +8,7 @@ const quotes = pool.filter((q) => q.source === 'about');
 <section class="section" id="recommendations">
   <div class="container">
     <div class="section-hdr">
-      <span class="section-num">05</span>
+      <span class="section-num">04</span>
       <h2>What people <span class="hl hl--lime tilt-r">say</span>.</h2>
     </div>
 
@@ -17,17 +17,79 @@ const quotes = pool.filter((q) => q.source === 'about');
       More on <a href="https://linkedin.com/in/casey-shiray" target="_blank" rel="noopener">LinkedIn</a>.
     </p>
 
-    <div class="rec-grid">
-      {quotes.map((q) => (
-        <figure class="rec-card">
-          <span class="rec-mark" aria-hidden="true">“</span>
-          <blockquote class="rec-text">{q.quote}</blockquote>
-          <figcaption class="rec-role">{q.role}</figcaption>
-        </figure>
-      ))}
+    <div class="rec-cx" data-rec-cx role="region" aria-roledescription="carousel" aria-label="Recommendations">
+      <div class="rec-frame">
+        {quotes.map((q, i) => (
+          <figure
+            class="rec-card"
+            data-rec-slide
+            data-active={i === 0 ? '' : undefined}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${quotes.length}`}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            inert={i === 0 ? undefined : true}
+          >
+            <span class="rec-mark" aria-hidden="true">“</span>
+            <blockquote class="rec-text">{q.quote}</blockquote>
+            <figcaption class="rec-role">{q.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="rec-controls">
+        <button type="button" class="rec-arrow" data-rec-prev aria-label="Previous recommendation"><span aria-hidden="true">←</span></button>
+        <div class="rec-dots">
+          {quotes.map((_, i) => (
+            <button
+              type="button"
+              class="rec-dot"
+              data-rec-dot
+              data-active={i === 0 ? '' : undefined}
+              aria-current={i === 0 ? 'true' : undefined}
+              aria-label={`Show recommendation ${i + 1} of ${quotes.length}`}
+            ></button>
+          ))}
+        </div>
+        <p class="rec-count" data-rec-count aria-live="polite" aria-atomic="true">1 of {quotes.length}</p>
+        <button type="button" class="rec-arrow" data-rec-next aria-label="Next recommendation"><span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  // Quote carousel. No autoplay. Hidden slides are inert and aria-hidden, so they
+  // leave the tab order and the accessibility tree. Arrow keys work while focus is
+  // inside the carousel.
+  document.querySelectorAll<HTMLElement>('[data-rec-cx]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-rec-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rec-dot]'));
+    const count = root.querySelector<HTMLElement>('[data-rec-count]');
+    let active = 0;
+    function go(n: number) {
+      const total = slides.length;
+      active = ((n % total) + total) % total;
+      slides.forEach((s, i) => {
+        const on = i === active;
+        s.toggleAttribute('data-active', on);
+        s.toggleAttribute('inert', !on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((d, i) => {
+        d.toggleAttribute('data-active', i === active);
+        if (i === active) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (count) count.textContent = `${active + 1} of ${total}`;
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    root.querySelector('[data-rec-prev]')?.addEventListener('click', () => go(active - 1));
+    root.querySelector('[data-rec-next]')?.addEventListener('click', () => go(active + 1));
+    root.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') { go(active - 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(active + 1); e.preventDefault(); }
+    });
+  });
+</script>
 
 <style>
   .section-hdr { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
@@ -51,15 +113,31 @@ const quotes = pool.filter((q) => q.source === 'about');
     }
   }
 
-  .rec-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 56px;
-    row-gap: 64px;
+  /* All slides share one grid cell, so the frame is as tall as the longest
+     quote and the page doesn't jump between quotes. */
+  .rec-cx { max-width: 860px; }
+  .rec-frame { display: grid; padding-top: 32px; }
+  .rec-frame > .rec-card { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .rec-frame > .rec-card[data-active] { visibility: visible; opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rec-frame > .rec-card { transition: opacity 240ms var(--ease-out), visibility 240ms; }
   }
-  @media (max-width: 900px) {
-    .rec-grid { grid-template-columns: 1fr; row-gap: 56px; }
+  .rec-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin-top: 28px; }
+  .rec-arrow {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--text); background: transparent; color: var(--text);
+    font-size: 20px; line-height: 1; cursor: pointer;
   }
+  .rec-arrow:hover { background: var(--text); color: var(--bg); }
+  .rec-dots { display: flex; flex-wrap: wrap; gap: 2px; }
+  /* 24px tap target around a 10px dot. */
+  .rec-dot { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+  .rec-dot::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--text); }
+  .rec-dot[data-active]::before { background: var(--text); }
+  .rec-count { margin: 0; font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: var(--text-soft); min-width: 7ch; }
+  .rec-cx :focus-visible { outline: 3px solid var(--lime-ink); outline-offset: 3px; }
+  /* Phones: arrows and count on one row, dots on the row below. */
+  @media (max-width: 640px) { .rec-dots { order: 4; flex-basis: 100%; } }
 
   /* PullQuote-style: big display quotation mark, serif italic body, mono attribution.
      No card background or border — let the typography do the work. */

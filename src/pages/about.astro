@@ -3,7 +3,6 @@ import Base from '~/layouts/Base.astro';
 import PhilosophySection from '~/components/PhilosophySection.astro';
 import ProcessSection from '~/components/ProcessSection.astro';
 import SkillsSection from '~/components/SkillsSection.astro';
-import WorkHistory from '~/components/WorkHistory.astro';
 import Recommendations from '~/components/Recommendations.astro';
 import ContactBlock from '~/components/ContactBlock.astro';
 import ClosingQuote from '~/components/ClosingQuote.astro';
@@ -42,7 +41,11 @@ import ClosingQuote from '~/components/ClosingQuote.astro';
   <PhilosophySection />
   <ProcessSection />
   <SkillsSection />
-  <WorkHistory />
+  <section class="about-history">
+    <div class="container">
+      <p class="about-history-line">My full work history is on my <a href="/resume/">resume</a>.</p>
+    </div>
+  </section>
   <Recommendations />
   <ClosingQuote page="about" exclude={['about']} accent="plum" />
   <ContactBlock />
@@ -50,6 +53,10 @@ import ClosingQuote from '~/components/ClosingQuote.astro';
 
 <style>
   .about-hero { padding: 80px 0 64px; }
+  .about-history { padding: 8px 0 24px; }
+  .about-history-line { max-width: 780px; font-size: 18px; line-height: 1.7; color: var(--text); }
+  .about-history-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--vermillion); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .about-history-line a:hover { color: var(--vermillion-ink); }
   .about-h1 {
     font-size: clamp(48px, 7vw, 88px);
     line-height: 0.95;
