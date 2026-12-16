@@ -60,7 +60,9 @@ function isActive(href: string): boolean {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    /* 95% keeps the small eyebrow text at 4.5:1 or better over any content scrolling
+       under the nav: worst case 5.03:1 on white in dark mode, 4.62:1 on black in light. */
+    background: color-mix(in oklab, var(--bg) 95%, transparent);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--divider);
   }
