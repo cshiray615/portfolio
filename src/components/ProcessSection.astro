@@ -7,7 +7,7 @@ const titles = Object.fromEntries((await getPublishedCaseStudies()).map((c) => [
 const steps = [
   { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion', ex: 'safety-training-request-cause-analysis' },
   { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime', ex: 'late-projects-gap-analysis-to-lesson-plan' },
-  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause: training, a job aid, a process change, performance support, an incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else. When the fix is training, match each design choice to a learning principle, like cognitive load or signaling.', accent: 'plum', ex: 'finding-non-training-solutions' },
+  { num: '03', h: 'Fix it.',     body: 'Match the fix to the cause: training, a job aid, a process change, performance support, or a blend. When it\'s training, each design choice follows a learning principle, like cognitive load.', accent: 'plum', ex: 'finding-non-training-solutions' },
   { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice to stakeholders, to leadership, and to whoever maintains it next.', accent: 'vermillion', ex: 'designs-that-matter-devlearn-2025' },
 ] as const;
 ---
