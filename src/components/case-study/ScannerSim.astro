@@ -11,7 +11,7 @@
   <div class="ssim-head">
     <p class="ssim-label">Try it</p>
     <h3 class="ssim-title" id="ssim-title">Report a problem from the scanner</h3>
-    <p class="ssim-lead">A short recreation of how the course taught the scanner keys. Click or tab into the scanner, then use your keyboard or tap the keys. Your keyboard's Shift key works as the orange key.</p>
+    <p class="ssim-lead">A short recreation of how the course taught the scanner keys. Click or tab into the scanner, then use your keyboard or tap the keys. Your keyboard's Shift key works as the orange key. The help fades with each try, from full help on the first to none on the fourth.</p>
     <div class="ssim-pills"><span class="ssim-pill">Recreation · screen content is made up</span></div>
   </div>
 
@@ -60,6 +60,7 @@ const $ = (s) => root.querySelector(s);
 const device = $('#ssim-device'), screen = $('#ssim-screen'), taskEl = $('#ssim-task'), fb = $('#ssim-fb'), go = $('#ssim-go'), steps = $('#ssim-steps'), kb = $('#ssim-kb');
 const orangeBtn = root.querySelector('[data-k="orange"]');
 const HELP = ['Full help', 'Some help', 'Less help', 'No help'];
+const TRIES = ['First try', 'Second try', 'Third try', 'Fourth try'];
 
 // Each task lists the keys in order. "screen" says what the scanner shows after each key.
 const T = [
@@ -101,7 +102,7 @@ function stepper() {
   steps.innerHTML = T.map((x, n) => {
     const cls = n < t || phase === 'end' ? 'ok' : n === t ? 'cur' : '';
     const st = n < t || phase === 'end' ? 'done' : n === t ? 'current' : 'to do';
-    return `<li class="${cls}"><span aria-hidden="true">${n + 1}</span><span class="ssim-vh">Task ${n + 1}, ${HELP[n]}, ${st}</span><em aria-hidden="true">${HELP[n]}</em></li>`;
+    return `<li class="${cls}"><span class="ssim-vh">${TRIES[n]}, ${HELP[n].toLowerCase()}, ${st}</span><span class="ssim-try" aria-hidden="true"><b>${cls === 'ok' ? '✓ ' : ''}${TRIES[n]}</b><small>${HELP[n]}</small></span></li>`;
   }).join('');
 }
 function view() {
@@ -131,7 +132,7 @@ function task() {
   const x = T[t];
   const list = x.help.length > 1 ? `<ol class="ssim-help">${x.help.map((h, n) => `<li data-n="${n}">${h}</li>`).join('')}</ol>` : x.help.length ? `<p class="ssim-help1">${x.help[0]}</p>` : '';
   const pic = x.pic ? PICS[x.pic] : '';
-  taskEl.innerHTML = `<p class="ssim-tag">Task ${t + 1} of ${T.length} · ${HELP[t]}</p><div class="ssim-th"><h4 tabindex="-1">${x.goal}</h4>${pic}</div>${list}`;
+  taskEl.innerHTML = `<p class="ssim-tag">${TRIES[t]} · ${HELP[t]}</p><div class="ssim-th"><h4 tabindex="-1">${x.goal}</h4>${pic}</div>${list}`;
   fb.textContent = '';
   go.innerHTML = t === 0 ? '' : `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-hint">Show me the keys</button>`;
   const h = $('#ssim-hint'); if (h) h.onclick = showHint;
@@ -196,8 +197,8 @@ function next() {
 }
 function finish() {
   phase = 'end'; stepper(); view();
-  const rows = T.map((x, n) => { const s = stats[n] || {}; return `<li><b>Task ${n + 1}</b> · ${HELP[n]}: ${s.wrong ? `${s.wrong} wrong key${s.wrong > 1 ? 's' : ''}` : 'no wrong keys'}${s.hint ? ', used the key list' : ''}</li>`; }).join('');
-  taskEl.innerHTML = `<p class="ssim-tag">All 4 tasks done</p><h4 tabindex="-1">The help faded and you still got there</h4><ul class="ssim-sum">${rows}</ul>`;
+  const rows = T.map((x, n) => { const s = stats[n] || {}; return `<li><b>${TRIES[n]}</b> · ${HELP[n]}: ${s.wrong ? `${s.wrong} wrong key${s.wrong > 1 ? 's' : ''}` : 'no wrong keys'}${s.hint ? ', used the key list' : ''}</li>`; }).join('');
+  taskEl.innerHTML = `<p class="ssim-tag">All 4 tries done</p><h4 tabindex="-1">The help faded and you still got there</h4><ul class="ssim-sum">${rows}</ul>`;
   fb.textContent = '';
   go.innerHTML = `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-again">Start over</button>`;
   $('#ssim-again').onclick = () => { t = 0; stats = []; task(); device.focus({ preventScroll: true }); };
@@ -245,16 +246,16 @@ task();
 /* Light panel on the page surface, so the dark scanner stands out. */
 .ssim-box { position: relative; background: var(--surf); color: var(--text); border: 1.5px solid var(--divider); border-radius: 18px; padding: 22px 24px 24px; font-family: var(--font-mono); height: 560px; display: flex; flex-direction: column; }
 @media (max-width: 860px) { .ssim-box { height: 1060px; } }
-@media (max-width: 400px) { .ssim-box { height: 1220px; padding: 18px 12px 16px; } }
+@media (max-width: 400px) { .ssim-box { height: 1240px; padding: 18px 12px 16px; } }
 .ssim-box :focus-visible { outline: 3px solid var(--lime-ink); outline-offset: 3px; }
 .ssim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
 .ssim-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.ssim-steps li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; color: var(--text-soft); font-size: 12px; }
-.ssim-steps li > span[aria-hidden] { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-weight: 700; background: var(--tertiary-soft); color: var(--text); }
-.ssim .ssim-steps li em { font-style: normal; font-family: var(--font-mono); }
+.ssim-steps li { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; color: var(--text-soft); font-size: 12px; }
+.ssim-try { display: flex; flex-direction: column; line-height: 1.25; }
+.ssim-try b { font-weight: 700; color: var(--text); }
+.ssim-try small { font-size: 11px; color: var(--text-soft); }
 .ssim-steps li.cur { border-color: var(--lime-ink); color: var(--text); }
 .ssim-steps li.ok { border-color: var(--lime-ink); }
-.ssim-steps li.ok > span[aria-hidden] { background: var(--lime); color: #000; }
 .ssim-kb { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--text-soft); }
 .ssim--live .ssim-kb { color: var(--lime-ink); font-weight: 700; }
 .ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }

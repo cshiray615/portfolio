@@ -30,7 +30,7 @@ coverCaption: "Illustration with made-up screen content. The task and module cou
 
 <ProblemBlock>
 
-Some warehouse associates pick orders from a forklift-style truck that lifts them up to the bin, and they learn the job from an in-app course on their workstation. That course, the 2024 version I replaced, hadn't been updated in 2 years and carried floor-picking content, like step stools and conveyor safety, that forklift pickers don't use.
+Some warehouse associates pick orders from a forklift-style truck that lifts them up to the bin, and they learn the job from an in-app course on their workstation. That course, the 2024 version I replaced, hadn't been updated in 2 years.
 
 </ProblemBlock>
 
@@ -42,65 +42,32 @@ A six-module course that runs on the workstation, built from a task analysis of 
 
 </Callout>
 
-I started with a task analysis that broke the job into 34 tasks, 71 subtasks, and 94 steps across five sections. Exceptions, the problems a picker has to stop and report, like a damaged item or a label that won't scan, were the largest section.
+I started with a task analysis that broke the job into 34 tasks, 71 subtasks, and 94 steps across five sections. Exceptions, the problems a picker has to stop and report, like a damaged item or a label that won't scan, were the largest section. Most of them get reported through the same scanner menu, so the course needed a lot of practice on it.
 
-<BarChart
-  title="Tasks in the analysis, by section"
-  accent="lime"
-  data={[
-    { label: "Safety", value: 2, accent: "muted" },
-    { label: "Equipment", value: 3, accent: "muted" },
-    { label: "Pick process", value: 9, accent: "muted" },
-    { label: "Exceptions", value: 13, accent: "lime" },
-    { label: "Quality", value: 7, accent: "muted" },
-  ]}
-  caption="Most exceptions are reported through the same scanner menu, so the course needed a lot of practice on it."
-/>
-
-<DataCard
-  eyebrow="Lesson plan"
-  title="94 planned activities, chosen by the kind of step they teach"
-  accent="lime"
->
-  <BarChart
-    accent="lime"
-    labelWidth={150}
-    data={[
-      { label: "Reading", value: 28 },
-      { label: "Simulation", value: 28 },
-      { label: "Graphics", value: 15 },
-      { label: "Practical exercise", value: 10 },
-      { label: "Animation", value: 7 },
-      { label: "Scenario", value: 5 },
-      { label: "Quiz", value: 1 },
-    ]}
-  />
-</DataCard>
-
-I turned the steps into a lesson plan with 6 modules and 32 objectives, and the type of step decided the activity. Safety rules became scenarios, because associates have to judge when a rule applies. Things to recognize, like damage, got labeled graphics, and physical moves, like raising the truck to bin height, became practice on the floor. Scanner menu steps became simulations where the associate presses the real key, like P to open the problem menu. The early simulations named each key and pointed to it, and the last ones gave only the problem to report. Below is a short recreation with a made-up screen.
+I turned the steps into a 6-module lesson plan, and the type of step decided the activity. Safety rules became scenarios, because associates have to judge when a rule applies. Things to recognize, like damage, got labeled graphics, and physical moves, like raising the truck to bin height, became practice on the floor. Scanner menu steps became simulations where the associate presses the real key, like P to open the problem menu. The early simulations named each key and pointed to it, and the last ones gave only the problem to report. Below is a short recreation with a made-up screen.
 
 <ScannerSim />
 
-<WorkSample label="Generic version · Lesson plan" title="From one skill to lesson steps: picking an item" accent="lime" wide caption="Reworded from my lesson plan and task analysis without internal names. The objectives are worded as in my lesson plan, and I retagged three Kolb stages to match the activity.">
+<WorkSample label="Generic version · Lesson plan" title="From one skill to lesson steps: picking an item" accent="lime" wide caption="Reworded from my lesson plan and task analysis without internal names. I retagged three Kolb stages to match the activity.">
   <table>
-    <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Kolb stage</th><th scope="col">Learning objective</th></tr></thead>
+    <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Kolb stage</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Go to the bin</th><td data-k="What happens">Practice on the floor: drive to the bin with the scanner in its holder</td><td data-k="Kolb stage">Active experimentation</td><td data-k="Learning objective">Locate the bin shown on the scanner.</td></tr>
-      <tr><th scope="row">2. Raise to the bin and scan it</th><td data-k="What happens">Practical exercise: raise the truck to bin height. Then practice on the floor: scan the bin label</td><td data-k="Kolb stage">Concrete experience, then active experimentation</td><td data-k="Learning objective">Scan a bin shown on the scanner.</td></tr>
-      <tr><th scope="row">3. Check the item and scan it</th><td data-k="What happens">Look at examples of damaged items and watch a six-sided check. Then a labeled graphic: which barcode on the item to scan first</td><td data-k="Kolb stage">Reflective observation, then abstract conceptualization</td><td data-k="Learning objective">Scan an item shown on the scanner.</td></tr>
-      <tr><th scope="row">4. Confirm the quantity</th><td data-k="What happens">Read a sample scanner screen and find how many to pick</td><td data-k="Kolb stage">Abstract conceptualization</td><td data-k="Learning objective">Process quantity picks.</td></tr>
-      <tr><th scope="row">5. Place it in the cage</th><td data-k="What happens">Read how to place items in the cage</td><td data-k="Kolb stage">Abstract conceptualization</td><td data-k="Learning objective">Stack items in the container safely.</td></tr>
+      <tr><th scope="row">1. Go to the bin</th><td data-k="What happens">Practice on the floor: drive to the bin with the scanner in its holder</td><td data-k="Kolb stage">Active experimentation</td></tr>
+      <tr><th scope="row">2. Raise to the bin and scan it</th><td data-k="What happens">Practical exercise: raise the truck to bin height. Then practice on the floor: scan the bin label</td><td data-k="Kolb stage">Concrete experience, then active experimentation</td></tr>
+      <tr><th scope="row">3. Check the item and scan it</th><td data-k="What happens">Look at examples of damaged items and watch a six-sided check. Then a labeled graphic: which barcode on the item to scan first</td><td data-k="Kolb stage">Reflective observation, then abstract conceptualization</td></tr>
+      <tr><th scope="row">4. Confirm the quantity</th><td data-k="What happens">Read a sample scanner screen and find how many to pick</td><td data-k="Kolb stage">Abstract conceptualization</td></tr>
+      <tr><th scope="row">5. Place it in the cage</th><td data-k="What happens">Read how to place items in the cage</td><td data-k="Kolb stage">Abstract conceptualization</td></tr>
     </tbody>
   </table>
 </WorkSample>
 
-I cut the floor-picking content and added topics the old course never taught, like opening master packs (boxes that hold several of the same item), reporting items too heavy to lift alone, and staying out of closed aisles. I also changed how much associates practice and how much they read:
+I added topics the old course never taught, like opening master packs (boxes that hold several of the same item), reporting items too heavy to lift alone, and staying out of closed aisles. I also changed how much associates practice and how much they read:
 
 - I moved hands-on practice out of an optional help menu and into the main course, so learners now complete 65 scanner steps and answer choices during training, up from 37.
 - I cut the word count of rewritten slides by a third, from 33 words per slide to 22.
 - I replaced 36 one-line help-menu screens with 8 required drills for reporting problems, and added 7 coaching screens for scanning mistakes.
 
-My team's lesson plan template had a column for Kolb's experiential learning cycle, and I tagged 77 of its 82 activities with a stage: having an experience, reflecting on it, turning it into a general idea, or trying it out.
+I'd studied Kolb's experiential learning cycle in my coursework, so I used it to balance the lesson plan. I tagged 77 of its 82 activities with a stage: having an experience, reflecting on it, turning it into a general idea, or trying it out.
 
 <DataCard
   eyebrow="Kolb stages"
