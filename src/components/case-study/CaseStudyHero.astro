@@ -36,8 +36,11 @@ const quote = data.coverQuote;
 const results = data.results ?? [];
 // One long value shrinks the whole row, so the numbers stay the same size.
 const longStats = results.some((r) => r.value.length > 7);
-// Named methods and frameworks for the "Methods" row. Optional in the schema.
+// Named methods and frameworks, then tools, for the "Methods and tools" row.
+// Both are optional in the schema. Tools that repeat a method are dropped.
 const methods = data.methods ?? [];
+const methodKeys = new Set(methods.map((m) => m.toLowerCase()));
+const tools = (data.tools ?? []).filter((t) => !methodKeys.has(t.toLowerCase()));
 
 
 
@@ -82,8 +85,14 @@ function isHighlight(part: string, word?: string): boolean {
       )}
       <dl class="cs-sum-lines">
         <div class="cs-sum-line cs-sum-line--role"><dt>My role</dt><dd>{data.role}</dd></div>
-        {methods.length > 0 && (
-          <div class="cs-sum-line cs-sum-line--methods"><dt>Methods</dt><dd>{methods.join(', ')}</dd></div>
+        {(methods.length > 0 || tools.length > 0) && (
+          <div class="cs-sum-line cs-sum-line--methods">
+            <dt>Methods and tools</dt>
+            <dd>
+              {methods.length > 0 && <span class="cs-mt"><span class="cs-mt-k">Methods:</span> {methods.join(', ')}</span>}
+              {tools.length > 0 && <span class="cs-mt"><span class="cs-mt-k">Tools:</span> {tools.join(', ')}</span>}
+            </dd>
+          </div>
         )}
         <div class="cs-sum-line"><dt>Problem</dt><dd>{data.summary.problem}</dd></div>
         <div class="cs-sum-line"><dt>What I did</dt><dd>{data.summary.solution}</dd></div>
@@ -229,6 +238,10 @@ function isHighlight(part: string, word?: string): boolean {
   .cs-sum-line dd { margin: 0; }
   .cs-sum-line--role dt { color: var(--lime-ink); }
   .cs-sum-line--role dd { font-weight: 600; }
+  /* Methods and tools each get their own line and a text sub-label, so they read apart without color. */
+  .cs-mt { display: block; }
+  .cs-mt + .cs-mt { margin-top: 4px; }
+  .cs-mt-k { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 4px; }
   .cs-sum-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }
   @media (max-width: 640px) {
     .cs-sum-stats { grid-template-columns: 1fr; gap: 18px; }
