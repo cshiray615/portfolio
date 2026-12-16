@@ -18,7 +18,7 @@ const { label, title, caption, accent = 'plum', wide = false } = Astro.props;
   <div class="ws-sheet">
     <div class="ws-top">{label}</div>
     <div class="ws-body">
-      <h4 class="ws-title">{title}</h4>
+      <h3 class="ws-title">{title}</h3>
       <slot />
     </div>
   </div>
@@ -61,7 +61,7 @@ const { label, title, caption, accent = 'plum', wide = false } = Astro.props;
     margin-bottom: 10px;
   }
   .ws-body p { margin: 0 0 12px; }
-  .ws-body h5 {
+  .ws-body h4, .ws-body h5 {
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;

@@ -22,12 +22,12 @@ const cols = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 <div class="sc">
   <div class="sc-cal" role="table" aria-label="A two-week sprint, with each event shown on the days it happens">
     <div class="sc-row sc-row--weeks" role="row">
-      <span class="sc-lane" role="columnheader"></span>
+      <span class="sc-lane" role="columnheader"><span class="sr-only">Event</span></span>
       <span class="sc-week" role="columnheader">Week 1</span>
       <span class="sc-week" role="columnheader">Week 2</span>
     </div>
     <div class="sc-row sc-row--days" role="row">
-      <span class="sc-lane" role="columnheader"></span>
+      <span class="sc-lane" role="columnheader"><span class="sr-only">Event</span></span>
       {cols.map((c) => <span class={`sc-day${c === 5 ? ' sc-split' : ''}`} role="columnheader">{days[c % 5]}</span>)}
     </div>
     {lanes.map((l) => (

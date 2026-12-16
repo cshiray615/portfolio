@@ -91,10 +91,10 @@ import ClosingQuote from '~/components/ClosingQuote.astro';
       {education.map((e) => (
         <div class="resume-entry">
           <div class="resume-entry-line">
-            <strong class="resume-entry-title">{e.school}</strong>
+            <strong class="resume-entry-title">{e.degree}</strong>
             <span class="resume-entry-meta">{e.location} · {e.period}</span>
           </div>
-          <div class="resume-entry-sub">{e.degree}</div>
+          <div class="resume-entry-sub">{e.school}</div>
         </div>
       ))}
     </section>

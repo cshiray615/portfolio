@@ -14,7 +14,7 @@ const categories = ['AI', 'Course development', 'Job aids', 'Research and evalua
   <div class="container">
     <div class="section-hdr">
       <span class="section-num">·</span>
-      <h2>All <span class="hl hl--vermillion tilt-l">work samples</span>.</h2>
+      <h1 class="work-index-title">All <span class="hl hl--vermillion tilt-l">work samples</span>.</h1>
     </div>
     <p class="section-lead">
       Every project that earned a write-up. Problem, solution, outcome. Click any card for the full story.
@@ -51,7 +51,7 @@ const categories = ['AI', 'Course development', 'Job aids', 'Research and evalua
     </div>
 
     <div class="work-list" data-work-list>
-      {all.map((cs) => <WorkCard caseStudy={cs} />)}
+      {all.map((cs) => <WorkCard caseStudy={cs} headingLevel="h2" />)}
     </div>
 
     <p class="work-empty" data-work-empty hidden>
@@ -73,6 +73,8 @@ const categories = ['AI', 'Course development', 'Job aids', 'Research and evalua
   .section-hdr {
     display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px;
   }
+  /* The page's h1, sized like the other section h2s so the look doesn't change. */
+  .work-index-title { font-size: clamp(36px, 4.5vw, 56px); font-weight: 800; line-height: 1; }
   .section-lead {
     max-width: 780px;
     font-size: 18px;

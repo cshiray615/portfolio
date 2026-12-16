@@ -5,9 +5,12 @@ import type { CollectionEntry } from 'astro:content';
 // pill row, one line on what it is, and a link. Sized to sit three across.
 export interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
+  /** 'h2' on /work/, where the page title is the h1. Default 'h3' sits under a section h2. */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { caseStudy } = Astro.props;
+const { caseStudy, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
 const { data, id } = caseStudy;
 const href = `/work/${id}`;
 
@@ -29,7 +32,6 @@ const searchText = [
   ...(data.results ?? []).map((r) => `${r.value} ${r.label}`),
 ].join(' ').toLowerCase();
 const thumb = data.thumb ?? data.cover;
-const thumbAlt = data.thumbAlt ?? `${data.title.replace(/\.$/, '')} preview`;
 const blurb = data.cardSummary ?? data.tagline ?? stripHtml(data.summary.problem);
 ---
 
@@ -40,15 +42,16 @@ const blurb = data.cardSummary ?? data.tagline ?? stripHtml(data.summary.problem
   data-search={searchText}
   data-category={data.category}
 >
+  {/* alt="": the card title already names the link, so the image text would only make the link name longer. */}
   {thumb && (
     <div class={`work-thumb work-thumb--${data.thumbFit}`}>
-      <img src={thumb} alt={thumbAlt} loading="lazy" decoding="async" />
+      <img src={thumb} alt="" loading="lazy" decoding="async" />
     </div>
   )}
 
   <div class="work-body">
     <div class="work-kind">{kind}</div>
-    <h3 class="work-title">{data.title.replace(/\.$/, '')}</h3>
+    <Heading class="work-title">{data.title.replace(/\.$/, '')}</Heading>
     <div class="work-pills">
       <span class="work-pill work-pill--year">{data.year}</span>
       {tags.map((t) => <span class="work-pill">{t}</span>)}
