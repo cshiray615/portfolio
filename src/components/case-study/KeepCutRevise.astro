@@ -11,7 +11,7 @@
   <div class="kcr-intro">
     <h2 class="kcr-label">Try it</h2>
     <h3 class="kcr-title" id="kcr-title">Keep, cut, or revise</h3>
-    <p class="kcr-lead">This is a simplified rebuild of one pass of an activity from an eLearning course I built. In the course, learners judge the same cluttered screen three times: a gut call, then a defense of what each call costs, then the principle behind it. The course never marks a call right or wrong. To keep this version to about 2 minutes, it marks each call and names a Mayer principle right away, which the course saves for the last pass.</p>
+    <p class="kcr-lead">This is a simplified rebuild of one pass of an activity from an eLearning course I built. In the course, learners judge the same cluttered screen three times: first on instinct, then by defending what each choice costs, then by naming the principle behind it. The course never marks a choice right or wrong. To keep this version to about 2 minutes, it marks each answer and names a Mayer principle right away, which the course saves for the last pass.</p>
     <div class="made-row"><span class="pill--made">Made-up topic</span><span class="pill--made pill--rec">Recreation, not the real course</span></div>
   </div>
 <div class="dm" role="region" aria-label="Course activity recreation">
@@ -146,7 +146,7 @@ new ResizeObserver(() => fit.style.setProperty('--s', fit.clientWidth / 1920)).o
 function progress() {
   pp.innerHTML = E.map((e, n) => {
     const c = calls[n], cls = c ? (c === e.best ? 'ok' : 'no') : n === i ? 'cur' : '';
-    const st = c ? (c === e.best ? 'right call' : 'not quite') : n === i ? 'current' : 'to do';
+    const st = c ? (c === e.best ? 'right choice' : 'not quite') : n === i ? 'current' : 'to do';
     return `<li class="${cls}"><span aria-hidden="true">${n + 1}</span><span class="vh">Part ${n + 1}, ${st}</span></li>`;
   }).join('');
 }
@@ -172,7 +172,7 @@ function ask(n) {
   const e = E[n];
   card.innerHTML = `<div class="tag">Part ${n + 1} of ${E.length}</div><h3 tabindex="-1">${esc(e.name)}</h3>
     <p class="desc">${esc(e.desc)}</p>
-    <div class="choices" role="group" aria-label="Your call">
+    <div class="choices" role="group" aria-label="Your choice">
       <button class="ch k" type="button" data-c="keep"><b>Keep</b><small>Leave it as it is</small></button>
       <button class="ch c" type="button" data-c="cut"><b>Cut</b><small>Take it off the slide</small></button>
       <button class="ch r" type="button" data-c="revise"><b>Revise</b><small>Keep it, but change it</small></button>
@@ -189,8 +189,8 @@ function answer(c) {
   if (e.move) extra = `<div class="fix-box"><div class="t">Where it goes</div>${esc(e.move)}</div>`;
   const last = i === E.length - 1;
   card.innerHTML = `<div class="tag">Part ${i + 1} of ${E.length} · ${esc(e.name)}</div>
-    <h3 tabindex="-1"><span class="res ${ok ? 'ok' : 'no'}">${ok ? '✓ Right call' : '✕ Not quite'}</span></h3>
-    <p class="calls">You chose <b>${LABEL[c]}</b>.${ok ? '' : ` The best call is <b>${LABEL[e.best]}</b>.`}</p>
+    <h3 tabindex="-1"><span class="res ${ok ? 'ok' : 'no'}">${ok ? '✓ Right choice' : '✕ Not quite'}</span></h3>
+    <p class="calls">You chose <b>${LABEL[c]}</b>.${ok ? '' : ` The best choice is <b>${LABEL[e.best]}</b>.`}</p>
     <p>${esc(e.fb[c])}</p>
     <div class="pr-box"><div class="t">Mayer's ${esc(pn.toLowerCase())} principle</div>${esc(pd)}</div>${extra}
     <div class="go"><button class="btn-l" type="button" id="kcr-nextBtn">${last ? 'See your clean slide' : `Next: part ${i + 2}`}</button></div>`;
@@ -200,9 +200,9 @@ function answer(c) {
 function finish() {
   phase = 'end'; i = E.length; progress(); focusPart();
   const right = E.filter((e, n) => calls[n] === e.best).length;
-  card.innerHTML = `<div class="tag">Your score</div><h3 tabindex="-1" class="vh">You made ${right} of ${E.length} right calls</h3>
-    <div class="score" aria-hidden="true"><span>${right}</span> of ${E.length}</div><p>right calls. The clean slide is built from the right call for every part.</p>
-    <ol class="sumlist">${E.map((e, n) => { const ok = calls[n] === e.best; return `<li><span class="m ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✕'}</span><span><b>${esc(e.name)}:</b> ${LABEL[e.best]}${ok ? '' : `. You chose ${LABEL[calls[n]]}`}<span class="vh">${ok ? ', right call' : ', not quite'}</span><span class="p">${esc(P[e.p][0])}</span></span></li>`; }).join('')}</ol>
+  card.innerHTML = `<div class="tag">Your score</div><h3 tabindex="-1" class="vh">You made ${right} of ${E.length} right choices</h3>
+    <div class="score" aria-hidden="true"><span>${right}</span> of ${E.length}</div><p>right choices. The clean slide is built from the right choice for every part.</p>
+    <ol class="sumlist">${E.map((e, n) => { const ok = calls[n] === e.best; return `<li><span class="m ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✕'}</span><span><b>${esc(e.name)}:</b> ${LABEL[e.best]}${ok ? '' : `. You chose ${LABEL[calls[n]]}`}<span class="vh">${ok ? ', right choice' : ', not quite'}</span><span class="p">${esc(P[e.p][0])}</span></span></li>`; }).join('')}</ol>
     <div class="go"><button class="btn-l" type="button" id="kcr-swapBtn" data-state="clean">Show the cluttered slide</button><button class="btn-o" type="button" id="kcr-againBtn">Start over</button></div>`;
   showClean();
   $('#kcr-swapBtn').onclick = () => {
@@ -216,7 +216,7 @@ function finish() {
 function showClean() {
   mess.hidden = true; clean.hidden = false;
   clean.classList.remove('anim-play'); void clean.offsetWidth; if (!RM) clean.classList.add('anim-play');
-  cap.textContent = 'The clean slide, built from the right calls.';
+  cap.textContent = 'The clean slide, built from the right choices.';
 }
 // K, C, and R answer only while focus is inside the activity card, never page-wide (WCAG 2.1.4).
 card.addEventListener('keydown', (ev) => {
