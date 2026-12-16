@@ -1,8 +1,10 @@
 ---
 // Clickable recreation of the Keep, cut, or revise activity from a multimedia
-// design course Casey built. The houseplant topic, the slide, and all feedback
-// are made up. All CSS is scoped under .kcr and all ids start with kcr- so
-// nothing leaks into the rest of the site.
+// design course Casey built. It rebuilds the course's second pass: judge each
+// part of one cluttered slide in any order, pick the defense that holds up
+// best, then get feedback only after every part is judged. Nothing is scored.
+// The houseplant topic, the slide, the defenses, and the feedback are made up.
+// All CSS is scoped under .kcr and all ids start with kcr- so nothing leaks.
 ---
 
 <section class="cs-block kcr-section" aria-labelledby="kcr-title">
@@ -11,229 +13,381 @@
   <div class="kcr-intro">
     <h2 class="kcr-label">Try it</h2>
     <h3 class="kcr-title" id="kcr-title">Keep, cut, or revise</h3>
-    <p class="kcr-lead">This is a simplified rebuild of one pass of an activity from an eLearning course I built. In the course, learners judge the same cluttered screen three times: first on instinct, then by defending what each choice costs, then by naming the principle behind it. The course never marks a choice right or wrong. To keep this version to about 2 minutes, it marks each answer and names a Mayer principle right away, which the course saves for the last pass.</p>
+    <p class="kcr-lead">In the course, learners judge one cluttered screen in three passes: first on instinct, then by defending what each choice costs the learner, then by naming the principle behind it. This is a simplified rebuild of the second pass, with a made-up slide. There's no right or wrong and no score, and feedback waits until you've judged every part.</p>
     <div class="made-row"><span class="pill--made">Made-up topic</span><span class="pill--made pill--rec">Recreation, not the real course</span></div>
   </div>
-<div class="dm" role="region" aria-label="Course activity recreation">
-  <div class="bar bar-lime"></div>
-  <div class="dm-top">
-    <ol class="pp" id="kcr-pp" aria-label="Progress"></ol>
-  </div>
-  <div class="dm-grid">
-    <div class="dm-left">
-      <div class="fit" id="kcr-fit">
-        <div class="sl mess" id="kcr-mess" role="img" aria-label="A cluttered slide about watering a houseplant. It has seven numbered parts, described one at a time in the activity card.">
-          <div class="el e-title" data-e="title"><span class="num">1</span><span class="t1">Watering</span> <span class="t2">your</span> <span class="t3">plants</span> <span class="t4">!!!</span></div>
-          <div class="el e-diag" data-e="diag"><span class="num">2</span>
-            <svg viewBox="0 0 220 220" aria-hidden="true">
-              <g fill="#3E8E41"><ellipse cx="110" cy="58" rx="18" ry="40"/><ellipse cx="78" cy="78" rx="14" ry="34" transform="rotate(-35 78 78)"/><ellipse cx="142" cy="78" rx="14" ry="34" transform="rotate(35 142 78)"/></g>
-              <rect x="106" y="80" width="8" height="40" fill="#2F6B32"/>
-              <path d="M52 118 h116 l-14 74 h-88 z" fill="#C8643B" stroke="#1D1D1F" stroke-width="3"/>
-              <rect x="56" y="116" width="108" height="10" fill="#5A3A22"/>
-              <rect x="104" y="186" width="12" height="6" fill="#1D1D1F"/>
-              <path d="M40 198 h140 l-8 12 h-124 z" fill="#E7D3B5" stroke="#1D1D1F" stroke-width="3"/>
-              <g font-family="Arial" font-weight="700" font-size="15" fill="#fff"><circle cx="34" cy="120" r="11" fill="#1D1D1F"/><text x="29" y="125">A</text><circle cx="132" cy="176" r="11" fill="#1D1D1F"/><text x="127" y="181">B</text><circle cx="196" cy="205" r="11" fill="#1D1D1F"/><text x="191" y="210">C</text></g>
-            </svg>
-          </div>
-          <div class="el e-art" data-e="art"><span class="num">5</span>
-            <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#FF9F00" stroke-width="6" stroke-linecap="round"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22 88 32M22 98l10-10"/></g><circle cx="60" cy="60" r="30" fill="#FFD400" stroke="#1D1D1F" stroke-width="3"/><rect x="40" y="50" width="16" height="9" rx="3" fill="#1D1D1F"/><rect x="64" y="50" width="16" height="9" rx="3" fill="#1D1D1F"/><path d="M56 54h8" stroke="#1D1D1F" stroke-width="3"/><path d="M46 70q14 12 28 0" stroke="#1D1D1F" stroke-width="3" fill="none"/><path d="M12 100l4 8 8 2-8 3-4 8-3-8-8-3 8-2z" fill="#FF4FA0"/><path d="M104 4l3 6 6 2-6 2-3 6-2-6-6-2 6-2z" fill="#6A00FF"/></svg>
-          </div>
-          <div class="el e-text" data-e="text"><span class="num">4</span><span class="nar">Narration reads this aloud, word for word</span>Before you water, it is <b>VERY IMPORTANT</b> to check the soil, because <u>overwatering</u> is the number one reason houseplants die, so push your finger into the soil about one inch deep and if it feels <i>dry</i> it is time to water, but if it feels damp you should wait a day or two. Pour slowly until water comes out of the <b>drainage hole</b>, let it drain into the <u>saucer</u>, and <b>empty the saucer</b> after ten minutes so the roots don't sit in water.</div>
-          <div class="el e-key" data-e="key"><span class="num">3</span><b>Key</b>A = soil, check the top inch<br>B = drainage hole<br>C = saucer, empty it</div>
-          <div class="el e-fact" data-e="fact"><span class="num">6</span>FUN FACT! A jade plant can outlive its owner!!</div>
-          <div class="el e-more" data-e="more"><span class="num">7</span><b>ALSO:</b> How to repot, and when to feed your plant. Repot every 1 to 2 years in spring. Feed monthly in summer.</div>
-        </div>
 
-        <div class="sl lt clean" id="kcr-clean" hidden role="img" aria-label="The clean slide. Title: Water when the top inch is dry. A drawing of the plant with labels next to the soil, the drainage hole, and the saucer. Three short steps. A tag says repotting comes next.">
-          <div class="bar bar-lime"></div>
-          <div class="c-wrap">
-            <div class="eyebrow" data-a="fi" style="--d:0">Plant care · Watering</div>
-            <div class="heading" data-a="" style="--d:1">Water when the <span class="c-hl">top inch is dry</span></div>
-            <div class="c-row">
-              <div class="c-diag" data-a="sc" style="--d:3">
-                <svg viewBox="0 0 340 240" aria-hidden="true">
-                  <g fill="#4A7317"><ellipse cx="80" cy="52" rx="16" ry="36"/><ellipse cx="52" cy="70" rx="12" ry="30" transform="rotate(-35 52 70)"/><ellipse cx="108" cy="70" rx="12" ry="30" transform="rotate(35 108 70)"/></g>
-                  <rect x="76" y="72" width="8" height="36" fill="#3A5C12"/>
-                  <path d="M30 108 h100 l-12 66 h-76 z" fill="#B8401F"/>
-                  <rect x="34" y="106" width="92" height="9" fill="#5A3A22"/>
-                  <rect x="74" y="170" width="12" height="5" fill="#1C0E2E"/>
-                  <path d="M18 182 h124 l-7 11 h-110 z" fill="#C8B4D0"/>
-                  <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#1C0E2E">
-                    <path d="M128 111 H166" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="108" font-weight="700">Soil</text><text x="170" y="124">Check the top inch</text>
-                    <path d="M88 172 H166" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="168" font-weight="700">Drainage hole</text><text x="170" y="184">Water until it drips</text>
-                    <path d="M138 192 L166 214" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="212" font-weight="700">Saucer</text><text x="170" y="228">Empty after 10 min</text>
-                  </g>
-                </svg>
-              </div>
-              <ol class="c-steps">
-                <li data-a="sr" style="--d:5"><span>1</span>Push a finger one inch into the soil.</li>
-                <li data-a="sr" style="--d:6"><span>2</span>Dry? Water until it drips out the bottom.</li>
-                <li data-a="sr" style="--d:7"><span>3</span>Empty the saucer after 10 minutes.</li>
-              </ol>
+<div class="kx" id="kcr-kx" role="region" aria-label="Keep, cut, or revise activity">
+  <p class="kx-hint" id="kcr-hint"><span class="kx-hint-t">Keys</span> <kbd>Tab</kbd> to the slide, then arrows move between parts · <kbd>1</kbd> to <kbd>7</kbd> pick a part · <kbd>K</kbd> <kbd>C</kbd> <kbd>R</kbd> choose · <kbd>Esc</kbd> back to the slide</p>
+  <div class="kx-grid" id="kcr-grid">
+    <div class="kx-left">
+      <div class="kx-dev">
+        <div class="kx-chrome" aria-hidden="true"><span class="kx-dots"><i></i><i></i><i></i></span><span class="kx-file">watering-lesson · preview</span></div>
+        <div class="fit" id="kcr-fit">
+          <div class="sl mess" id="kcr-mess" role="img" aria-label="A cluttered slide about watering a houseplant. It has seven numbered parts. Each part is a button in the list of slide parts that follows.">
+            <div class="el e-title" data-e="title"><span class="t1">Watering</span> <span class="t2">your</span> <span class="t3">plants</span> <span class="t4">!!!</span></div>
+            <div class="el e-diag" data-e="diag">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <g fill="#3E8E41"><ellipse cx="110" cy="58" rx="18" ry="40"/><ellipse cx="78" cy="78" rx="14" ry="34" transform="rotate(-35 78 78)"/><ellipse cx="142" cy="78" rx="14" ry="34" transform="rotate(35 142 78)"/></g>
+                <rect x="106" y="80" width="8" height="40" fill="#2F6B32"/>
+                <path d="M52 118 h116 l-14 74 h-88 z" fill="#C8643B" stroke="#1D1D1F" stroke-width="3"/>
+                <rect x="56" y="116" width="108" height="10" fill="#5A3A22"/>
+                <rect x="104" y="186" width="12" height="6" fill="#1D1D1F"/>
+                <path d="M40 198 h140 l-8 12 h-124 z" fill="#E7D3B5" stroke="#1D1D1F" stroke-width="3"/>
+                <g font-family="Arial" font-weight="700" font-size="15" fill="#fff"><circle cx="34" cy="120" r="11" fill="#1D1D1F"/><text x="29" y="125">A</text><circle cx="132" cy="176" r="11" fill="#1D1D1F"/><text x="127" y="181">B</text><circle cx="196" cy="205" r="11" fill="#1D1D1F"/><text x="191" y="210">C</text></g>
+              </svg>
             </div>
-            <div class="c-foot"><span class="c-nar" data-a="fi" style="--d:9">Narration explains each step</span><span class="c-next" data-a="pop" style="--d:10">Up next: Repotting, its own slide</span></div>
+            <div class="el e-art" data-e="art">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#FF9F00" stroke-width="6" stroke-linecap="round"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22 88 32M22 98l10-10"/></g><circle cx="60" cy="60" r="30" fill="#FFD400" stroke="#1D1D1F" stroke-width="3"/><rect x="40" y="50" width="16" height="9" rx="3" fill="#1D1D1F"/><rect x="64" y="50" width="16" height="9" rx="3" fill="#1D1D1F"/><path d="M56 54h8" stroke="#1D1D1F" stroke-width="3"/><path d="M46 70q14 12 28 0" stroke="#1D1D1F" stroke-width="3" fill="none"/><path d="M12 100l4 8 8 2-8 3-4 8-3-8-8-3 8-2z" fill="#FF4FA0"/><path d="M104 4l3 6 6 2-6 2-3 6-2-6-6-2 6-2z" fill="#6A00FF"/></svg>
+            </div>
+            <div class="el e-text" data-e="text"><span class="nar">Narration reads this aloud, word for word</span>Before you water, it is <b>VERY IMPORTANT</b> to check the soil, because <u>overwatering</u> is the number one reason houseplants die, so push your finger into the soil about one inch deep and if it feels <i>dry</i> it is time to water, but if it feels damp you should wait a day or two. Pour slowly until water comes out of the <b>drainage hole</b>, let it drain into the <u>saucer</u>, and <b>empty the saucer</b> after ten minutes so the roots don't sit in water.</div>
+            <div class="el e-key" data-e="key"><b>Key</b>A = soil, check the top inch<br>B = drainage hole<br>C = saucer, empty it</div>
+            <div class="el e-fact" data-e="fact">FUN FACT! A jade plant can outlive its owner!!</div>
+            <div class="el e-more" data-e="more"><b>ALSO:</b> How to repot, and when to feed your plant. Repot every 1 to 2 years in spring. Feed monthly in summer.</div>
+          </div>
+          <div class="sl hits" id="kcr-hits" role="toolbar" aria-label="Slide parts" aria-orientation="horizontal"></div>
+          <div class="sl lt clean" id="kcr-clean" hidden role="img" aria-label="The clean slide. Title: Water when the top inch is dry. A drawing of the plant with labels next to the soil, the drainage hole, and the saucer. Three short steps. A tag says repotting comes next.">
+            <div class="bar bar-lime"></div>
+            <div class="c-wrap">
+              <div class="eyebrow" data-a="fi" style="--d:0">Plant care · Watering</div>
+              <div class="heading" data-a="" style="--d:1">Water when the <span class="c-hl">top inch is dry</span></div>
+              <div class="c-row">
+                <div class="c-diag" data-a="sc" style="--d:3">
+                  <svg viewBox="0 0 340 240" aria-hidden="true">
+                    <g fill="#4A7317"><ellipse cx="80" cy="52" rx="16" ry="36"/><ellipse cx="52" cy="70" rx="12" ry="30" transform="rotate(-35 52 70)"/><ellipse cx="108" cy="70" rx="12" ry="30" transform="rotate(35 108 70)"/></g>
+                    <rect x="76" y="72" width="8" height="36" fill="#3A5C12"/>
+                    <path d="M30 108 h100 l-12 66 h-76 z" fill="#B8401F"/>
+                    <rect x="34" y="106" width="92" height="9" fill="#5A3A22"/>
+                    <rect x="74" y="170" width="12" height="5" fill="#1C0E2E"/>
+                    <path d="M18 182 h124 l-7 11 h-110 z" fill="#C8B4D0"/>
+                    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#1C0E2E">
+                      <path d="M128 111 H166" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="108" font-weight="700">Soil</text><text x="170" y="124">Check the top inch</text>
+                      <path d="M88 172 H166" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="168" font-weight="700">Drainage hole</text><text x="170" y="184">Water until it drips</text>
+                      <path d="M138 192 L166 214" stroke="#1C0E2E" stroke-width="1.5"/><text x="170" y="212" font-weight="700">Saucer</text><text x="170" y="228">Empty after 10 min</text>
+                    </g>
+                  </svg>
+                </div>
+                <ol class="c-steps">
+                  <li data-a="sr" style="--d:5"><span>1</span>Push a finger one inch into the soil.</li>
+                  <li data-a="sr" style="--d:6"><span>2</span>Dry? Water until it drips out the bottom.</li>
+                  <li data-a="sr" style="--d:7"><span>3</span>Empty the saucer after 10 minutes.</li>
+                </ol>
+              </div>
+              <div class="c-foot"><span class="c-nar" data-a="fi" style="--d:9">Narration explains each step</span><span class="c-next" data-a="pop" style="--d:10">Up next: Repotting, its own slide</span></div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="dm-cap" id="kcr-cap">The slide you're fixing. The part you're deciding on is outlined.</p>
+      <p class="kx-cap" id="kcr-cap">The slide you're judging. Read it first, then name its job.</p>
+      <div class="kx-judged" aria-hidden="true"><span id="kcr-count">0 of 7 judged</span><span class="kx-meter"><span id="kcr-meter"></span></span></div>
     </div>
-    <div class="dm-right">
-      <div class="kc-card" id="kcr-card" aria-live="polite"></div>
+    <div class="kx-panel">
+      <div class="kx-band">
+        <p class="kx-eyebrow"><span class="kx-dot" aria-hidden="true"></span>Defend the cost</p>
+        <p class="kx-band-t">Keep, cut, or revise?</p>
+        <p class="kx-band-s">Choose for each part, then pick the defense that names what it costs the learner.</p>
+      </div>
+      <p class="kx-job" id="kcr-job" hidden><b>This slide's job:</b> <span id="kcr-jobText"></span></p>
+      <div class="kx-body" id="kcr-body"></div>
     </div>
   </div>
+  <div class="kx-intro" id="kcr-introCard">
+    <div class="kx-intro-card">
+      <div class="kx-pills"><span class="kx-pill"><span class="kx-dot" aria-hidden="true"></span>Keep · Cut · Revise</span><span class="kx-pill-t">Activity</span></div>
+      <h4 class="kx-intro-title" tabindex="-1">Keep, cut, <em>or revise?</em></h4>
+      <p class="kx-intro-p">This houseplant slide is supposed to teach watering, and the steps are buried under everything else. Judge each of its seven parts, then pick the reason that holds up best.</p>
+      <p class="kx-intro-s">No score. Feedback waits until you've judged every part.</p>
+      <button class="kx-btn" type="button" id="kcr-startBtn">Start activity <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <p class="vh" role="status" id="kcr-status"></p>
 </div>
-  <p class="kcr-note">Recreation in the style of a multimedia design course I built. The houseplant topic, the slide, and every line of feedback are made up for this page. The principle names and definitions are Richard Mayer's, from his work on multimedia learning.</p>
+  <p class="kcr-note">Recreation in the style of a multimedia design course I built. The houseplant topic, the slide, and every defense and feedback line are made up for this page.</p>
 </div>
 </div>
 </section>
 
 <script>
 // @ts-nocheck
-// Keep, cut, or revise. Made-up topic and feedback. No network calls.
+// Keep, cut, or revise. Made-up topic, defenses, and feedback. No network calls.
 const root = document.querySelector('.kcr');
 if (root) (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P = {
-  signaling: ['Signaling', 'People learn better when cues point out the key ideas and how they fit together.'],
-  multimedia: ['Multimedia', 'People learn better from words and pictures than from words alone.'],
-  spatial: ['Spatial contiguity', 'People learn better when words sit next to the part of the picture they describe, not far from it.'],
-  redundancy: ['Redundancy', 'People learn better from pictures and narration than from pictures, narration, and the same words printed on screen.'],
-  coherence: ['Coherence', 'People learn better when words, pictures, and sounds that don\'t support the goal are left out.'],
-  segmenting: ['Segmenting', 'People learn better when a lesson comes in small parts they move through at their own pace.'],
+const V = { keep: 'Keep', cut: 'Cut', revise: 'Revise' };
+const KEYS = { k: 'keep', c: 'cut', r: 'revise' };
+const ICON = {
+  keep: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cut: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  revise: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8a4.5 4.5 0 1 1-1.3-3.2M11.5 2v3h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
-const LABEL = { keep: 'Keep', cut: 'Cut', revise: 'Revise' };
+// Lead-ins for the review. s = strongest defense, p = plausible, t = taste or habit.
+const LEAD = {
+  s: 'That defense holds up best.',
+  p: 'That\'s true, but it isn\'t the strongest reason.',
+  t: 'That reason is about looks or habit, not what the learner needs.',
+};
+const JOB = 'A new plant owner checks the soil and waters only when the top inch is dry.';
 const E = [
-  { id: 'title', name: 'The title', desc: '"WATERING YOUR PLANTS!!!" in four colors and two fonts, with a wavy underline and a drop shadow.', best: 'revise', p: 'signaling',
-    fb: { revise: 'The topic is fine, but when every word is styled, nothing stands out.',
-          keep: 'Every word fights for attention, so the styling points to nothing.',
-          cut: 'Learners still need a title that tells them the point of the slide.' },
-    fix: 'Write one plain title that states the takeaway, "Water when the top inch is dry." Highlight only "top inch is dry."' },
-  { id: 'diag', name: 'The plant drawing', desc: 'A drawing of the plant in its pot. The soil, the drainage hole, and the saucer are marked A, B, and C.', best: 'keep', p: 'multimedia',
-    fb: { keep: 'The drawing shows the parts the steps talk about.',
-          cut: 'Without the drawing, learners have to picture the drainage hole and saucer on their own.',
-          revise: 'The drawing already does its job. Its labels are the problem, and that\'s part 3.' } },
-  { id: 'key', name: 'The parts key', desc: 'A box in the far corner that says what A, B, and C mean.', best: 'revise', p: 'spatial',
-    fb: { revise: 'The labels are useful. They\'re just in the wrong place.',
-          keep: 'Learners have to look back and forth to match A, B, and C to the drawing.',
-          cut: 'Learners still need the names of the parts. They just need them closer.' },
-    fix: 'Put each label right next to its part on the drawing, and drop the letters.' },
-  { id: 'text', name: 'The paragraph', desc: 'Eighty words of watering steps in one block. The narration reads it aloud, word for word.', best: 'revise', p: 'redundancy',
-    fb: { revise: 'The steps belong on the slide, but not as a paragraph the narrator reads aloud.',
-          keep: 'Learners try to read and listen to the same words at once, and they fall behind on both.',
-          cut: 'Cutting all of it loses the steps learners need to remember. A short version stays.' },
-    fix: 'Cut it to three short steps. Let the narration carry the detail, like how long to let the pot drain.' },
-  { id: 'art', name: 'The cartoon sun', desc: 'A sun in sunglasses with two sparkles, next to the drawing.', best: 'cut', p: 'coherence',
-    fb: { cut: 'It\'s cute, and it teaches nothing about watering.',
-          keep: 'It pulls the eye away from the steps and adds nothing to learn.',
-          revise: 'No version of it helps anyone water a plant, so there\'s nothing to fix.' } },
-  { id: 'fact', name: 'The fun fact', desc: 'A pink burst that says "FUN FACT! A jade plant can outlive its owner!!"', best: 'cut', p: 'coherence',
-    fb: { cut: 'Interesting extras like this are what Mayer calls seductive details. They pull attention from the steps.',
-          keep: 'It\'s fun, but it competes with the steps. Mayer calls this a seductive detail.',
-          revise: 'Rewording won\'t help, because it\'s off topic. Mayer calls this a seductive detail.' } },
-  { id: 'more', name: 'The "Also" box', desc: 'A box squeezed in at the bottom with tips on repotting and feeding.', best: 'cut', p: 'segmenting',
-    fb: { cut: 'Repotting and feeding are their own lessons. Each one gets its own slide.',
-          keep: 'Three topics on one slide is too much at once.',
-          revise: 'Making it smaller still crams three topics onto one slide.' },
-    move: 'Two new slides later in the lesson, one for repotting and one for feeding.' },
+  { id: 'title', name: 'The title', desc: '"WATERING YOUR PLANTS!!!" in four colors and two fonts, with a wavy underline and a drop shadow.',
+    d: [['s', 'When every word is styled, nothing stands out, and learners still can\'t tell what the slide wants them to do.'],
+        ['t', 'It looks dated. Most modern slides use one clean font.'],
+        ['p', 'All caps is harder to read than normal text.']],
+    cost: 'Learners sort through four colors and two fonts and still don\'t get the point. Revise it into one plain title that states the takeaway, like "Water when the top inch is dry."' },
+  { id: 'diag', name: 'The plant drawing', desc: 'A drawing of the plant in its pot. The soil, the drainage hole, and the saucer are marked A, B, and C.',
+    d: [['p', 'People learn better from pictures, so every slide needs one.'],
+        ['s', 'The steps mention a drainage hole and a saucer. The drawing shows learners where they are, so nobody has to picture them.'],
+        ['t', 'Without it, the slide would be all text and look boring.']],
+    cost: 'Very little. The drawing shows the parts the steps talk about, so it earns its space. Keep it. Its letter labels are the weak spot, and that\'s part 3.' },
+  { id: 'key', name: 'The parts key', desc: 'A box in the far corner that says what A, B, and C mean.',
+    d: [['t', 'Letter keys feel like an old textbook.'],
+        ['p', 'The key is small, so some learners will miss it.'],
+        ['s', 'Learners have to look from each letter to the far corner and back, holding each match in their head.']],
+    cost: 'Every trip across the slide is one more thing to keep in mind. Cutting it would lose names learners need, so revise it. Put each label next to its part and drop the letters.' },
+  { id: 'text', name: 'The paragraph', desc: 'Eighty words of watering steps in one block. The narration reads it aloud, word for word.',
+    d: [['s', 'Learners try to read and listen to the same words at once, and they keep up with neither.'],
+        ['p', 'Eighty words is too much text for one slide.'],
+        ['t', 'Style guides say slides shouldn\'t have paragraphs.']],
+    cost: 'Reading and hearing the same words at the same time splits attention. The steps still matter, so revise it. Cut it to three short steps and let the narration carry the detail, like how long to let the pot drain.' },
+  { id: 'art', name: 'The cartoon sun', desc: 'A sun in sunglasses with two sparkles, next to the drawing.',
+    d: [['t', 'Sunglasses on a sun feel too childish for adult learners.'],
+        ['s', 'It\'s the first thing the eye lands on, and it teaches nothing about watering.'],
+        ['p', 'Plants need light, but light isn\'t the topic of this slide.']],
+    cost: 'Bright art grabs attention before anything else on the slide, and none of that attention goes to watering. Cut it. No version of it helps anyone water a plant.' },
+  { id: 'fact', name: 'The fun fact', desc: 'A pink burst that says "FUN FACT! A jade plant can outlive its owner!!"',
+    d: [['p', 'It\'s about jade plants, not watering, so it\'s off topic.'],
+        ['t', 'Hot pink and two exclamation points look unprofessional.'],
+        ['s', 'It\'s interesting enough to stick, so learners may remember the jade plant and forget when to water.']],
+    cost: 'Interesting extras compete with the steps for space in memory, and they often win. Cut it. If you want a fun moment, give it its own spot between lessons.' },
+  { id: 'more', name: 'The "Also" box', desc: 'A box squeezed in at the bottom with tips on repotting and feeding.',
+    d: [['s', 'Two extra topics mean learners have to sort out what\'s about watering before they can learn any of it.'],
+        ['t', 'It breaks the one-topic-per-slide rule.'],
+        ['p', 'The box is crammed in, so it\'s hard to read.']],
+    cost: 'Three topics on one slide means more to sort and more to hold at once. Cut it here, and give repotting and feeding their own slides later in the lesson.' },
 ];
+const N = E.length;
 const $ = (s) => root.querySelector(s);
-const card = $('#kcr-card'), mess = $('#kcr-mess'), clean = $('#kcr-clean'), fit = $('#kcr-fit'), cap = $('#kcr-cap'), pp = $('#kcr-pp');
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let i = -1, calls = [], phase = 'intro';
+const kx = $('#kcr-kx'), grid = $('#kcr-grid'), body = $('#kcr-body'), mess = $('#kcr-mess'), clean = $('#kcr-clean'), hits = $('#kcr-hits'),
+  fit = $('#kcr-fit'), cap = $('#kcr-cap'), introCard = $('#kcr-introCard'), job = $('#kcr-job'), jobText = $('#kcr-jobText'),
+  count = $('#kcr-count'), meter = $('#kcr-meter'), status = $('#kcr-status');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MESS_LABEL = mess.getAttribute('aria-label');
+// phase: intro, job, pick, judge, ready, review, end
+let phase = 'intro', cur = -1, rv = 0, rove = 0, votes = [], defs = [], draft = {}, revealed = false, showingClean = false;
 
 new ResizeObserver(() => fit.style.setProperty('--s', fit.clientWidth / 1920)).observe(fit);
 
-function progress() {
-  pp.innerHTML = E.map((e, n) => {
-    const c = calls[n], cls = c ? (c === e.best ? 'ok' : 'no') : n === i ? 'cur' : '';
-    const st = c ? (c === e.best ? 'right choice' : 'not quite') : n === i ? 'current' : 'to do';
-    return `<li class="${cls}"><span aria-hidden="true">${n + 1}</span><span class="vh">Part ${n + 1}, ${st}</span></li>`;
-  }).join('');
+// One button per slide part, laid over the picture so the slide stays one role="img".
+hits.innerHTML = E.map((e, n) => `<button type="button" class="hit h-${e.id}" data-n="${n}" tabindex="${n ? -1 : 0}"><span class="num">${n + 1}</span><span class="vh hit-t"></span><span class="chip"></span></button>`).join('');
+const hitBtns = [...hits.querySelectorAll('.hit')];
+hitBtns.forEach((b) => b.addEventListener('click', () => partClick(+b.dataset.n)));
+
+function say(t) { status.textContent = ''; setTimeout(() => { status.textContent = t; }, 30); }
+function judged() { return votes.filter(Boolean).length; }
+function paintParts() {
+  hitBtns.forEach((b, n) => {
+    const v = votes[n];
+    // The accessible name is the visible number, hidden text, then the visible chip: "3 The parts key, your choice: Revise".
+    b.querySelector('.chip').className = `chip${v ? ` chip-${v}` : ''}`;
+    b.querySelector('.chip').textContent = v ? V[v] : '';
+    b.querySelector('.hit-t').textContent = ` ${E[n].name}${v ? ', your choice: ' : ', not judged yet'}`;
+    b.classList.toggle('cur', n === cur);
+    b.tabIndex = n === rove ? 0 : -1;
+  });
+  mess.classList.toggle('focus', cur >= 0);
+  mess.querySelectorAll('.el').forEach((el) => el.classList.toggle('cur', cur >= 0 && el.dataset.e === E[cur].id));
+  const j = judged();
+  count.textContent = `${j} of ${N} judged`;
+  meter.style.width = `${(j / N) * 100}%`;
 }
-function focusPart() {
-  mess.classList.toggle('focus', i >= 0 && i < E.length);
-  mess.querySelectorAll('.el').forEach((el) => el.classList.toggle('cur', !!E[i] && el.dataset.e === E[i].id));
-}
-function head(h) { const el = card.querySelector('h3'); if (el && h !== false) el.focus({ preventScroll: true }); }
+function focusHead() { const h = body.querySelector('h3'); if (h) h.focus({ preventScroll: true }); }
+function focusPart(n) { rove = n; paintParts(); hitBtns[n].focus({ preventScroll: true }); }
+function setInert(toolbar) { hits.inert = !toolbar; }
 
 function intro() {
-  phase = 'intro'; i = -1; calls = [];
-  clean.hidden = true; clean.classList.remove('anim-play'); mess.hidden = false;
-  cap.textContent = 'The slide you\'re fixing. The part you\'re deciding on is outlined.';
-  progress(); focusPart();
-  card.innerHTML = `<div class="tag">Your turn</div><h3 tabindex="-1">What stays on this slide?</h3>
-    <p>This slide teaches people how to water a houseplant. It has seven parts. For each one, choose Keep, Cut, or Revise.</p>
-    <p>The feedback tells you which of Mayer's multimedia principles applies.</p>
-    <div class="go"><button class="btn-l" type="button" id="kcr-startBtn">Start with part 1</button></div>`;
-  $('#kcr-startBtn').onclick = () => ask(0);
+  phase = 'intro'; cur = -1; rove = 0; votes = []; defs = []; draft = {}; revealed = false; showingClean = false;
+  mess.hidden = false; clean.hidden = true; clean.classList.remove('anim-play'); hits.hidden = false;
+  mess.classList.remove('done'); mess.querySelectorAll('.el').forEach((el) => el.classList.remove('gone', 'kept'));
+  mess.setAttribute('aria-label', MESS_LABEL);
+  job.hidden = true; jobText.textContent = '';
+  cap.textContent = 'The slide you\'re judging. Read it first, then name its job.';
+  body.innerHTML = '';
+  paintParts();
+  introCard.hidden = false; introCard.classList.remove('out');
+  grid.inert = true;
 }
-function ask(n) {
-  phase = 'ask'; i = n; progress(); focusPart();
+function start() {
+  const go = () => { introCard.hidden = true; grid.inert = false; jobStep(); };
+  if (RM) return go();
+  introCard.classList.add('out');
+  setTimeout(go, 250);
+}
+function jobStep() {
+  phase = 'job'; setInert(false);
+  body.innerHTML = `<p class="kx-tag">Before you judge</p><h3 tabindex="-1">In one line, what is this slide's job?</h3>
+    <label class="kx-lab" for="kcr-jobIn">What should a learner be able to do after it?</label>
+    <textarea id="kcr-jobIn" rows="2" autocomplete="off"></textarea>
+    <button class="kx-link" type="button" id="kcr-revealBtn" aria-expanded="false">See how I'd put it</button>
+    <p class="kx-reveal" id="kcr-reveal" hidden>${esc(JOB)}</p>
+    <p class="kx-msg" id="kcr-msg"></p>
+    <div class="go"><button class="kx-btn" type="button" id="kcr-pinBtn">Pin it and start judging <span aria-hidden="true">→</span></button></div>`;
+  $('#kcr-revealBtn').onclick = () => { revealed = true; $('#kcr-reveal').hidden = false; $('#kcr-revealBtn').setAttribute('aria-expanded', 'true'); };
+  $('#kcr-pinBtn').onclick = () => {
+    const mine = $('#kcr-jobIn').value.trim();
+    if (!mine && !revealed) { $('#kcr-msg').textContent = 'Write a line, or open "See how I\'d put it," first.'; return; }
+    jobText.textContent = mine || JOB; job.hidden = false;
+    say(`Pinned. This slide's job: ${mine || JOB}`);
+    pick(true);
+  };
+  focusHead();
+}
+function pick(toSlide) {
+  phase = 'pick'; cur = -1; setInert(true);
+  cap.textContent = 'Pick any numbered part, in any order. Your choices show on the slide.';
+  body.innerHTML = `<p class="kx-tag">Your turn</p><h3 tabindex="-1">Pick a part of the slide</h3>
+    <p>Click any numbered part, in any order, or press 1 to 7. For each one, choose Keep, Cut, or Revise, then pick the defense that holds up best.</p>
+    <p class="kx-soft">You can change a choice any time before you see feedback.</p>`;
+  paintParts();
+  if (toSlide) { const n = votes.findIndex((v) => !v); focusPart(n < 0 ? 0 : n); }
+}
+function partClick(n) {
+  if (phase === 'review') return review(n);
+  if (phase === 'pick' || phase === 'judge' || phase === 'ready') judge(n);
+}
+function judge(n) {
+  // Picking the part already open keeps the unsaved choice and defense.
+  if (phase === 'judge' && n === cur) return focusHead();
+  phase = 'judge'; cur = n; rove = n;
+  draft = { v: votes[n] || null, d: defs[n] ?? null };
   const e = E[n];
-  card.innerHTML = `<div class="tag">Part ${n + 1} of ${E.length}</div><h3 tabindex="-1">${esc(e.name)}</h3>
-    <p class="desc">${esc(e.desc)}</p>
-    <div class="choices" role="group" aria-label="Your choice">
-      <button class="ch k" type="button" data-c="keep"><b>Keep</b><small>Leave it as it is</small></button>
-      <button class="ch c" type="button" data-c="cut"><b>Cut</b><small>Take it off the slide</small></button>
-      <button class="ch r" type="button" data-c="revise"><b>Revise</b><small>Keep it, but change it</small></button>
-    </div><p class="keys">Keyboard: press K, C, or R.</p>`;
-  card.querySelectorAll('.ch').forEach((b) => b.onclick = () => answer(b.dataset.c));
-  head();
+  body.innerHTML = `<p class="kx-tag">You're judging · Part ${n + 1} of ${N}</p><h3 tabindex="-1">${esc(e.name)}</h3>
+    <p class="kx-desc">${esc(e.desc)}</p>
+    <p class="kx-step"><span class="sn" aria-hidden="true">1</span><span id="kcr-l1">Your choice</span></p>
+    <div class="votes" role="group" aria-labelledby="kcr-l1">
+      ${['keep', 'cut', 'revise'].map((v) => `<button type="button" class="vote vote-${v}" data-v="${v}" aria-pressed="${draft.v === v}">${ICON[v]}<span>${V[v]}</span><kbd aria-hidden="true">${v[0].toUpperCase()}</kbd></button>`).join('')}
+    </div>
+    <fieldset class="defs"><legend class="kx-step"><span class="sn" aria-hidden="true">2</span>Which defense holds up best?</legend>
+      ${e.d.map(([, t], i) => `<label class="def"><input type="radio" name="kcr-def" value="${i}"${draft.d === i ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
+    </fieldset>
+    <div class="go"><button class="kx-btn" type="button" id="kcr-saveBtn">Save your choice <span aria-hidden="true">→</span></button><p class="kx-msg" id="kcr-msg"></p></div>`;
+  body.querySelectorAll('.vote').forEach((b) => b.onclick = () => vote(b.dataset.v));
+  body.querySelectorAll('input[name="kcr-def"]').forEach((r) => r.onchange = () => { draft.d = +r.value; });
+  $('#kcr-saveBtn').onclick = save;
+  cap.textContent = `Judging part ${n + 1}, ${e.name.toLowerCase()}. It's outlined on the slide.`;
+  paintParts();
+  focusHead();
 }
-function answer(c) {
-  if (phase !== 'ask') return;
-  phase = 'fb'; const e = E[i], ok = c === e.best, [pn, pd] = P[e.p];
-  calls[i] = c; progress();
-  let extra = '';
-  if (e.fix) extra = `<div class="fix-box"><div class="t">The revise</div>${esc(e.fix)}</div>`;
-  if (e.move) extra = `<div class="fix-box"><div class="t">Where it goes</div>${esc(e.move)}</div>`;
-  const last = i === E.length - 1;
-  card.innerHTML = `<div class="tag">Part ${i + 1} of ${E.length} · ${esc(e.name)}</div>
-    <h3 tabindex="-1"><span class="res ${ok ? 'ok' : 'no'}">${ok ? '✓ Right choice' : '✕ Not quite'}</span></h3>
-    <p class="calls">You chose <b>${LABEL[c]}</b>.${ok ? '' : ` The best choice is <b>${LABEL[e.best]}</b>.`}</p>
-    <p>${esc(e.fb[c])}</p>
-    <div class="pr-box"><div class="t">Mayer's ${esc(pn.toLowerCase())} principle</div>${esc(pd)}</div>${extra}
-    <div class="go"><button class="btn-l" type="button" id="kcr-nextBtn">${last ? 'See your clean slide' : `Next: part ${i + 2}`}</button></div>`;
-  $('#kcr-nextBtn').onclick = () => (last ? finish() : ask(i + 1));
-  head();
+function vote(v) {
+  if (phase !== 'judge') return;
+  draft.v = v;
+  body.querySelectorAll('.vote').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+}
+function save() {
+  if (!draft.v || draft.d === null) {
+    $('#kcr-msg').textContent = !draft.v ? 'Choose Keep, Cut, or Revise first.' : 'Pick the defense that holds up best first.';
+    return;
+  }
+  votes[cur] = draft.v; defs[cur] = draft.d;
+  const name = E[cur].name, v = draft.v;
+  hitBtns[cur].querySelector('.chip').classList.add('pop');
+  if (judged() === N) { ready(); say(`Saved: ${name}, ${V[v]}. All ${N} parts judged.`); return; }
+  say(`Saved: ${name}, ${V[v]}. ${judged()} of ${N} judged.`);
+  pick(true);
+}
+function ready() {
+  phase = 'ready'; cur = -1; setInert(true);
+  cap.textContent = 'Every part has a choice. You can still click a part to change it.';
+  body.innerHTML = `<p class="kx-tag">All ${N} judged</p><h3 tabindex="-1">Ready for feedback?</h3>
+    <p>Feedback goes one part at a time. For each, you'll see your choice, your defense, and what that part costs the learner.</p>
+    <p class="kx-soft">Want to change something first? Click the part on the slide, or press its number.</p>
+    <div class="go"><button class="kx-btn" type="button" id="kcr-fbBtn">See feedback <span aria-hidden="true">→</span></button></div>`;
+  $('#kcr-fbBtn').onclick = () => review(0);
+  paintParts();
+  focusHead();
+}
+function review(n) {
+  phase = 'review'; rv = n; cur = n; rove = n; setInert(true);
+  const e = E[n], v = votes[n], [tier, line] = e.d[defs[n]];
+  const last = n === N - 1;
+  body.innerHTML = `<p class="kx-tag">Feedback · Part ${n + 1} of ${N}</p>
+    <h3 tabindex="-1">${esc(e.name)}, your choice: <span class="chip chip-${v}">${V[v]}</span></h3>
+    <p class="kx-yours"><b>Your defense:</b> ${esc(line)}</p>
+    <div class="fb"><p><b class="fb-lead">${esc(LEAD[tier])}</b> <span class="fb-cost">The cost:</span> ${esc(e.cost)}</p></div>
+    <div class="go"><button class="kx-btn kx-btn-o" type="button" id="kcr-backBtn"${n ? '' : ' aria-disabled="true"'}><span aria-hidden="true">←</span> Back</button><button class="kx-btn" type="button" id="kcr-nextBtn">${last ? 'Finish' : 'Next'} <span aria-hidden="true">→</span></button></div>`;
+  $('#kcr-backBtn').onclick = () => { if (n) review(n - 1); };
+  $('#kcr-nextBtn').onclick = () => (last ? finish() : review(n + 1));
+  cap.textContent = `Feedback on part ${n + 1}. Click any part to jump to its feedback.`;
+  paintParts();
+  focusHead();
 }
 function finish() {
-  phase = 'end'; i = E.length; progress(); focusPart();
-  const right = E.filter((e, n) => calls[n] === e.best).length;
-  card.innerHTML = `<div class="tag">Your score</div><h3 tabindex="-1" class="vh">You made ${right} of ${E.length} right choices</h3>
-    <div class="score" aria-hidden="true"><span>${right}</span> of ${E.length}</div><p>right choices. The clean slide is built from the right choice for every part.</p>
-    <ol class="sumlist">${E.map((e, n) => { const ok = calls[n] === e.best; return `<li><span class="m ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✕'}</span><span><b>${esc(e.name)}:</b> ${LABEL[e.best]}${ok ? '' : `. You chose ${LABEL[calls[n]]}`}<span class="vh">${ok ? ', right choice' : ', not quite'}</span><span class="p">${esc(P[e.p][0])}</span></span></li>`; }).join('')}</ol>
-    <div class="go"><button class="btn-l" type="button" id="kcr-swapBtn" data-state="clean">Show the cluttered slide</button><button class="btn-o" type="button" id="kcr-againBtn">Start over</button></div>`;
-  showClean();
-  $('#kcr-swapBtn').onclick = () => {
-    const b = $('#kcr-swapBtn');
-    if (b.dataset.state === 'clean') { clean.hidden = true; mess.hidden = false; b.dataset.state = 'mess'; b.textContent = 'Show the clean slide'; cap.textContent = 'The cluttered slide you started with.'; }
-    else { showClean(); b.dataset.state = 'clean'; b.textContent = 'Show the cluttered slide'; }
-  };
-  $('#kcr-againBtn').onclick = () => { intro(); head(); };
-  head();
+  phase = 'end'; cur = -1; showingClean = false;
+  hits.hidden = true;
+  const cuts = E.filter((e, n) => votes[n] === 'cut'), rest = E.filter((e, n) => votes[n] !== 'cut');
+  mess.classList.add('done');
+  mess.querySelectorAll('.el').forEach((el) => {
+    const n = E.findIndex((e) => e.id === el.dataset.e);
+    el.classList.toggle('gone', votes[n] === 'cut'); el.classList.toggle('kept', votes[n] !== 'cut');
+  });
+  mess.setAttribute('aria-label', `Your slide, with the parts you cut taken out. ${rest.length ? `It still has ${rest.map((e) => e.name.toLowerCase()).join(', ')}.` : 'Nothing is left.'} Parts you kept or revised are outlined.`);
+  cap.textContent = 'Your slide, everything you didn\'t cut. Kept and revised parts are outlined.';
+  body.innerHTML = `<p class="kx-tag">Done</p><h3 tabindex="-1">Your slide, everything you didn't cut</h3>
+    <p>You cut ${cuts.length} ${cuts.length === 1 ? 'part' : 'parts'} and kept or revised ${rest.length}. Nothing here is scored. The slide now shows only what your choices kept.</p>
+    <p class="kx-soft">Revised parts look unchanged here, because a revise changes a part's form. "See how I'd revise it" shows one way to do that.</p>
+    <div class="go"><button class="kx-btn" type="button" id="kcr-swapBtn">See how I'd revise it</button><button class="kx-btn kx-btn-o" type="button" id="kcr-againBtn">Review again</button><button class="kx-btn kx-btn-o" type="button" id="kcr-restartBtn">Start over</button></div>`;
+  $('#kcr-swapBtn').onclick = swap;
+  $('#kcr-againBtn').onclick = () => { showMine(); hits.hidden = false; mess.classList.remove('done'); mess.querySelectorAll('.el').forEach((el) => el.classList.remove('gone', 'kept')); mess.setAttribute('aria-label', MESS_LABEL); review(0); };
+  $('#kcr-restartBtn').onclick = () => { intro(); $('.kx-intro-title').focus({ preventScroll: true }); };
+  paintParts();
+  focusHead();
 }
-function showClean() {
-  mess.hidden = true; clean.hidden = false;
-  clean.classList.remove('anim-play'); void clean.offsetWidth; if (!RM) clean.classList.add('anim-play');
-  cap.textContent = 'The clean slide, built from the right choices.';
+function showMine() { showingClean = false; clean.hidden = true; clean.classList.remove('anim-play'); mess.hidden = false; }
+function swap() {
+  const b = $('#kcr-swapBtn');
+  if (!showingClean) {
+    showingClean = true; mess.hidden = true; clean.hidden = false;
+    clean.classList.remove('anim-play'); void clean.offsetWidth; if (!RM) clean.classList.add('anim-play');
+    b.textContent = 'Show my slide';
+    cap.textContent = 'One way to revise it: one plain title, labels next to the drawing, and three short steps.';
+  } else {
+    showMine(); b.textContent = 'See how I\'d revise it';
+    cap.textContent = 'Your slide, everything you didn\'t cut. Kept and revised parts are outlined.';
+  }
 }
-// K, C, and R answer only while focus is inside the activity card, never page-wide (WCAG 2.1.4).
-card.addEventListener('keydown', (ev) => {
-  if (phase !== 'ask' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
-  const c = { k: 'keep', c: 'cut', r: 'revise' }[ev.key.toLowerCase()];
-  if (c) { ev.preventDefault(); answer(c); }
+
+// Shortcuts work only while focus is inside the activity region, never page-wide (WCAG 2.1.4),
+// and never while typing.
+kx.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey || phase === 'intro') return;
+  const t = ev.target, typing = t.matches('textarea, input[type="text"]');
+  const k = ev.key;
+  if (k === 'Escape') {
+    if (typing) t.blur();
+    if (!hits.hidden && !hits.inert) { ev.preventDefault(); focusPart(cur >= 0 ? cur : rove); }
+    return;
+  }
+  if (typing) return;
+  if (t.classList.contains('hit')) {
+    const n = +t.dataset.n, mv = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[k];
+    if (mv) { ev.preventDefault(); focusPart((n + mv + N) % N); return; }
+    if (k === 'Home') { ev.preventDefault(); focusPart(0); return; }
+    if (k === 'End') { ev.preventDefault(); focusPart(N - 1); return; }
+  }
+  if (/^[1-7]$/.test(k) && ['pick', 'judge', 'ready', 'review'].includes(phase)) { ev.preventDefault(); partClick(+k - 1); return; }
+  const v = KEYS[k.toLowerCase()];
+  if (v && phase === 'judge') { ev.preventDefault(); vote(v); }
 });
+$('#kcr-startBtn').onclick = start;
 intro();
 })();
 </script>
 <style is:global>
 /* Deck tokens from the course engine, scoped to this activity. */
 .kcr {
-  --dark-bg: #1C0E2E; --dark-surf: #281440; --dark-surf2: #361C52; --dark-bdr: #4A2868; --dark-text: #F0EAF8; --dark-muted: #9e88ae;
-  --light-bg: #F5F2EE; --light-surf: #FFFFFF; --light-bdr: #E0D8E8; --light-text: #1C0E2E; --light-muted: #7A6888;
-  --lime2: #B4D840; --lime-dk: #4a7a1a; --pink: #E83558; --pink-dk: #b01a33; --amber: #F5C540; --purple-mid: #7A5490;
-  --S: 'League Spartan', sans-serif; --M: 'IBM Plex Mono', monospace;
+  --dark-bg: #1C0E2E; --dark-text: #F0EAF8;
+  --light-bg: #F5F2EE; --light-surf: #FFFFFF; --light-bdr: #E0D8E8; --light-text: #1C0E2E; --light-muted: #5E4D6C;
+  --lime-dk: #46731A; --lime-tint: #F2F7E8; --purple-mid: #7A5490;
+  --v-keep: #3D6B12; --v-cut: #B01A33; --v-revise: #7A5E00;
+  --S: 'League Spartan', sans-serif; --M: 'IBM Plex Mono', monospace; --R: 'IBM Plex Serif', Georgia, serif;
   width: min(1168px, calc(100vw - 112px));
   width: 100cqw;
   margin: 0;
@@ -250,24 +404,145 @@ intro();
 .kcr .pill--rec { background: var(--lavender); }
 .kcr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .kcr .kcr-note { max-width: 720px; margin-top: 20px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; line-height: 1.5; color: var(--text-soft); }
-.kcr .dm { box-shadow: 6px 6px 0 var(--tertiary-loud); }
-/* Fixed-height activity. The card keeps one height per breakpoint across the
-   intro, each part, its feedback, and the score, and its action button sits at
-   the bottom, so the module never grows or shrinks between steps. */
-.kcr .dm-top { justify-content: flex-end; }
-.kcr { --kc-h: 600px; }
-@media (max-width: 360px) { .kcr { --kc-h: 720px; } }
-.kcr .dm .kc-card { display: flex; flex-direction: column; height: var(--kc-h); overflow-y: auto; }
-.kcr .kc-card .go { margin-top: auto; padding-top: 16px; }
-.kcr .dm .dm-cap { min-height: 2.6em; }
-@media (max-width: 999px) { .kcr .dm .dm-cap { min-height: 4.4em; } }
-.kcr .dm .score { font-size: 48px; }
-.kcr .dm .sumlist { margin-top: 10px; }
-.kcr .dm .sumlist li { padding: 5px 0; font-size: 13.5px; line-height: 1.4; }
-.kcr .dm .sumlist .p { display: inline; margin-left: 6px; }
-.kcr .dm .kc-card .go { margin-top: auto; padding-top: 16px; }
-.kcr .kc-card .go .btn-l, .kcr .kc-card .go .btn-o { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
-@media (min-width: 1000px) { .kcr .dm-grid { align-items: center; } }
+
+/* The activity: a light surface like the course, one fixed height per breakpoint.
+   The panel keeps --kx-ph across every step, and the intro card sits on top of
+   the same box, so nothing on the page moves while you play. */
+.kcr { --kx-ph: 680px; }
+@media (max-width: 1279px) { .kcr { --kx-ph: 742px; } }
+@media (max-width: 999px) { .kcr { --kx-ph: 612px; } }
+@media (max-width: 599px) { .kcr { --kx-ph: 712px; } }
+@media (max-width: 379px) { .kcr { --kx-ph: 860px; } }
+.kcr .kx { position: relative; background: var(--light-surf); color: var(--light-text); border: 1px solid var(--light-bdr); border-radius: 18px; padding: 16px 22px 22px; box-shadow: 6px 6px 0 var(--tertiary-loud); font-family: var(--R); overflow: hidden; }
+.kcr .kx :focus-visible { outline: 3px solid var(--purple-mid); outline-offset: 2px; border-radius: 6px; }
+.kcr .kx-hint { font-family: var(--M); font-size: 12.5px; line-height: 1.9; color: var(--light-muted); margin: 0 0 14px; min-height: 1.9em; }
+.kcr .kx-hint-t { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--light-text); margin-right: 4px; }
+.kcr kbd { display: inline-block; min-width: 1.7em; padding: 0 5px; border-radius: 4px; background: var(--dark-bg); color: #fff; font-family: var(--M); font-size: 11.5px; font-weight: 700; line-height: 1.6; text-align: center; }
+.kcr .kx-grid { display: grid; gap: 18px; }
+@media (min-width: 1000px) { .kcr .kx-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; } }
+.kcr .kx-dev { border: 1px solid var(--light-bdr); border-radius: 12px; overflow: hidden; background: #fbfafc; box-shadow: 0 2px 14px rgba(28,14,46,.08); }
+.kcr .kx-chrome { display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 12px; background: #F4F0F8; border-bottom: 1px dashed #B9A3D0; font-family: var(--M); font-size: 11.5px; color: var(--light-muted); white-space: nowrap; overflow: hidden; }
+.kcr .kx-dots { display: inline-flex; gap: 5px; }
+.kcr .kx-dots i { width: 8px; height: 8px; border-radius: 50%; background: #D8CDE4; }
+.kcr .kx-cap { margin-top: 10px; font-family: var(--M); font-size: 13px; line-height: 1.5; color: var(--light-muted); min-height: 3em; }
+.kcr .kx-judged { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-family: var(--M); font-size: 13px; color: var(--light-muted); }
+.kcr .kx-meter { flex: 0 0 160px; height: 6px; border-radius: 99px; background: #E6DEEE; overflow: hidden; }
+.kcr .kx-meter span { display: block; height: 100%; width: 0; background: var(--lime); transition: width .3s ease; }
+.kcr .kx-panel { display: flex; flex-direction: column; height: var(--kx-ph); border: 1px solid var(--light-bdr); border-radius: 14px; overflow: hidden; }
+.kcr .kx-band { background: var(--lime-tint); border-bottom: 1px solid var(--light-bdr); padding: 12px 18px; }
+.kcr .kx-eyebrow { display: flex; align-items: center; gap: 8px; font-family: var(--M); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lime-dk); }
+.kcr .kx-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); flex: none; }
+.kcr .kx-band-t { font-family: var(--S); font-weight: 800; font-size: 22px; line-height: 1.1; margin-top: 4px; }
+.kcr .kx-band-s { font-size: 14px; line-height: 1.4; color: var(--light-muted); margin-top: 2px; }
+.kcr .kx-job { margin: 12px 18px 0; padding: 8px 12px; border: 1px dashed var(--light-text); border-radius: 8px; font-family: var(--M); font-size: 12.5px; line-height: 1.45; }
+.kcr .kx-job b { letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+.kcr .kx-body { flex: 1; display: flex; flex-direction: column; padding: 12px 18px 16px; overflow-y: auto; font-size: 15px; line-height: 1.5; }
+.kcr .kx-body > p + p { margin-top: 8px; }
+.kcr .kx-tag { font-family: var(--M); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lime-dk); }
+.kcr .kx-body h3 { font-family: var(--S); font-weight: 800; font-size: 24px; line-height: 1.12; letter-spacing: -.005em; margin: 4px 0 6px; text-transform: none; }
+.kcr .kx-body h3:focus { outline: none; }
+.kcr .kx-desc { color: var(--light-text); font-size: 14.5px; }
+.kcr .kx-soft { color: var(--light-muted); font-size: 14px; }
+.kcr .kx-step { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-family: var(--M); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kcr .sn { width: 20px; height: 20px; border-radius: 50%; background: var(--dark-bg); color: #fff; display: grid; place-items: center; font-size: 11px; letter-spacing: 0; flex: none; }
+.kcr .votes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.kcr .vote { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--light-bdr); border-radius: 8px; background: #fff; color: var(--light-muted); font-family: var(--S); font-weight: 700; font-size: 17px; transition: background .15s, border-color .15s; }
+.kcr .vote svg { width: 15px; height: 15px; flex: none; }
+.kcr .vote kbd { background: #EDE7F3; color: var(--light-text); min-width: 1.5em; }
+.kcr .vote:hover { border-color: var(--purple-mid); }
+.kcr .vote-keep[aria-pressed="true"] { background: #EEF6E4; border-color: var(--v-keep); color: var(--v-keep); }
+.kcr .vote-cut[aria-pressed="true"] { background: #FDECEF; border-color: var(--v-cut); color: var(--v-cut); }
+.kcr .vote-revise[aria-pressed="true"] { background: #FBF4DC; border-color: var(--v-revise); color: var(--v-revise); }
+.kcr .defs { border: 0; padding: 0; margin: 4px 0 0; min-width: 0; }
+.kcr .defs legend { padding: 0; margin-bottom: 8px; }
+.kcr .def { display: flex; gap: 10px; align-items: flex-start; padding: 7px 10px; margin-top: 6px; border: 1px solid var(--light-bdr); border-radius: 8px; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.kcr .def input { margin-top: 3px; accent-color: var(--purple-mid); flex: none; width: 16px; height: 16px; }
+.kcr .def:has(input:checked) { background: #EEF4FC; border-color: #6B8FC4; }
+.kcr .def:has(input:focus-visible) { outline: 3px solid var(--purple-mid); outline-offset: 2px; }
+.kcr .def input:focus-visible { outline: none; }
+.kcr .go { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.kcr .kx-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1.5px solid var(--lime-dk); background: var(--lime-dk); color: #fff; font-family: var(--M); font-size: 13.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.kcr .kx-btn:hover { background: #3A6015; }
+.kcr .kx-btn-o { background: #fff; color: var(--light-text); border-color: var(--light-bdr); }
+.kcr .kx-btn-o:hover { background: var(--light-bg); }
+.kcr .kx-btn-o[aria-disabled="true"] { color: #8A7B96; cursor: default; }
+.kcr .kx-msg { font-size: 13.5px; color: var(--v-cut); min-height: 1.4em; }
+.kcr .kx-lab { display: block; margin-top: 8px; font-size: 14.5px; }
+.kcr textarea { width: 100%; margin-top: 6px; padding: 8px 10px; border: 1.5px solid #8F7FA0; border-radius: 8px; font-family: var(--M); font-size: 14px; line-height: 1.45; resize: none; background: #fff; color: var(--light-text); }
+.kcr .kx-link { align-self: flex-start; margin-top: 8px; padding: 4px 0; min-height: 32px; background: none; border: 0; font-family: var(--M); font-size: 13.5px; font-weight: 700; color: #5C3A75; text-decoration: underline; text-underline-offset: 3px; }
+.kcr .kx-reveal { margin-top: 6px; padding: 8px 12px; border-left: 4px solid var(--lime); background: var(--lime-tint); border-radius: 0 8px 8px 0; font-size: 14.5px; }
+.kcr .kx-yours { margin-top: 6px; font-size: 14.5px; }
+.kcr .fb { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--light-bdr); border-radius: 10px; background: #FAF8FB; font-size: 15px; line-height: 1.5; }
+.kcr .fb-cost { font-weight: 700; color: #5C3A75; }
+.kcr .chip { display: inline-block; padding: 1px 10px; border-radius: 99px; color: #fff; font-family: var(--M); font-size: .62em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; }
+.kcr .chip-keep { background: var(--v-keep); }
+.kcr .chip-cut { background: var(--v-cut); }
+.kcr .chip-revise { background: var(--v-revise); }
+
+/* Intro card on top of the activity box. */
+.kcr .kx-intro { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(255,255,255,.94); transition: opacity .25s ease; }
+.kcr .kx-intro[hidden] { display: none; }
+.kcr .kx-intro.out { opacity: 0; }
+.kcr .kx-intro-card { max-width: 560px; width: 100%; background: #fff; border: 1px solid var(--light-bdr); border-top: 8px solid var(--lime); border-radius: 16px; padding: 28px 30px; box-shadow: 0 10px 40px rgba(28,14,46,.12); }
+.kcr .kx-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.kcr .kx-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 1px solid var(--light-bdr); border-radius: 99px; font-family: var(--M); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lime-dk); }
+.kcr .kx-pill-t { font-family: var(--M); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lime-dk); }
+.kcr .kx-intro-title { font-family: var(--S); font-weight: 900; font-size: clamp(32px, 5vw, 46px); line-height: 1.05; letter-spacing: -.01em; margin: 16px 0 12px; color: var(--light-text); }
+.kcr .kx-intro-title:focus { outline: none; }
+.kcr .kx-intro-title em { font-style: normal; font-family: inherit; font-weight: inherit; color: var(--lime-dk); }
+.kcr .kx-intro-p { font-family: var(--M); font-size: 15px; line-height: 1.6; }
+.kcr .kx-intro-s { font-family: var(--M); font-style: italic; font-size: 13.5px; line-height: 1.5; color: var(--light-muted); margin: 10px 0 20px; }
+
+/* The slide, drawn at 1920 by 1080 and scaled to fit. */
+.kcr .fit { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.kcr .fit > .sl { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform: scale(var(--s, .5)); transform-origin: top left; overflow: hidden; }
+.kcr .fit > .sl[hidden] { display: none; }
+.kcr .fit > .hits { background: none; overflow: visible; }
+.kcr .mess { background: repeating-linear-gradient(45deg, #FFF7D6 0 24px, #FFF2C4 24px 48px); color: #222; font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive; }
+.kcr .el { position: absolute; border-radius: 16px; transition: opacity .35s ease, box-shadow .35s ease, transform .5s ease; }
+.kcr .mess.focus .el { opacity: .38; }
+.kcr .mess.focus .el.cur { opacity: 1; box-shadow: 0 0 0 16px var(--lime), 0 0 0 26px rgba(28,14,46,.85); z-index: 4; }
+.kcr .mess.done .el.gone { opacity: 0; transform: scale(.85); visibility: hidden; transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; }
+.kcr .mess.done .el.kept { box-shadow: 0 0 0 10px var(--lime); }
+/* Part buttons sit over the picture in the same 1920 by 1080 space. */
+.kcr .hit, .kcr .e-title, .kcr .e-diag, .kcr .e-art, .kcr .e-text, .kcr .e-key, .kcr .e-fact, .kcr .e-more { position: absolute; }
+.kcr .hit { padding: 0; margin: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; }
+.kcr .hit:hover { box-shadow: 0 0 0 calc(2px / var(--s, .5)) rgba(28,14,46,.6); }
+.kcr .kx .hit:focus-visible { outline: calc(3px / var(--s, .5)) solid #6A2BB0; outline-offset: calc(3px / var(--s, .5)); }
+.kcr .hit .num { position: absolute; top: -26px; left: -26px; width: 76px; height: 76px; border-radius: 50%; background: var(--dark-bg); color: var(--dark-text); font-family: var(--S); font-weight: 900; font-size: 44px; display: grid; place-items: center; box-shadow: 0 0 0 5px #fff; line-height: 1; }
+.kcr .hit.cur .num { background: var(--lime); color: #000; }
+.kcr .hit .chip { position: absolute; top: -20px; left: 62px; white-space: nowrap; font-size: 32px; padding: 8px 24px; box-shadow: 0 0 0 5px #fff; }
+.kcr .hit .chip:empty { display: none; }
+.kcr .hit .chip.pop { animation: kcr-chip .35s cubic-bezier(.22,1,.36,1); }
+@keyframes kcr-chip { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.kcr .e-title, .kcr .h-title { left: 90px; top: 48px; width: 1740px; height: 150px; }
+.kcr .e-diag, .kcr .h-diag { left: 90px; top: 250px; width: 600px; height: 560px; }
+.kcr .e-art, .kcr .h-art { left: 560px; top: 230px; width: 230px; height: 230px; }
+.kcr .e-text, .kcr .h-text { left: 830px; top: 250px; width: 1000px; height: 470px; }
+.kcr .e-key, .kcr .h-key { left: 1400px; top: 770px; width: 430px; height: 250px; }
+.kcr .e-fact, .kcr .h-fact { left: 830px; top: 780px; width: 500px; height: 230px; }
+.kcr .e-more, .kcr .h-more { left: 90px; top: 860px; width: 660px; height: 170px; }
+.kcr .h-fact { rotate: 3deg; border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%; }
+.kcr .e-title { font-size: 104px; font-weight: 700; line-height: 150px; letter-spacing: -0.01em; text-transform: uppercase; padding-left: 50px; white-space: nowrap; }
+.kcr .e-title .t1 { color: #E0115F; text-decoration: underline wavy; }
+.kcr .e-title .t2 { color: #0A8F2E; font-style: italic; font-family: Georgia, serif; }
+.kcr .e-title .t3 { color: #1F4FE0; background: #FFE600; }
+.kcr .e-title .t4 { color: #FF6A00; text-shadow: 6px 6px 0 #6A00FF; }
+.kcr .e-diag { background: rgba(255,255,255,.55); display: grid; place-items: center; }
+.kcr .e-diag svg { width: 520px; height: 520px; }
+.kcr .e-art svg { width: 100%; height: 100%; }
+.kcr .e-text { font-size: 33px; line-height: 1.32; padding: 24px 30px; background: rgba(255,255,255,.7); }
+.kcr .e-text b { color: #C00; }
+.kcr .e-text u { color: #0055CC; }
+.kcr .e-text i { color: #08A; }
+.kcr .e-text .nar { display: inline-block; margin: 0 0 12px 40px; font-family: var(--M); font-size: 24px; font-weight: 700; background: #1D1D1F; color: #FEF6E4; padding: 4px 18px; border-radius: 99px; }
+.kcr .e-key { font-size: 32px; line-height: 1.4; padding: 22px 28px 0 44px; background: #fff; border: 5px dashed #888; }
+.kcr .e-key b { display: block; font-size: 28px; text-transform: uppercase; letter-spacing: .06em; }
+.kcr .e-fact { font-size: 38px; line-height: 1.25; padding: 40px 50px; background: #FF4FA0; color: #fff; border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%; text-align: center; font-weight: 700; rotate: 3deg; }
+.kcr .e-more { font-size: 28px; line-height: 1.3; padding: 22px 28px 0 50px; background: #DDEBFF; border: 4px solid #1F4FE0; }
+.kcr .e-more b { color: #1F4FE0; }
+
+/* The expert clean slide, shown on request at the end. */
 @keyframes kcr-fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
 @keyframes kcr-fadeIn { from{opacity:0} to{opacity:1} }
 @keyframes kcr-slideR { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:translateX(0)} }
@@ -283,48 +558,6 @@ intro();
 .kcr .bar-lime {background:var(--lime);}
 .kcr .lt {background:var(--light-bg); color:var(--light-text);}
 .kcr .heading {font-family:var(--S); font-weight:800; font-size:88px; line-height:.98; letter-spacing:-.01em;}
-.kcr .dm {position: relative; overflow: hidden; background: var(--dark-bg); color: var(--dark-text); border-radius: 18px; padding: 30px 28px 28px; box-shadow: 6px 6px 0 var(--plum); font-family: var(--M);}
-.kcr .dm :focus-visible {outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px;}
-.kcr .dm-top {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px;}
-.kcr .dm-tag {font-family: var(--M); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--dark-muted);}
-.kcr .pp {display: flex; gap: 6px; flex-wrap: wrap;}
-.kcr .pp li {width: 30px; height: 30px; border-radius: 4px; display: grid; place-items: center; font-family: var(--M); font-size: 13px; font-weight: 700; border: 1.5px solid var(--dark-bdr); color: var(--dark-muted);}
-.kcr .pp li.cur {border-color: var(--lime); color: var(--dark-text);}
-.kcr .pp li.ok {background: var(--lime); border-color: var(--lime); color: #000;}
-.kcr .pp li.no {background: var(--pink); border-color: var(--pink); color: #fff;}
-.kcr .dm-grid {display: grid; gap: 22px;}
-@media (min-width: 1000px) {
-.kcr .dm-grid {grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); align-items: start;}
-}
-.kcr .dm-cap {margin-top: 10px; font-size: 13px; color: var(--dark-muted); letter-spacing: .02em;}
-.kcr .fit {position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000;}
-.kcr .fit > .sl {position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform: scale(var(--s, .5)); transform-origin: top left; overflow: hidden;}
-.kcr .fit > .sl[hidden] {display: none;}
-.kcr .mess {background: repeating-linear-gradient(45deg, #FFF7D6 0 24px, #FFF2C4 24px 48px); color: #222; font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;}
-.kcr .el {position: absolute; border-radius: 16px; transition: opacity .35s ease, box-shadow .35s ease;}
-.kcr .el .num {position: absolute; top: -26px; left: -26px; width: 76px; height: 76px; border-radius: 50%; background: var(--dark-bg); color: var(--dark-text); font-family: var(--S); font-weight: 900; font-size: 44px; display: grid; place-items: center; z-index: 3; box-shadow: 0 0 0 5px #fff; line-height: 1; font-style: normal; text-decoration: none; text-transform: none;}
-.kcr .mess.focus .el {opacity: .38;}
-.kcr .mess.focus .el.cur {opacity: 1; box-shadow: 0 0 0 16px var(--lime), 0 0 0 26px rgba(28,14,46,.85); z-index: 4;}
-.kcr .el.cur .num {background: var(--lime); color: #000;}
-.kcr .e-title {left: 90px; top: 48px; width: 1740px; height: 150px; font-size: 104px; font-weight: 700; line-height: 150px; letter-spacing: -0.01em; text-transform: uppercase; padding-left: 50px; white-space: nowrap;}
-.kcr .e-title .t1 {color: #E0115F; text-decoration: underline wavy;}
-.kcr .e-title .t2 {color: #0A8F2E; font-style: italic; font-family: Georgia, serif;}
-.kcr .e-title .t3 {color: #1F4FE0; background: #FFE600;}
-.kcr .e-title .t4 {color: #FF6A00; text-shadow: 6px 6px 0 #6A00FF;}
-.kcr .e-diag {left: 90px; top: 250px; width: 600px; height: 560px; background: rgba(255,255,255,.55); display: grid; place-items: center;}
-.kcr .e-diag svg {width: 520px; height: 520px;}
-.kcr .e-art {left: 560px; top: 230px; width: 230px; height: 230px;}
-.kcr .e-art svg {width: 100%; height: 100%;}
-.kcr .e-text {left: 830px; top: 250px; width: 1000px; height: 470px; font-size: 33px; line-height: 1.32; padding: 24px 30px; background: rgba(255,255,255,.7);}
-.kcr .e-text b {color: #C00;}
-.kcr .e-text u {color: #0055CC;}
-.kcr .e-text i {color: #08A;}
-.kcr .e-text .nar {display: inline-block; margin: 0 0 12px 40px; font-family: var(--M); font-size: 24px; font-weight: 700; background: #1D1D1F; color: #FEF6E4; padding: 4px 18px; border-radius: 99px;}
-.kcr .e-key {left: 1400px; top: 770px; width: 430px; height: 250px; font-size: 32px; line-height: 1.4; padding: 22px 28px 0 44px; background: #fff; border: 5px dashed #888;}
-.kcr .e-key b {display: block; font-size: 28px; text-transform: uppercase; letter-spacing: .06em;}
-.kcr .e-fact {left: 830px; top: 780px; width: 500px; height: 230px; font-size: 38px; line-height: 1.25; padding: 40px 50px; background: #FF4FA0; color: #fff; border-radius: 50% 40% 55% 45% / 45% 55% 40% 50%; text-align: center; font-weight: 700; rotate: 3deg;}
-.kcr .e-more {left: 90px; top: 860px; width: 660px; height: 170px; font-size: 28px; line-height: 1.3; padding: 22px 28px 0 50px; background: #DDEBFF; border: 4px solid #1F4FE0;}
-.kcr .e-more b {color: #1F4FE0;}
 .kcr .clean .c-wrap {position: absolute; inset: 90px 110px 70px; display: flex; flex-direction: column;}
 .kcr .clean .eyebrow {font-family: var(--M); font-size: 26px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--lime-dk); margin-bottom: 26px;}
 .kcr .clean .heading {font-size: 104px;}
@@ -340,54 +573,25 @@ intro();
 .kcr .c-nar, .kcr .c-next {font-family: var(--M); font-size: 24px; font-weight: 600; letter-spacing: .06em; padding: 10px 22px; border-radius: 6px;}
 .kcr .c-nar {background: var(--lavender); color: var(--light-text);}
 .kcr .c-next {border: 2px solid var(--purple-mid); color: #5C3A75;}
-.kcr .kc-card {background: var(--light-surf); color: var(--light-text); border-top: 6px solid var(--lime); border-radius: 16px; padding: 24px 26px 26px; box-shadow: 0 4px 24px rgba(0,0,0,.2); font-family: var(--M); font-size: 15px; line-height: 1.6;}
-.kcr .kc-card :focus-visible {outline: 3px solid var(--purple-mid); outline-offset: 3px;}
-.kcr .kc-card .tag {font-family: var(--M); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lime-dk);}
-.kcr .kc-card h3 {font-family: var(--S); font-weight: 800; font-size: clamp(26px, 3vw, 34px); line-height: 1.02; letter-spacing: -.01em; margin: 8px 0 10px; text-transform: none;}
-.kcr .kc-card h3:focus {outline: none;}
-.kcr .kc-card p + p {margin-top: 10px;}
-.kcr .kc-card .desc {color: var(--light-text);}
-.kcr .choices {margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;}
-@media (max-width: 420px) {
-.kcr .choices {grid-template-columns: 1fr;}
+
+@media (max-width: 599px) {
+.kcr .kx-band-s { display: none; }
+.kcr .kx-cap { min-height: 6em; }
 }
-.kcr .ch {display: grid; gap: 2px; text-align: left; padding: 12px 14px; min-height: 64px; border-radius: 8px; border: 1.5px solid var(--light-bdr); border-left: 6px solid; background: #fff; font-family: var(--M); transition: background .15s, transform .15s;}
-.kcr .ch:hover {transform: translateY(-1px);}
-.kcr .ch b {font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;}
-.kcr .ch small {font-size: 12.5px; color: var(--light-muted); line-height: 1.35;}
-.kcr .ch.k {border-left-color: var(--lime);}
-.kcr .ch.k:hover {background: rgba(136,194,62,.1);}
-.kcr .ch.c {border-left-color: var(--pink);}
-.kcr .ch.c:hover {background: rgba(232,53,88,.07);}
-.kcr .ch.r {border-left-color: var(--amber);}
-.kcr .ch.r:hover {background: rgba(245,197,64,.14);}
-.kcr .keys {margin-top: 10px; font-size: 12.5px; color: var(--light-muted);}
-.kcr .res {display: inline-flex; align-items: center; gap: 8px; font-family: var(--M); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 12px; border-radius: 4px;}
-.kcr .res.ok {background: rgba(136,194,62,.16); color: var(--lime-dk); border: 1px solid rgba(74,122,26,.35);}
-.kcr .res.no {background: rgba(232,53,88,.1); color: var(--pink-dk); border: 1px solid rgba(176,26,51,.3);}
-.kcr .calls {font-size: 14px; color: var(--light-muted); margin-top: 4px;}
-.kcr .calls b {color: var(--light-text);}
-.kcr .pr-box {margin-top: 14px; border-left: 4px solid var(--purple-mid); background: var(--light-bg); border-radius: 0 8px 8px 0; padding: 10px 14px;}
-.kcr .pr-box .t {font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5C3A75;}
-.kcr .fix-box {margin-top: 10px; border-left: 4px solid var(--amber); background: rgba(245,197,64,.12); border-radius: 0 8px 8px 0; padding: 10px 14px;}
-.kcr .fix-box .t {font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7A5A00;}
-.kcr .go {margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;}
-.kcr .btn-l {display: inline-flex; align-items: center; min-height: 46px; background: var(--lime); color: #000; font-family: var(--M); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 10px 22px; border-radius: 6px;}
-.kcr .btn-o {display: inline-flex; align-items: center; min-height: 46px; border: 1.5px solid var(--light-bdr); color: var(--light-text); font-family: var(--M); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 10px 18px; border-radius: 6px; background: #fff;}
-.kcr .score {font-family: var(--S); font-weight: 900; font-size: 64px; line-height: .9; color: var(--light-text);}
-.kcr .score span {color: var(--lime-dk);}
-.kcr .sumlist {margin-top: 14px; display: grid; gap: 0; list-style: none;}
-.kcr .sumlist li {display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--light-bdr); font-size: 14px; line-height: 1.45;}
-.kcr .sumlist .m {font-weight: 700; font-size: 16px;}
-.kcr .sumlist .m.ok {color: var(--lime-dk);}
-.kcr .sumlist .m.no {color: var(--pink-dk);}
-.kcr .sumlist .p {display: block; font-size: 12.5px; color: var(--light-muted);}
 @media (max-width: 640px) {
-.kcr .dm {padding: 26px 14px 16px;}
-.kcr .kc-card {padding: 20px 16px 20px;}
-.kcr .score {font-size: 52px;}
+.kcr .kx { padding: 12px 12px 14px; }
+.kcr .kx-body { padding: 10px 12px 14px; }
+.kcr .kx-band { padding: 10px 12px; }
+.kcr .kx-job { margin: 10px 12px 0; }
+.kcr .kx-intro-card { padding: 22px 18px; }
+.kcr .kx-meter { flex-basis: 110px; }
+}
+@media (max-width: 379px) {
+.kcr .vote { flex-direction: column; gap: 2px; font-size: 15px; }
+.kcr .vote kbd { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-.kcr [data-a], .kcr .anim-play [data-a] {animation: none !important;}
-.kcr .el, .kcr .ch {transition: none;}
-}</style>
+.kcr [data-a], .kcr .anim-play [data-a], .kcr .hit .chip.pop { animation: none !important; }
+.kcr .el, .kcr .kx-intro, .kcr .kx-meter span, .kcr .vote, .kcr .mess.done .el.gone { transition: none !important; }
+}
+</style>

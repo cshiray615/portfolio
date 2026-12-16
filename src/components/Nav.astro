@@ -60,7 +60,9 @@ function isActive(href: string): boolean {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    /* 95% keeps the small eyebrow text at 4.5:1 or better over any content scrolling
+       under the nav: worst case 5.03:1 on white in dark mode, 4.62:1 on black in light. */
+    background: color-mix(in oklab, var(--bg) 95%, transparent);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--divider);
   }
@@ -292,17 +294,16 @@ function isActive(href: string): boolean {
   // ---- Copy-email-to-clipboard with toast ----
   // Single toast element, reused across triggers. Uses transition (not keyframes)
   // so a rapid second click retargets the timer instead of re-animating from zero.
-  let toastEl: HTMLDivElement | null = null;
+  // The empty live region is added on page load, not on the first click: some
+  // screen readers skip the first message in a live region that was just added.
+  const toastEl = document.createElement('div');
+  toastEl.className = 'nav-toast';
+  toastEl.setAttribute('role', 'status');
+  toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
   let toastTimer: number | null = null;
 
   function showToast(message: string, anchor?: HTMLElement) {
-    if (!toastEl) {
-      toastEl = document.createElement('div');
-      toastEl.className = 'nav-toast';
-      toastEl.setAttribute('role', 'status');
-      toastEl.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toastEl);
-    }
     toastEl.textContent = message;
 
     // Anchor the toast next to the trigger button. Pick above vs below based
@@ -328,7 +329,7 @@ function isActive(href: string): boolean {
     toastEl.setAttribute('data-visible', 'true');
     if (toastTimer !== null) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
-      toastEl?.setAttribute('data-visible', 'false');
+      toastEl.setAttribute('data-visible', 'false');
     }, 2200);
   }
 
