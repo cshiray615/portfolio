@@ -3,9 +3,9 @@ import Base from '~/layouts/Base.astro';
 import CaseStudyHero from '~/components/case-study/CaseStudyHero.astro';
 import CaseNavigation from '~/components/case-study/CaseNavigation.astro';
 import Lightbox from '~/components/case-study/Lightbox.astro';
+import ClosingQuote from '~/components/ClosingQuote.astro';
 import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
-import { byWorkOrder } from '~/lib/case-order';
+import { byWorkOrder, getPublishedCaseStudies } from '~/lib/case-order';
 
 type CaseEntry = CollectionEntry<'case-studies'>;
 
@@ -18,7 +18,7 @@ const { data } = caseStudy;
 
 // Previous and next follow the Work page order and wrap around at the ends,
 // so every case study links to its neighbors in the list.
-const ordered = (await getCollection('case-studies')).sort(byWorkOrder) as CaseEntry[];
+const ordered = (await getPublishedCaseStudies()).sort(byWorkOrder) as CaseEntry[];
 const i = ordered.findIndex((c) => c.id === caseStudy.id);
 const n = ordered.length;
 const prevEntry: CaseEntry | null = n > 1 ? ordered[(i - 1 + n) % n] : null;
@@ -28,6 +28,7 @@ const nextEntry: CaseEntry | null = n > 1 ? ordered[(i + 1) % n] : null;
 <Base title={`${data.title} · Casey Shiray`} description={data.tagline ?? data.summary.problem}>
   <CaseStudyHero caseStudy={caseStudy} />
   <slot />
+  <ClosingQuote page={caseStudy.id} seed={i} exclude={['about', caseStudy.id]} accent={data.accent} />
   <CaseNavigation prev={prevEntry} next={nextEntry} />
   <Lightbox />
 </Base>

@@ -1,0 +1,617 @@
+---
+// Playable recreation of Practice Run. The bakery, the skill, and all five
+// behaviors are made up, and every reply and piece of feedback is scripted.
+// No AI and no network calls. All CSS is scoped under .prd and all ids start
+// with prd- so nothing leaks into the rest of the site.
+---
+
+<section class="cs-block prd" aria-labelledby="prd-title">
+  <div class="container">
+    <div class="prd-intro">
+      <h2 class="prd-label">Try it</h2>
+      <h3 class="prd-title" id="prd-title">Play a Practice Run</h3>
+      <p class="prd-lead">Choose a response and it types itself into the chat. The coach panel on the right marks each behavior you show, or gives feedback when you miss one. On a phone the panel sits under the chat. It takes about a minute.</p>
+      <div class="made-row"><span class="pill--made">Made-up scenario</span><span class="pill--made pill--rec">Recreation, not the live app</span></div>
+    </div>
+    <div class="pr" role="region" aria-label="Practice Run recreation">
+      <div class="pr-hdr">
+        <div class="pr-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Skill Passport</div>
+        <span class="pr-mode">Practice</span>
+        <span class="pr-prog" id="prd-prog"><span class="segs" aria-hidden="true"><i></i><i></i></span><span id="prd-progTxt">Moment 1 of 2</span></span>
+        <div class="pr-user"><span class="nm">You · Shift supervisor</span><span class="pr-av" aria-hidden="true">You</span></div>
+      </div>
+      <div class="pr-body">
+        <div class="pr-main" id="prd-main">
+          <div class="pr-bar">
+            <div class="left"><b>Two Bakers Short</b><span class="chip blue">Practice · not scored</span><span class="chip orange">Made-up scenario</span></div>
+            <div class="right"><span class="toggle">Practice Run<i aria-hidden="true"></i></span><button class="btn sm endb" type="button" id="prd-endBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg><span id="prd-endTxt">End practice and see results</span></button></div>
+          </div>
+          <div class="pr-grid two">
+            <div class="panel">
+              <div class="msgs" id="prd-msgs" role="log" aria-live="polite" aria-label="Practice conversation" tabindex="0" data-lenis-prevent></div>
+              <div class="replies" id="prd-replies"></div>
+              <div class="composer"><label class="vh" for="prd-cbox">Your response</label><textarea class="cbox" id="prd-cbox" rows="1" readonly placeholder="Choose a response above"></textarea><button class="send" id="prd-send" type="button" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div>
+              <p class="endhint" id="prd-endHint">You can end any time to see your results.</p>
+            </div>
+            <aside class="panel coach" aria-label="Practice Run coach">
+              <div class="coach-hd"><div class="coach-av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></div><div><b>Practice Run</b><span>Watching decision-making behaviors</span></div><span class="live">Live</span></div>
+              <div class="trk"><div class="trk-row"><span>Decision making</span><span><i data-b="FC"></i><i data-b="AP"></i><i data-b="MO"></i><i data-b="TO"></i><i data-b="TL"></i></span></div><div class="trk-legend" aria-hidden="true"><span><i class="d"></i>Demonstrated</span><span><i class="c"></i>Feedback given</span><span><i></i>Not seen yet</span></div></div>
+              <div class="feed" id="prd-feed" data-lenis-prevent></div>
+              <div class="vh" aria-live="polite" id="prd-coachLog"></div>
+            </aside>
+          </div>
+        </div>
+        <div class="sum-layer" id="prd-sumLayer" role="dialog" aria-modal="true" aria-labelledby="prd-sumh" hidden data-lenis-prevent><div class="ps" id="prd-sum"></div></div>
+      </div>
+    </div>
+    <p class="prd-note">Recreation of Practice Run. The bakery, the skill, and all five behaviors are made up, and none of the wording comes from a real rubric. Every response and every piece of feedback is scripted. There is no AI, and nothing you choose is sent anywhere.</p>
+  </div>
+</section>
+
+<script>
+// @ts-nocheck
+// Recreation of Practice Run. Made-up scenario, made-up skill, made-up behaviors.
+// Every reply and every piece of feedback is scripted. No AI and no network calls.
+const root = document.querySelector('.prd');
+if (root) (() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SKILL = 'Decision making';
+// Made-up module names and lengths for the "Suggested training" lines.
+const BEH = [
+  { id: 'FC', name: 'Checks the facts before deciding', tip: 'Next time, check who is out and what is due first.', train: 'Facts Before Fixes · 10 min' },
+  { id: 'AP', name: 'Asks the people doing the work', tip: 'Next time, ask the team what they can spare.', train: 'Asking the Floor · 8 min' },
+  { id: 'MO', name: 'Lays out more than one option', tip: 'Next time, name two fixes before you pick one.', train: 'Two Ways to Fix It · 12 min' },
+  { id: 'TO', name: 'Says what each choice costs', tip: 'Next time, say what your fix costs.', train: 'Naming the Tradeoff · 10 min' },
+  { id: 'TL', name: 'Tells the team what changed and why', tip: 'Next time, tell the team what changed and why.', train: 'Telling the Team Why · 8 min' },
+];
+// Part of the same made-up skill, but this short scenario never tests them,
+// so they always show as Not demonstrated with a suggested module.
+const UNTESTED = [
+  { name: 'Plans for the next rush before it hits', train: 'Planning Ahead for Busy Days', len: '15 min', desc: 'Spot the next crunch and line up help before it starts.' },
+  { name: 'Checks back to see if the fix worked', train: 'Following Up on a Fix', len: '10 min', desc: 'Pick one thing to check after a change, and when to check it.' },
+];
+const SETUP = "You supervise the morning shift at Maple Street Bakery, a made-up bakery. Two of your eight bakers called out sick. Your lead baker stops you at 5:45 AM.";
+const ORDERS = `<div class="who">Call-out list and today's orders</div><ul><li>Out today: 2 bakers, both on the bread team.</li><li>Due first: 40 sourdough loaves for the cafés at 9:00 AM.</li><li>Pastry team: 3 people in, and today's pastry order is light.</li></ul>`;
+const MOMENTS = [
+  {
+    lead: "We're two bakers short. Let's drop the sourdough order today and tell the cafés it isn't coming.",
+    choices: [
+      { text: "Okay, drop the sourdough. I'll call the cafés.", weak: true, ids: ['FC'],
+        fb: { did: "You took the first fix before checking who is out and what is due.",
+              good: "Check the call-out list and today's orders before you cut anything.",
+              why: "The cafés plan their day around this order. A cut you didn't need costs you a customer." } },
+      { text: "Before we cut anything, who called out, and what's due first?", ids: ['FC'],
+        replies: [['ai', ORDERS]],
+        items: [{ id: 'FC', ev: "You asked who is out and what is due before cutting anything." }] },
+      { text: "Let me check the call-out list and today's orders. Then let's ask the pastry team if anyone can help with bread.", ids: ['FC', 'AP'],
+        replies: [['ai', ORDERS], ['stake', `<div class="who">Pastry team</div>"Our order is light today. One of us can shape loaves until 8."`]],
+        items: [{ id: 'FC', ev: "You checked the call-out list and the orders first." }, { id: 'AP', ev: "You asked the pastry team what they could spare." }] },
+    ],
+  },
+  {
+    lead: "The pastry team can spare one person until 8. What do you want to do?",
+    choices: [
+      { text: "Move one pastry baker to bread until 8, and push the croissant bake to 9. I'll tell the pastry team and the cafés what changed.", ids: ['TO', 'TL'],
+        replies: [['stake', `<div class="who">Lead baker</div>Got it. I'll set that up.`]],
+        items: [{ id: 'TO', ev: "You said the croissant bake moves to 9." }, { id: 'TL', ev: "You planned to tell the pastry team and the cafés." }] },
+      { text: "Two options: move a pastry baker to bread until 8, or ask the prep cook to stay late. The first pushes croissants to 9. The second costs overtime. I'll go with the first and tell both teams why.", ids: ['MO', 'TO', 'TL'],
+        replies: [['stake', `<div class="who">Lead baker</div>Makes sense. I'll set that up.`]],
+        items: [{ id: 'MO', ev: "You named two ways to cover the gap." }, { id: 'TO', ev: "You said what each one costs: a later croissant bake or overtime." }, { id: 'TL', ev: "You planned to tell both teams why." }] },
+      { text: "Just have everyone work faster today.", weak: true, ids: ['MO'],
+        fb: { did: "You asked for more effort, but not for a plan.",
+              good: "Name two ways to cover the gap, and what each one costs.",
+              why: "\"Work faster\" gives the team nothing new to do." } },
+    ],
+  },
+];
+const KEYS = ['A', 'B', 'C'];
+const $ = (s) => root.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bname = (id) => BEH.find((b) => b.id === id).name;
+const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
+const msgs = $('#prd-msgs'), replies = $('#prd-replies'), cbox = $('#prd-cbox'), send = $('#prd-send'), sum = $('#prd-sum');
+const layer = $('#prd-sumLayer'), prMain = $('#prd-main'), endBtn = $('#prd-endBtn'), endTxt = $('#prd-endTxt'), endHint = $('#prd-endHint');
+const feed = $('#prd-feed');
+let mi = 0, picked = -1, busy = false, rec = [], lastMe = null;
+let endReq = false, autoT = 0, opener = null, finished = false;
+const AUTO_MS = 2600; // reading time for the last coach card before results open on their own
+
+// Header progress: "Moment 1 of 2", then "Practice done".
+function setProg() {
+  root.querySelectorAll('#prd-prog .segs i').forEach((s, j) => { s.className = finished || j < mi ? 'done' : j === mi ? 'on' : ''; });
+  $('#prd-progTxt').textContent = finished ? 'Practice done' : `Moment ${mi + 1} of ${MOMENTS.length}`;
+}
+// Call when a step finishes. If the reader asked to end mid-step, open results now.
+function idle() { busy = false; if (endReq) { endReq = false; showSummary(); } }
+
+function scroll(el) { el.scrollTop = el.scrollHeight; }
+function grow() { cbox.style.height = 'auto'; if (cbox.value) cbox.style.height = Math.min(cbox.scrollHeight + 3, 120) + 'px'; }
+function addMsg(cls, html) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls; d.innerHTML = html;
+  msgs.appendChild(d); scroll(msgs); return d;
+}
+async function typing(ms = 800) {
+  const d = document.createElement('div');
+  d.className = 'msg ai';
+  d.setAttribute('role', 'status');
+  d.innerHTML = '<span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="vh">Typing</span>';
+  msgs.appendChild(d); scroll(msgs);
+  await wait(ms); d.remove();
+}
+function setDot(id, st) {
+  root.querySelectorAll(`[data-b="${id}"]`).forEach((i) => {
+    if (i.classList.contains('done')) return;
+    i.classList.remove('coached'); i.classList.add(st);
+    const lab = st === 'done' ? 'Demonstrated' : 'Feedback given';
+    i.setAttribute('aria-label', `${bname(id)}: ${lab}`);
+  });
+}
+
+// Coach cards in the side panel.
+function coachIntro() {
+  const text = `I'm watching for five ${SKILL.toLowerCase()} behaviors. I'll check in when I see one, good or not yet. Work it the way you would on a real shift.`;
+  panelCard({ kind: 'intro', sum: 'Watching behaviors', text });
+}
+function coachFeedback(c) { panelCard({ kind: 'coachm', beh: bname(c.ids[0]), ...c.fb, retry: true }); }
+function coachGood(c) { panelCard({ kind: 'good', items: c.items }); }
+function panelCard(c) {
+  feed.querySelectorAll('.cc').forEach((x) => x.classList.add('collapsed'));
+  const tag = { intro: 'Practice Run', coachm: 'Feedback given', good: 'Demonstrated' }[c.kind];
+  let h = `<div class="cc-top"><span class="cc-tag">${tag}</span>${c.kind === 'coachm' ? `<span class="cc-cap">${SKILL}</span>` : ''}</div>`;
+  if (c.beh) h += `<div class="cc-beh">${esc(c.beh)}</div>`;
+  const s = c.sum || (c.items ? c.items.map((it) => bname(it.id)).join(' · ') : c.beh);
+  h += `<div class="cc-sum">${esc(s)}</div>`;
+  if (c.text) h += `<div class="cc-row">${esc(c.text)}</div>`;
+  if (c.did) h += `<div class="cc-row"><b class="l">What you did</b>${esc(c.did)}</div>`;
+  if (c.good) h += `<div class="cc-row wgl"><b class="l">What good looks like</b>${esc(c.good)}</div>`;
+  if (c.why) h += `<div class="cc-row"><b class="l">Why it matters</b>${esc(c.why)}</div>`;
+  (c.items || []).forEach((it) => { h += `<div class="cc-row item"><b class="l">${SKILL}</b><div class="cc-beh">${esc(bname(it.id))}</div><div class="ev">${esc(it.ev)}</div></div>`; });
+  if (c.retry) h += `<button class="btn sm cc-retry" type="button">Try that again</button>`;
+  const d = document.createElement('div');
+  d.className = 'cc ' + c.kind; d.innerHTML = h;
+  const r = d.querySelector('.cc-retry'); if (r) r.onclick = retry;
+  feed.appendChild(d); scroll(feed);
+  $('#prd-coachLog').textContent = `${tag}. ${s}`;
+}
+
+// Response picker. The reader can't type freely; they choose a scripted response,
+// and it types itself into the input box and sends, the way the real chat does.
+const NOTE = '*These responses are scripted, but in the real Practice Run leaders type freely and an AI coach replies.';
+function renderReplies() {
+  const m = MOMENTS[mi];
+  picked = -1; cbox.value = ''; send.disabled = true; send.classList.remove('press');
+  replies.innerHTML = `<div class="lbl" id="prd-rl">Choose a response to type<span aria-hidden="true">*</span></div>` + m.choices.map((c, i) =>
+    `<button class="reply" type="button" aria-pressed="false" data-i="${i}" aria-describedby="prd-rl prd-rn"><span class="vh">Type response ${KEYS[i]}: </span>${esc(c.text)}</button>`).join('')
+    + `<p class="rnote" id="prd-rn">${NOTE}</p>`;
+  replies.querySelectorAll('.reply').forEach((b) => b.onclick = () => typeAndSend(+b.dataset.i, b));
+}
+async function typeAndSend(i, b) {
+  if (busy) return;
+  busy = true; picked = i;
+  replies.querySelectorAll('.reply').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); });
+  const text = MOMENTS[mi].choices[i].text;
+  cbox.classList.add('typing');
+  if (RM) { cbox.value = text; grow(); }
+  else {
+    const step = Math.max(12, Math.min(28, 1500 / text.length));
+    for (let n = 1; n <= text.length; n++) { cbox.value = text.slice(0, n); grow(); cbox.scrollTop = cbox.scrollHeight; await new Promise((r) => setTimeout(r, step)); }
+  }
+  cbox.classList.remove('typing');
+  send.disabled = false; send.classList.add('press');
+  await wait(380);
+  busy = false; doSend();
+}
+function actions(btns) {
+  replies.innerHTML = `<div class="actions">${btns.map((b, i) => `<button class="btn ${i ? 'ghost ' : ''}sm" type="button" data-act="${i}">${b[0]}</button>`).join('')}</div><p class="hint-below">The coach panel under the chat has your feedback.</p>`;
+  replies.querySelectorAll('[data-act]').forEach((el) => el.onclick = btns[+el.dataset.act][1]);
+  replies.querySelector('[data-act]').focus({ preventScroll: true });
+}
+async function doSend() {
+  if (picked < 0 || busy) return;
+  busy = true; send.disabled = true; send.classList.remove('press');
+  root.querySelectorAll('.cc-retry').forEach((b) => b.remove());
+  const m = MOMENTS[mi], c = m.choices[picked], r = rec[mi];
+  replies.innerHTML = '';
+  cbox.value = ''; grow();
+  lastMe = addMsg('me', esc(c.text)); lastMe.dataset.text = c.text;
+  r.tries.push(picked);
+  for (const [cls, html] of (c.replies || [])) { await typing(); addMsg(cls, html); }
+  await wait(450);
+  if (c.weak) {
+    c.ids.forEach((id) => { r.coached.add(id); setDot(id, 'coached'); });
+    coachFeedback(c);
+  } else {
+    r.shown = new Set(c.ids); r.final = picked;
+    r.ev = Object.fromEntries((c.items || []).map((it) => [it.id, it.ev]));
+    c.ids.forEach((id) => setDot(id, 'done'));
+    coachGood(c);
+  }
+  const last = mi === MOMENTS.length - 1;
+  if (c.weak) actions([['Try that again', retry], [last ? 'See your results' : 'Keep going', advance]]);
+  else if (!last) actions([['Next moment', advance]]);
+  else {
+    // Last moment done: results open on their own after a short pause.
+    actions([['See your results now', advance]]);
+    replies.insertAdjacentHTML('afterbegin', '<p class="done-note" role="status">Nice work. Your results open in a moment.</p>');
+    autoT = setTimeout(() => { if (!busy && !finished) advance(); }, AUTO_MS);
+  }
+  idle();
+}
+function retry() {
+  if (busy) return;
+  if (lastMe && !lastMe.classList.contains('retracted')) {
+    lastMe.classList.add('retracted');
+    lastMe.innerHTML = `<s>${esc(lastMe.dataset.text)}</s><small>You tried this again</small>`;
+  }
+  renderReplies();
+  replies.querySelector('.reply').focus();
+}
+async function advance() {
+  if (busy) return;
+  clearTimeout(autoT);
+  if (mi + 1 >= MOMENTS.length) return showSummary();
+  mi++; setProg();
+  busy = true; replies.innerHTML = '';
+  await typing();
+  addMsg('stake', `<div class="who">Lead baker</div>${esc(MOMENTS[mi].lead)}`);
+  renderReplies();
+  replies.querySelector('.reply').focus({ preventScroll: true });
+  idle();
+}
+
+// Results grid.
+function status(id) {
+  const shown = rec.some((r) => r.shown.has(id)), coached = rec.some((r) => r.coached.has(id));
+  return shown ? (coached ? 'dc' : 'd') : coached ? 'c' : 'n';
+}
+const BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+function showSummary() {
+  clearTimeout(autoT);
+  const from = document.activeElement;
+  opener = from && from !== document.body && !layer.contains(from) ? from : null;
+  finished = true; setProg();
+  endTxt.textContent = 'See your results'; endHint.hidden = true;
+  replies.innerHTML = `<div class="lbl">Practice done</div><div class="actions"><button class="btn sm" type="button" id="prd-reopen">See your results</button><button class="btn ghost sm" type="button" id="prd-again">Start over</button></div>`;
+  $('#prd-reopen').onclick = () => openLayer();
+  $('#prd-again').onclick = restart;
+  const ev = (id) => { for (let i = rec.length - 1; i >= 0; i--) if (rec[i].ev && rec[i].ev[id]) return rec[i].ev[id]; return ''; };
+  const row = (chip, sub, name, line, cls = '') => `<li class="ps-row"><div class="ps-st">${chip}${sub}</div><div><div class="ps-nm">${esc(name)}</div><div class="ps-q${cls}">${line}</div></div></li>`;
+  const DEM = '<span class="chip green">Demonstrated</span>', FB = '<span class="chip orange">Feedback given</span>', ND = '<span class="chip gray">Not demonstrated</span>';
+  const rows = BEH.map((b) => {
+    const s = status(b.id);
+    if (s === 'd') return row(DEM, '', b.name, esc(ev(b.id)));
+    if (s === 'dc') return row(DEM, '<small class="ps-sub">Feedback given</small>', b.name, esc(ev(b.id)));
+    if (s === 'c') return row(FB, '', b.name, esc(b.tip), ' tip');
+    return row(ND, '', b.name, `<b>Suggested training:</b> ${esc(b.train)}`, ' tr');
+  }).concat(UNTESTED.map((u) => row(ND, '', u.name, `<b>Suggested training:</b> ${esc(u.train)} · ${esc(u.len)}`, ' tr'))).join('');
+  const n = BEH.filter((b) => status(b.id).startsWith('d')).length;
+  // The recommendation ties to the first behavior that wasn't demonstrated.
+  const gapB = BEH.find((b) => !status(b.id).startsWith('d'));
+  const reco = gapB ? { name: gapB.name, train: gapB.train.split(' · ')[0], len: gapB.train.split(' · ')[1], desc: gapB.tip } : { name: UNTESTED[0].name, train: UNTESTED[0].train, len: UNTESTED[0].len, desc: UNTESTED[0].desc };
+  sum.innerHTML = `<button class="ps-x" type="button" data-close aria-label="Back to the conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h3 class="ps-h" id="prd-sumh" tabindex="-1">Practice summary</h3>
+    <div class="ps-subline">Two Bakers Short · ${SKILL} · Practice · not scored</div>
+    <p class="ps-count">You showed ${n} of the 5 behaviors this scenario tests. The skill, behaviors, and training are made up.</p>
+    <div class="ps-grid">
+      <div><div class="ps-eb">Behaviors you showed</div><ul class="ps-list">${rows}</ul></div>
+      <div class="ps-reco"><div class="ps-eb">Recommended training</div><div class="ps-tie">Tied to: <b>${esc(reco.name)}</b></div>
+        <div class="ps-card"><div class="ps-src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Learning library · ${esc(reco.len)}</div><b>${esc(reco.train)}</b><span>${esc(reco.desc)}</span></div>
+      </div>
+    </div>
+    <div class="ps-actions"><button class="btn ghost sm" type="button" data-close>${BACK_SVG}Back to the conversation</button><button class="btn sm" type="button" id="prd-again2">Start over</button></div>`;
+  sum.querySelectorAll('[data-close]').forEach((b) => b.onclick = closeLayer);
+  $('#prd-again2').onclick = restart;
+  openLayer(opener);
+}
+
+// The results layer sits on top of the chat and coach panel, inside the module.
+const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+function openLayer(from) {
+  if (from === undefined) { const a = document.activeElement; opener = a && a !== document.body ? a : null; }
+  layer.hidden = false; prMain.inert = true; layer.scrollTop = 0;
+  $('#prd-sumh').focus({ preventScroll: true });
+  const top = layer.getBoundingClientRect().top;
+  if (top < 0 || top > innerHeight * 0.4) $('.pr').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+}
+function closeLayer(refocus = true) {
+  if (layer.hidden) return;
+  layer.hidden = true; prMain.inert = false;
+  if (refocus === false) return;
+  // Return focus to whatever opened the layer. If that button is gone (auto-open), use "See your results".
+  const back = opener && opener.isConnected && opener.offsetParent ? opener : $('#prd-reopen') || endBtn;
+  back.focus({ preventScroll: true });
+}
+layer.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); closeLayer(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...layer.querySelectorAll(FOCUSABLE)];
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+async function start() {
+  clearTimeout(autoT); closeLayer(false);
+  busy = true; mi = 0; lastMe = null; finished = false; endReq = false; opener = null;
+  setProg(); endTxt.textContent = 'End practice and see results'; endHint.hidden = false;
+  rec = MOMENTS.map(() => ({ shown: new Set(), coached: new Set(), tries: [], final: -1, ev: {} }));
+  msgs.innerHTML = ''; sum.innerHTML = ''; feed.innerHTML = '';
+  root.querySelectorAll('[data-b]').forEach((i) => { i.className = ''; i.setAttribute('aria-label', `${bname(i.dataset.b)}: Not seen yet`); });
+  replies.innerHTML = ''; cbox.value = ''; send.disabled = true;
+  addMsg('ai', `<div class="who">Scenario · made up</div>${esc(SETUP)}`);
+  await wait(500);
+  coachIntro();
+  await typing(700);
+  addMsg('stake', `<div class="who">Lead baker</div>${esc(MOMENTS[0].lead)}`);
+  renderReplies();
+  idle();
+}
+// Start over from a button: go back to the chat and put focus on the first response.
+async function restart() { await start(); const r = replies.querySelector('.reply'); if (r) r.focus({ preventScroll: true }); }
+send.onclick = doSend;
+cbox.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); } });
+// Ending mid-step waits for that step to finish, then opens results.
+endBtn.onclick = () => { if (finished) return openLayer(); if (busy) { endReq = true; endTxt.textContent = 'Opening your results…'; } else showSummary(); };
+root.querySelectorAll('.trk-row [data-b]').forEach((i) => i.setAttribute('role', 'img'));
+start();
+})();
+</script>
+
+<style is:global>
+.prd .made-row {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;}
+.prd .pill--made {display: inline-block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--lime); color: var(--text);}
+.prd .pill--rec {background: var(--lavender);}
+.prd .vh {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+.prd .pr {--ink:#161D26; --surface:#F7FBFF; --subtle:#FAFBFC; --white:#FFFFFF;
+  --info:#0578FF; --info-dark:#0460CC; --ok:#49C27C; --ok-dark:#0F7A43; --ok-bg:#EFFAF4;
+  --warn:#FF6200; --warn-dark:#B34700; --warn-bg:#FFF8F0; --accent-blue:#E5F2FF; --purple:#7C3AED;
+  --t2:#3D444D; --muted:#5A6169; --border:rgba(22,29,38,.1); --border-2:rgba(22,29,38,.16);
+  --shadow-sm:0 2px 8px -2px rgba(11,12,12,.08),0 1px 2px -1px rgba(11,12,12,.06);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); background: var(--surface); border-radius: 16px; overflow: hidden;
+  border: 1.5px solid var(--divider); box-shadow: 6px 6px 0 var(--plum);
+  container-type: inline-size; font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;}
+.prd .pr :focus-visible {outline: 3px solid var(--info); outline-offset: 2px; border-radius: 8px;}
+.prd .pr-hdr {background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px;}
+.prd .pr-brand {display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; letter-spacing: .02em;}
+.prd .pr-brand svg {width: 22px; height: 22px; color: #FFB547; flex: none;}
+.prd .pr-mode {font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(5,120,255,.22); color: #BFDCFF; border: 1px solid rgba(5,120,255,.45);}
+.prd .pr-user {display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .95;}
+.prd .pr-av {width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: #2B3542; color: #fff; border: 2px solid rgba(255,255,255,.25); flex: none;}
+.prd .pr-bar {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 16px 0;}
+.prd .pr-bar .left {display: flex; flex-wrap: wrap; align-items: center; gap: 8px;}
+.prd .pr-bar .left b {font-size: 18px; letter-spacing: .01em;}
+.prd .pr-bar .right {display: flex; align-items: center; gap: 10px;}
+.prd .chip {display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF1F4; color: var(--t2); white-space: nowrap;}
+.prd .chip.blue {background: var(--accent-blue); color: var(--info-dark);}
+.prd .chip.orange {background: var(--warn-bg); color: var(--warn-dark); border: 1px solid rgba(255,98,0,.3);}
+.prd .chip.green {background: var(--ok-bg); color: var(--ok-dark); border: 1px solid rgba(15,122,67,.25);}
+.prd .chip.gray {background: #F1F3F5; color: var(--muted);}
+.prd .toggle {display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--t2);}
+.prd .toggle i {width: 36px; height: 20px; border-radius: 99px; background: var(--ok); position: relative; display: inline-block;}
+.prd .toggle i::after {content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff;}
+.prd .btn {display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700; background: var(--info-dark); color: #fff; font-family: inherit; transition: transform var(--dur-fast) var(--ease-out);}
+.prd .btn:hover {transform: translateY(-1px);}
+.prd .btn.ghost {background: #fff; color: var(--ink); border: 1.5px solid var(--border-2);}
+.prd .btn.sm {padding: 7px 12px; min-height: 38px; font-size: 14px;}
+.prd .btn[disabled] {opacity: .45; cursor: not-allowed; transform: none;}
+.prd .pr-grid {display: grid; gap: 14px; padding: 12px 16px 16px;}
+@container (min-width: 660px) {
+.prd .pr-grid.two {grid-template-columns: minmax(0, 1fr) 270px;}
+}
+.prd .panel {background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; overflow: hidden; min-width: 0;}
+.prd .msgs {height: 400px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;}
+.prd .msg {max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: 15px; line-height: 1.48; animation: prd-msgIn var(--dur-slow) var(--ease-out) both;}
+@keyframes prd-msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.prd .msg.ai {background: #F1F4F7; align-self: flex-start; border-top-left-radius: 4px;}
+.prd .msg.stake {background: var(--accent-blue); align-self: flex-start; border-top-left-radius: 4px; border: 1px solid rgba(5,120,255,.2);}
+.prd .msg.me {background: var(--info-dark); color: #fff; align-self: flex-end; border-top-right-radius: 4px;}
+.prd .msg.me.retracted {background: #C9D3DE; color: #3D444D;}
+.prd .msg.me.retracted s {text-decoration-color: rgba(61,68,77,.6);}
+.prd .msg.me.retracted small {display: block; font-size: 12px; font-weight: 700; margin-top: 6px; color: var(--t2);}
+.prd .msg .who {font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px;}
+.prd .msg.stake .who {color: var(--info-dark);}
+.prd .msg ul {margin: 4px 0 0; padding-left: 18px; list-style: disc;}
+.prd .msg li {margin: 3px 0;}
+.prd .dots3 {display: inline-flex; gap: 5px; padding: 4px 2px;}
+.prd .dots3 i {width: 8px; height: 8px; border-radius: 50%; background: #9AA3AD; animation: prd-bob 1s infinite;}
+.prd .dots3 i:nth-child(2) {animation-delay: .15s;}
+.prd .dots3 i:nth-child(3) {animation-delay: .3s;}
+@keyframes prd-bob { 0%,100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.prd .replies {border-top: 1px solid var(--border); padding: 12px 14px 0; display: grid; gap: 8px;}
+.prd .replies .lbl {font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);}
+.prd .reply {text-align: left; padding: 9px 12px; border-radius: 12px; border: 1.5px solid rgba(5,120,255,.3); background: #fff; color: var(--ink); font-size: 14px; line-height: 1.4; min-height: 44px; font-family: inherit; transition: background var(--dur-fast), border-color var(--dur-fast);}
+.prd .reply:hover {background: #F5FAFF; border-color: var(--info);}
+.prd .reply[aria-pressed="true"] {background: var(--accent-blue); border-color: var(--info-dark); box-shadow: inset 0 0 0 1px var(--info-dark);}
+.prd .actions {display: flex; flex-wrap: wrap; gap: 8px;}
+.prd .composer {padding: 10px 14px 14px; display: flex; gap: 10px; align-items: flex-end;}
+.prd .cbox {flex: 1; min-width: 0; min-height: 46px; max-height: 120px; resize: none; border: 1.5px solid var(--border-2); border-radius: 10px; padding: 11px 14px; font: inherit; font-size: 15px; line-height: 1.4; color: var(--ink); background: #fff;}
+.prd .cbox::placeholder {color: #8A9099;}
+.prd .cbox:focus {outline: none; border-color: var(--info); box-shadow: 0 0 0 3px rgba(5,120,255,.15);}
+.prd .send {width: 46px; height: 46px; border-radius: 10px; border: 0; background: var(--info-dark); color: #fff; display: grid; place-items: center; flex: none;}
+.prd .send[disabled] {opacity: .45; cursor: not-allowed;}
+.prd .send svg {width: 20px; height: 20px;}
+.prd .coach-hd {padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center;}
+.prd .coach-av {width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--info) 0%, var(--purple) 100%); color: #fff; display: grid; place-items: center; flex: none;}
+.prd .coach-av svg {width: 20px; height: 20px;}
+.prd .coach-hd b {font-size: 16px; display: block;}
+.prd .coach-hd span {font-size: 12px; color: var(--muted); display: block; line-height: 1.3;}
+.prd .coach-hd .live {margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ok-dark); display: flex; align-items: center; gap: 6px;}
+.prd .coach-hd .live::before {content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(73,194,124,.25);}
+.prd .trk {padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--subtle);}
+.prd .trk-row {display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--t2);}
+.prd .trk-row i {width: 15px; height: 15px; border-radius: 50%; border: 2px solid #C9CED4; display: inline-block; margin-left: 5px; background: #fff; transition: all var(--dur-slow);}
+.prd .trk-row i.coached {border-color: var(--warn); background: var(--warn-bg); box-shadow: 0 0 0 3px rgba(255,98,0,.15);}
+.prd .trk-row i.done {border-color: var(--ok); background: var(--ok);}
+.prd .trk-legend {display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin-top: 6px;}
+.prd .trk-legend span {display: inline-flex; align-items: center; gap: 5px;}
+.prd .trk-legend i {width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 2px solid #C9CED4;}
+.prd .trk-legend i.c {border-color: var(--warn); background: var(--warn-bg);}
+.prd .trk-legend i.d {border-color: var(--ok); background: var(--ok);}
+.prd .feed {padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 420px;}
+@container (min-width: 660px) {
+.prd .feed {max-height: none; flex: 1;}
+.prd .two .panel.coach {max-height: 590px;}
+}
+.prd .cc {border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border); border-left-width: 4px; background: #fff; font-size: 14px; line-height: 1.45; flex: none; animation: prd-ccIn .4s var(--ease-out) both;}
+@keyframes prd-ccIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.prd .cc.intro {border-left-color: var(--purple); background: #F7F4FE;}
+.prd .cc.coachm {border-left-color: var(--warn); background: var(--warn-bg);}
+.prd .cc.good {border-left-color: var(--ok); background: var(--ok-bg);}
+.prd .cc-top {display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+.prd .cc-tag {font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;}
+.prd .cc.coachm .cc-tag {color: var(--warn-dark);}
+.prd .cc.good .cc-tag {color: var(--ok-dark);}
+.prd .cc.intro .cc-tag {color: var(--purple);}
+.prd .cc-cap {font-size: 11px; color: var(--muted); margin-left: auto; font-weight: 700;}
+.prd .cc-beh {font-weight: 700; margin: 5px 0 3px; font-size: 15px;}
+.prd .cc-row {margin-top: 8px;}
+.prd .cc-row b.l {display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--t2); margin-bottom: 2px;}
+.prd .cc-row.wgl {background: #fff; border: 1px solid rgba(15,122,67,.28); border-radius: 8px; padding: 8px 10px;}
+.prd .cc-row.wgl b.l {color: var(--ok-dark);}
+.prd .cc-row.item + .cc-row.item {border-top: 1px solid rgba(15,122,67,.18); padding-top: 8px;}
+.prd .cc-row .ev {color: var(--t2);}
+.prd .cc-retry {margin-top: 10px;}
+.prd .cc.collapsed {padding: 8px 12px;}
+.prd .cc.collapsed .cc-row, .prd .cc.collapsed .cc-retry, .prd .cc.collapsed .cc-body {display: none;}
+.prd .cc-sum {display: none; font-weight: 700; font-size: 13.5px; margin-top: 3px;}
+.prd .cc.collapsed .cc-sum {display: block;}
+.prd .cc.collapsed .cc-beh {display: none;}
+@container (max-width: 420px) {
+.prd .pr-hdr {padding: 9px 12px;}
+.prd .pr-mode {display: none;}
+.prd .pr-user .nm {display: none;}
+.prd .pr-bar {padding: 10px 12px 0;}
+.prd .pr-grid {padding: 10px 10px 12px;}
+.prd .msgs {height: 360px; padding: 12px;}
+.prd .msg {max-width: 92%;}
+.prd .toggle {display: none;}
+}
+@media (prefers-reduced-motion: reduce) {
+.prd .msg, .prd .cc, .prd .dots3 i {animation: none !important;}
+.prd .msgs {scroll-behavior: auto;}
+}
+.prd .hint-below {display: none; font-size: 13px; color: var(--muted);}
+@container (max-width: 659px) {
+.prd .hint-below {display: block;}
+}
+.prd .msg {max-width: min(86%, 680px);}
+@container (min-width: 960px) {
+.prd .pr-grid.two {grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; padding: 14px 20px 20px;}
+.prd .pr-bar {padding: 14px 20px 0;}
+.prd .msgs {height: 460px; padding: 20px;}
+.prd .two .panel.coach {max-height: 680px;}
+.prd .replies {grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;}
+.prd .replies .lbl, .prd .replies .rnote, .prd .replies .actions, .prd .replies .hint-below {grid-column: 1 / -1;}
+}
+.prd .rnote {margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted);}
+.prd .reply[disabled] {cursor: default; opacity: .55;}
+.prd .reply[disabled][aria-pressed="true"] {opacity: 1;}
+.prd .cbox {overflow-y: auto;}
+.prd .cbox.typing {border-color: var(--info); box-shadow: 0 0 0 3px rgba(5,120,255,.15);}
+.prd .send.press {animation: prd-sendPress .38s var(--ease-out);}
+@keyframes prd-sendPress { 0% { transform: scale(1); } 45% { transform: scale(.88); box-shadow: 0 0 0 4px rgba(5,120,255,.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+.prd .send.press {animation: none;}
+}
+.prd .pr-prog {display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; margin-right: auto; margin-left: 4px;}
+.prd .pr-prog .segs {display: inline-flex; gap: 3px;}
+.prd .pr-prog .segs i {width: 18px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.25); transition: background var(--dur-base);}
+.prd .pr-prog .segs i.on {background: #FFB547;}
+.prd .pr-prog .segs i.done {background: var(--ok);}
+.prd .endb {background: var(--ink); color: #fff; box-shadow: 0 2px 0 rgba(22,29,38,.35);}
+.prd .endb svg {width: 16px; height: 16px; flex: none;}
+.prd .endb:hover {background: #2B3542;}
+.prd .endhint {margin: -6px 14px 12px; font-size: 13px; color: var(--muted);}
+.prd .endhint[hidden] {display: none;}
+.prd .pr-body {position: relative;}
+.prd .pr-main[inert] {user-select: none;}
+.prd .sum-layer {position: absolute; inset: 0; z-index: 5; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 16px; background: rgba(22,29,38,.55); animation: prd-layerIn var(--dur-base) var(--ease-out) both;}
+.prd .sum-layer[hidden] {display: none;}
+@keyframes prd-layerIn { from { opacity: 0; } to { opacity: 1; } }
+.prd .done-note {font-size: 14px; color: var(--t2);}
+@container (min-width: 960px) {
+.prd .sum-layer {padding: 14px 20px 20px;}
+}
+@container (max-width: 420px) {
+.prd .pr-prog {font-size: 12px; gap: 6px;}
+.prd .pr-prog .segs i {width: 12px;}
+.prd .sum-layer {padding: 8px;}
+.prd .endb {flex: 1 1 auto;}
+.prd .pr-bar .right {flex: 1 1 100%; justify-content: flex-end;}
+}
+@media (prefers-reduced-motion: reduce) {
+.prd .sum-layer, .prd .sum-layer .ps {animation: none !important;}
+.prd .pr-prog .segs i {transition: none;}
+}
+/* Page chrome around the module, in the site's own tokens so it follows light and dark mode. */
+.prd { padding: 24px 0 48px; }
+.prd .prd-intro { max-width: 720px; margin-bottom: 24px; }
+.prd .prd-label { font-family: var(--font-mono); font-size: 18px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vermillion-ink); margin-bottom: 16px; }
+.prd .prd-title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 14px; }
+.prd .prd-lead { font-size: 18px; line-height: 1.6; margin-bottom: 14px; }
+.prd .prd-note { max-width: 720px; margin-top: 20px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; line-height: 1.5; color: var(--text-soft); }
+.prd .pill--made { color: #1D1D1F; }
+.prd .pr { box-shadow: 6px 6px 0 var(--tertiary-loud); }
+.prd .cc-row.item .cc-beh { margin-top: 0; }
+@media (max-width: 640px) { .prd { padding: 16px 0 40px; } }
+
+/* Results, styled like the Practice Run prototype's summary screen. */
+.prd .sum-layer { padding: 12px; }
+.prd .sum-layer .ps { position: relative; margin: 0; background: var(--surface); color: var(--ink); border-radius: 14px; padding: 18px 22px 16px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.5); animation: prd-psIn var(--dur-slow) var(--ease-out) both; }
+@keyframes prd-psIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.prd .ps-h { font-family: inherit; text-transform: none; font-size: 24px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; padding-right: 52px; }
+.prd .ps-h:focus { outline: none; }
+.prd .ps-subline { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.prd .ps-count { font-size: 13.5px; color: var(--t2); margin: 6px 0 10px; }
+.prd .ps-eb { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.prd .ps-grid { display: grid; gap: 14px; }
+.prd .ps-list { display: flex; flex-direction: column; gap: 6px; }
+.prd .ps-row { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.prd .ps-st .chip { font-size: 12px; padding: 3px 10px; }
+.prd .ps-sub { display: block; margin-top: 3px; padding-left: 4px; font-size: 12px; font-weight: 700; color: var(--warn-dark); }
+.prd .ps-nm { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.prd .ps-q { font-size: 13.5px; line-height: 1.35; color: var(--t2); margin-top: 1px; }
+.prd .ps-q.tip { color: var(--warn-dark); }
+.prd .ps-q.tr b { color: var(--ink); }
+.prd .ps-reco { align-self: start; background: var(--warn-bg); border: 1.5px solid rgba(255,98,0,.35); border-radius: 14px; padding: 14px 16px; }
+.prd .ps-reco .ps-eb { color: var(--warn-dark); }
+.prd .ps-tie { font-size: 14px; color: var(--t2); line-height: 1.4; }
+.prd .ps-tie b { color: var(--ink); }
+.prd .ps-card { margin-top: 10px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; font-size: 14px; }
+.prd .ps-card span { color: var(--muted); font-size: 13px; }
+.prd .ps-src { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--info-dark); }
+.prd .ps-src svg { width: 14px; height: 14px; }
+.prd .ps-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.prd .ps-actions svg { width: 16px; height: 16px; }
+.prd .ps-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: #EEF1F4; }
+.prd .ps-x:hover { background: #E2E6EA; }
+.prd .ps-x svg { width: 20px; height: 20px; }
+@container (min-width: 960px) { .prd .ps-grid { grid-template-columns: minmax(0, 1fr) 300px; } }
+@container (max-width: 520px) { .prd .ps-row { grid-template-columns: 1fr; gap: 4px; } .prd .sum-layer .ps { padding: 16px 14px 14px; } }
+
+/* Fixed-height window. The practice screen never grows or shrinks as messages,
+   coach cards, or response options change. The chat log, coach feed, and
+   response area scroll inside themselves, and the results layer fits inside
+   the same box. One height per container breakpoint. */
+.prd .pr-body { height: 1320px; }
+@container (max-width: 300px) { .prd .pr-body { height: 1520px; } }
+.prd .pr-main { height: 100%; display: flex; flex-direction: column; }
+.prd .pr-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) 330px; }
+.prd .pr-grid > .panel { min-height: 0; }
+.prd .msgs, .prd .two .panel .msgs { height: auto; flex: 1 1 0; min-height: 0; }
+.prd .replies { height: auto; max-height: 62%; flex: none; overflow-y: auto; align-content: start; padding-bottom: 10px; }
+.prd .composer { flex: none; }
+.prd .endhint { flex: none; }
+.prd .feed { max-height: none; flex: 1 1 0; min-height: 0; }
+.prd .two .panel.coach { max-height: none; }
+@container (min-width: 660px) {
+  .prd .pr-body { height: 860px; }
+  .prd .pr-grid { grid-template-rows: minmax(0, 1fr); }
+}
+@container (min-width: 960px) {
+  .prd .pr-body { height: 700px; }
+}
+
+</style>

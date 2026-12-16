@@ -25,7 +25,17 @@ if (hlPhrase && hlIndex !== -1) {
   after = '';
 }
 
+// Only the punctuation right after the highlight stays glued to it. Glue the
+// rest too and a title that starts with its highlight can't wrap, which ran
+// "Troubleshooting Guides for In-App Training." off the screen.
+const glued = after.match(/^\S*/)?.[0] ?? '';
+const rest = after.slice(glued.length);
+
 const quote = data.coverQuote;
+// Headline numbers for the summary block. The field is optional in the schema.
+const results = data.results ?? [];
+// One long value shrinks the whole row, so the numbers stay the same size.
+const longStats = results.some((r) => r.value.length > 7);
 
 
 
@@ -52,15 +62,32 @@ function isHighlight(part: string, word?: string): boolean {
     </div>
 
     <h1 class="cs-h1">
-      {before}<span class="title-tail"><span class={`hl hl--${data.accent} tilt-l`}>{last}</span>{after}</span>
+      {before}<span class="title-tail"><span class={`hl hl--flow hl--${data.accent}`}>{last}</span>{glued}</span>{rest}
     </h1>
 
     {data.tagline && <p class="cs-tagline">{data.tagline}</p>}
 
-    <div class="cs-meta">
-      <div><strong>Role</strong>{data.role}</div>
-      <div><strong>Year</strong>{data.year}</div>
-      <div><strong>Client</strong>{data.client}</div>
+    <div class="cs-sum">
+      {results.length > 0 && (
+        <div class={`cs-sum-stats${longStats ? ' cs-sum-stats--long' : ''}`}>
+          {results.map((r) => (
+            <div class="cs-sum-stat">
+              <b>{r.value}</b>
+              <span>{r.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <dl class="cs-sum-lines">
+        <div class="cs-sum-line cs-sum-line--role"><dt>My role</dt><dd>{data.role}</dd></div>
+        <div class="cs-sum-line"><dt>Problem</dt><dd>{data.summary.problem}</dd></div>
+        <div class="cs-sum-line"><dt>What I did</dt><dd>{data.summary.solution}</dd></div>
+        <div class="cs-sum-line"><dt>Result</dt><dd>{data.summary.outcome}</dd></div>
+        {data.evaluation && (
+          <div class="cs-sum-line"><dt>Measured</dt><dd>{data.evaluation}</dd></div>
+        )}
+      </dl>
+      <p class="cs-sum-meta">{data.client} · {data.year}</p>
     </div>
 
     {data.coverVideo && (
@@ -92,7 +119,7 @@ function isHighlight(part: string, word?: string): boolean {
           data-caption={quote ? [...quote.lines, quote.coda].filter(Boolean).join(' ') : (data.tagline ?? data.title)}
           data-alt={data.title}
           style={data.coverBg ? `background:${data.coverBg}` : undefined}
-          aria-label={`Open ${data.title} full size`}
+          aria-label={quote ? undefined : `Open ${data.title} full size`}
         >
           <img src={data.cover} alt={data.title} loading="eager" />
           {quote && (
@@ -121,6 +148,8 @@ function isHighlight(part: string, word?: string): boolean {
                   </span>
                 )}
               </blockquote>
+              {/* The quote is the button's visible text, so it stays in the name (WCAG 2.5.3). */}
+              <span class="cs-cover-sr">Open full size</span>
             </>
           )}
         </button>
@@ -131,6 +160,7 @@ function isHighlight(part: string, word?: string): boolean {
 </header>
 
 <style>
+  .cs-cover-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .cs-hero { padding: 80px 0 48px; }
   /* Its own line, so it never runs into the category line below. */
   .cs-breadcrumb {
@@ -152,6 +182,8 @@ function isHighlight(part: string, word?: string): boolean {
   .cs-breadcrumb a:hover { color: var(--text); }
 
   .cs-h1 { font-size: clamp(48px, 7vw, 84px); line-height: 0.92; max-width: 1000px; }
+  /* On phones a long word like TROUBLESHOOTING is wider than the screen, so let it hyphenate. */
+  @media (max-width: 480px) { .cs-h1 { hyphens: auto; overflow-wrap: anywhere; } }
   .cs-tagline {
     margin-top: 28px;
     font-family: var(--font-serif);
@@ -161,25 +193,38 @@ function isHighlight(part: string, word?: string): boolean {
     color: var(--text);
     max-width: 760px;
   }
-  .cs-meta {
-    margin-top: 40px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    padding: 24px 0;
-    border-top: 1.5px solid var(--divider);
-    border-bottom: 1.5px solid var(--divider);
-  }
-  @media (max-width: 640px) { .cs-meta { grid-template-columns: 1fr; gap: 16px; } }
-  .cs-meta > div { font-family: var(--font-mono); font-size: 13px; }
-  .cs-meta strong {
+  /* Summary block: numbers first, then role, problem, what I did, and the result. */
+  .cs-sum { margin-top: 40px; border-top: 1.5px solid var(--divider); padding-top: 28px; }
+  .cs-sum-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .cs-sum-stat b {
     display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  /* Values like "Weeks → hours" would overflow a third of the row at full size. */
+  .cs-sum-stats--long .cs-sum-stat b { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; }
+  .cs-sum-stat span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--text-soft); max-width: 300px; }
+  .cs-sum-lines { margin: 32px 0 0; display: grid; gap: 14px; max-width: 860px; }
+  .cs-sum-line { display: grid; grid-template-columns: 130px 1fr; gap: 16px; font-size: 18px; line-height: 1.5; }
+  .cs-sum-line dt {
+    font-family: var(--font-mono);
     font-size: 14px;
+    font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-soft);
-    margin-bottom: 4px;
-    font-weight: 600;
+    color: var(--vermillion-ink);
+    padding-top: 3px;
+  }
+  .cs-sum-line dd { margin: 0; }
+  .cs-sum-line--role dt { color: var(--lime-ink); }
+  .cs-sum-line--role dd { font-weight: 600; }
+  .cs-sum-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 14px; color: var(--text-soft); }
+  @media (max-width: 640px) {
+    .cs-sum-stats { grid-template-columns: 1fr; gap: 18px; }
+    .cs-sum-line { grid-template-columns: 1fr; gap: 2px; font-size: 17px; }
   }
 
   .cs-cover {

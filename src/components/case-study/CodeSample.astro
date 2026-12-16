@@ -56,6 +56,9 @@ const { code, lang = 'yaml', label, caption } = Astro.props;
     line-height: inherit;
   }
 
+  /* github-dark draws comments in #6A737D (3.04:1); lift them to #959DA5 (5.34:1, WCAG 1.4.3). */
+  .cs-code-frame :global(span[style*='#6A737D']) { color: #959DA5 !important; }
+
   .cs-code figcaption {
     margin-top: 10px;
     font-family: var(--font-mono);

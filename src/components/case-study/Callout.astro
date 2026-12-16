@@ -94,7 +94,8 @@ const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : variant === 'win' 
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vermillion) 28%, transparent);
   }
   :global([data-theme='dark']) .co--solution {
-    background: color-mix(in oklab, var(--vermillion) 12%, var(--surf));
+    /* 8% tint keeps the vermillion eyebrow above 4.5:1 (WCAG 1.4.3). */
+    background: color-mix(in oklab, var(--vermillion) 8%, var(--surf));
   }
   .co--solution .co-body {
     font-size: clamp(18px, 2vw, 21px);
@@ -113,7 +114,7 @@ const tag = eyebrow ?? (variant === 'solution' ? 'Solution' : variant === 'win' 
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vermillion) 28%, transparent);
   }
   :global([data-theme='dark']) .co--win {
-    background: color-mix(in oklab, var(--vermillion) 12%, var(--surf));
+    background: color-mix(in oklab, var(--vermillion) 8%, var(--surf));
   }
   .co--win .co-val {
     font-size: clamp(72px, 12vw, 128px);

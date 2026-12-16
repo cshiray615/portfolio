@@ -14,7 +14,7 @@
     <figcaption data-lightbox-caption></figcaption>
     <div class="lightbox-controls" data-lightbox-controls hidden>
       <button type="button" class="lightbox-arrow" data-lightbox-prev aria-label="Previous image">‹</button>
-      <div class="lightbox-dots" data-lightbox-dots role="tablist"></div>
+      <div class="lightbox-dots" data-lightbox-dots></div>
       <button type="button" class="lightbox-arrow" data-lightbox-next aria-label="Next image">›</button>
     </div>
   </figure>
@@ -120,27 +120,38 @@
 
   .lightbox-dots {
     display: inline-flex;
-    gap: 10px;
+    gap: 0;
   }
+  /* The button is a 24px target (WCAG 2.5.8); ::before draws the 9px dot. */
   .lightbox-dot {
-    width: 9px;
-    height: 9px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: color-mix(in oklab, var(--bg) 40%, transparent);
+    background: transparent;
     cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+  }
+  .lightbox-dot::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--bg) 40%, transparent);
     transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    .lightbox-dot:hover { background: color-mix(in oklab, var(--bg) 65%, transparent); }
+    .lightbox-dot:hover::before { background: color-mix(in oklab, var(--bg) 65%, transparent); }
   }
-  .lightbox-dot[data-active] {
+  .lightbox-dot[data-active]::before {
     background: var(--tertiary-loud);
     transform: scale(1.15);
   }
-  .lightbox-dot:active { transform: scale(0.88); }
-  .lightbox-dot:focus-visible { outline: 2px solid var(--vermillion); outline-offset: 3px; }
+  .lightbox-dot:active::before { transform: scale(0.88); }
+  /* Rings here sit on the near-black backdrop, where plain vermillion is about 6.9:1. */
+  .lightbox-dot:focus-visible { outline: 2px solid var(--vermillion); outline-offset: -4px; }
 </style>
 
 <script>
@@ -169,9 +180,8 @@
         const d = document.createElement('button');
         d.type = 'button';
         d.className = 'lightbox-dot';
-        d.setAttribute('role', 'tab');
         d.setAttribute('aria-label', `Show image ${i + 1} of ${slides.length}`);
-        if (i === index) d.setAttribute('data-active', '');
+        if (i === index) { d.setAttribute('data-active', ''); d.setAttribute('aria-current', 'true'); }
         d.addEventListener('click', () => setActive(i));
         dotsRoot.appendChild(d);
       });
@@ -189,8 +199,8 @@
       if (cap) cap.textContent = s.caption;
       // Update dot states without rebuilding the row
       dotsRoot?.querySelectorAll<HTMLElement>('.lightbox-dot').forEach((d, i) => {
-        if (i === index) d.setAttribute('data-active', '');
-        else d.removeAttribute('data-active');
+        if (i === index) { d.setAttribute('data-active', ''); d.setAttribute('aria-current', 'true'); }
+        else { d.removeAttribute('data-active'); d.removeAttribute('aria-current'); }
       });
     }
 

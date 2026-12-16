@@ -1,30 +1,81 @@
 ---
+// Closing quote at the bottom of a page, drawn from the shared pool in
+// src/lib/quotes.ts. Each page opens on a different quote, picked from `seed`
+// (a number) or `page` (a string key), and skips quotes from `exclude` sources
+// (a page never repeats its own quote here). "Another quote" swaps it; there is
+// no timed rotation. With JS off, the server-chosen quote just stays.
+// Every quote is also rendered invisibly in the same grid cell, so the box is
+// always as tall as the longest quote and the layout never jumps.
+import { quotes, startIndex } from '~/lib/quotes';
+
 export interface Props {
-  quote: string;
-  attribution: string;
+  page: string;
+  seed?: number;
+  exclude?: string[];
   accent?: 'vermillion' | 'lime' | 'plum';
 }
-const { quote, attribution, accent = 'lime' } = Astro.props;
+const { page, seed, exclude = [], accent = 'lime' } = Astro.props;
+const pool = quotes.filter((q) => !exclude.includes(q.source));
+const start = pool.length ? (seed !== undefined ? (seed * 7) % pool.length : startIndex(page, pool.length)) : 0;
+const first = pool[start];
 ---
 
-<section class={`closing-quote closing-quote--${accent}`}>
-  <div class="container">
-    <figure class="closing-quote-fig">
-      <span class="closing-quote-mark" aria-hidden="true">“</span>
-      <blockquote class="closing-quote-text">{quote}</blockquote>
-      <figcaption class="closing-quote-attr">{attribution}</figcaption>
-    </figure>
-  </div>
-</section>
+{first && (
+  <section class={`closing-quote closing-quote--${accent}`} aria-label="A quote about my work" data-cq data-cq-start={start}>
+    <div class="container">
+      <div class="cq-stage">
+        {pool.map((q) => (
+          <figure class="closing-quote-fig cq-sizer" aria-hidden="true">
+            <blockquote class="closing-quote-text">{q.quote}</blockquote>
+            <figcaption class="closing-quote-attr">{q.role}</figcaption>
+          </figure>
+        ))}
+        <figure class="closing-quote-fig cq-live" aria-live="polite" data-cq-live>
+          <span class="closing-quote-mark" aria-hidden="true">“</span>
+          <blockquote class="closing-quote-text" data-cq-text>{first.quote}</blockquote>
+          <figcaption class="closing-quote-attr" data-cq-attr>{first.role}</figcaption>
+        </figure>
+      </div>
+      {pool.length > 1 && (
+        <div class="cq-ctl">
+          <button type="button" class="cq-next" data-cq-next hidden>Another quote <span aria-hidden="true">→</span></button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cq]').forEach((root) => {
+    const sizers = [...root.querySelectorAll<HTMLElement>('.cq-sizer')];
+    const live = root.querySelector<HTMLElement>('[data-cq-live]');
+    const text = root.querySelector<HTMLElement>('[data-cq-text]');
+    const attr = root.querySelector<HTMLElement>('[data-cq-attr]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-cq-next]');
+    if (!live || !text || !attr || !btn || sizers.length < 2) return;
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = Number(root.dataset.cqStart) || 0;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      i = (i + 1) % sizers.length;
+      text.textContent = sizers[i].querySelector('blockquote')?.textContent ?? '';
+      attr.textContent = sizers[i].querySelector('figcaption')?.textContent ?? '';
+      if (!rm) { live.classList.remove('cq-fade'); void live.offsetWidth; live.classList.add('cq-fade'); }
+    });
+  });
+</script>
 
 <style>
   .closing-quote {
     padding: 72px 0 96px;
   }
+  /* Every quote sits in the same grid cell. The invisible ones set the height. */
+  .cq-stage { display: grid; max-width: 880px; margin: 0 auto; }
+  .cq-stage > * { grid-area: 1 / 1; }
+  .cq-sizer { visibility: hidden; }
   .closing-quote-fig {
     position: relative;
-    max-width: 880px;
-    margin: 0 auto;
+    margin: 0;
     padding-left: 48px;
   }
   .closing-quote-mark {
@@ -56,5 +107,27 @@ const { quote, attribution, accent = 'lime' } = Astro.props;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--text-soft);
+  }
+  .cq-ctl { max-width: 880px; margin: 20px auto 0; padding-left: 48px; }
+  .cq-next {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--divider);
+    border-radius: 999px;
+    color: var(--text);
+  }
+  .cq-next:hover { border-color: var(--vermillion-ink); color: var(--vermillion-ink); }
+  .cq-next[hidden] { display: none; }
+  .cq-fade { animation: cq-in 240ms var(--ease-out); }
+  @keyframes cq-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .cq-fade { animation: none; } }
+  @media print { .closing-quote { display: none; } }
+  @media (max-width: 640px) {
+    .closing-quote-fig, .cq-ctl { padding-left: 32px; }
   }
 </style>

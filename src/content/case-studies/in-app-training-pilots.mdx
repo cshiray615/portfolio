@@ -1,0 +1,121 @@
+---
+title: "Warehouse Onboarding at the Workstation."
+tagline: "New warehouse associates learned every job from a peer trainer standing next to them, so sites couldn't onboard many people at once. I designed training that runs on the workstation during the first shift and piloted each course before launch. It reached 5 work processes in 7 countries, with an estimated $12.6M a year in savings."
+cardSummary: "Peer trainers limited how many people a site could onboard. My training runs on the workstation in 7 countries, worth an estimated $12.6M a year."
+role: "Sole Designer, Project Lead, and Pilot Lead"
+year: 2023
+client: "Amazon · Same-day delivery operations"
+tag: "In-app training · Pilot design · Course development"
+category: "Course development"
+accent: vermillion
+highlight: "at the Workstation"
+stack: ["Articulate Storyline", "App event triggers", "Pilot surveys", "Localization review"]
+summary:
+  problem: "New warehouse associates in a same-day delivery business learned each job from a peer trainer, so a site could only onboard as many people as it had trainers free. The setup also left out associates who are deaf or hard of hearing or who don't speak the trainer's language."
+  solution: "I designed courses that run on each associate's workstation and respond to what they do in the app, so several people can train at once. I piloted each course and fixed the content before launch."
+  outcome: "Training launched for 5 work processes in 7 countries, and new associates reach full speed 20% faster, for an estimated $12.6M a year in savings. Since launch, associates rate the pick and sort course 4.4 out of 5 for being easy to understand."
+results:
+  - { value: "$12.6M", label: "Estimated savings a year" }
+  - { value: "20%", label: "Less ramp-up time for new associates" }
+  - { value: "7", label: "Countries using the training" }
+evaluation: "Kirkpatrick Levels 1 and 4, reaction and results"
+order: 3
+featured: false
+cover: /case-studies/in-app-training-pilots/cover.png
+thumb: /case-studies/in-app-training-pilots/cover.png
+thumbAlt: "Illustration: the headline Warehouse Onboarding at the Workstation beside a made-up workstation app called Sort Wall with one chute lit and a training card that reads Item 3 of 25, Place it in the lit chute, next to cards for peer trainer coaching and a survey"
+coverCaption: "Illustration with made-up content. Sort Wall is not a real app. The real courses ran inside the warehouse apps associates use at their stations."
+---
+
+<ProblemBlock>
+
+In early 2022 I was designing training for warehouse associates in a same-day delivery business line. Its sites ran several job areas, like stowing items, picking orders, and sorting them into chutes. Every new associate learned each one onsite from a peer trainer working next to them. A site could only onboard as many new people as it had trainers free, so bringing on several associates at once was hard.
+
+That setup also left people out. Training that depends on someone talking you through each step doesn't work for associates who are deaf or hard of hearing, or for associates who don't speak the trainer's language. None of the apps for those jobs had training built in, so nothing on the screen could pick up the slack.
+
+The pick and sort job shows how much a new associate has to learn. The associate picks items at a robotic station and places each one in the right chute, with exceptions for damaged, missing, and unscannable items. I went onsite, worked the job myself, and interviewed operations leaders about the most common problems new hires had.
+
+I was the sole designer, the project lead, and the pilot lead. My job was to build training that runs inside each job's app, then run a pilot for each course to prove it worked before it launched to every site.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+Training that runs on each associate's own workstation the first time they work a new job area, so several new associates can train at the same time. Each step shows on the screen. A peer trainer coaches face to face afterward, and the associate fills out a short survey. Each course goes through a pilot first, and the pilot decides what changes before launch.
+
+</Callout>
+
+The pick and sort course and a cart-based stow course used the same 8 modules, from an introduction and safety review to a final assessment and survey. The module that matters most runs on top of the real job. The first item scan opens one lesson and a quantity pick opens another. The guidance thins out at the 5th, 10th, 20th, and 25th item scanned, and after item 25 the associate is on their own. In 2023 I also updated the stow course for ring scanners.
+
+<DataCard
+  eyebrow="On the job"
+  title="The help on screen steps down as the associate works"
+  accent="vermillion"
+>
+  <GuidanceFade
+    accent="vermillion"
+    stages={[
+      { from: 1, to: 4, level: 100, label: 'Full detail' },
+      { from: 5, to: 9, level: 70 },
+      { from: 10, to: 19, level: 45 },
+      { from: 20, to: 24, level: 25 },
+      { from: 25, to: 25, level: 10 },
+      { from: 26, level: 0, label: 'On their own' },
+    ]}
+    caption="The course cuts back its guidance at the 5th, 10th, 20th, and 25th item scanned. Bar height shows less help at each step, not a measured amount."
+  />
+</DataCard>
+
+For that to work, the app has to tell the training what the associate just did, and the pick and sort app couldn't yet. I flowcharted the process, including the errors and messages an associate would see, and turned it into a list of app events. The app team wrote the code. I helped them rank the events, showed them how other apps sent events, and tested each one onsite. They hadn't built events like these before, which delayed the launch, so I finished the content first and testing started as soon as the events worked.
+
+Each pilot had two surveys from my pilot plan template. Peer trainers said whether the course fit the job, what they still had to teach, and how long associates took. Associates said whether it was easy to follow, what was missing, and whether this was their first job with the company.
+
+Another pilot tested a stow and pick course for very narrow storage aisles, from July 24 to August 11, 2023. I built its kickoff deck around who does what. Operations assigned the training and gave associates time to finish in one sitting, because their time in training set the course length. An operations partner settled content questions, and a process engineering team sent updates twice a week.
+
+Feedback went on a board sorted by effort. The pick and sort pilot produced 38 items. I made 31 of the changes myself, declined 6, and left 1 open. Some of the changes:
+
+- Colorblind associates couldn't tell the chute lights apart.
+- I removed the Hide Training button, which let associates close the course.
+- Associates wanted full detail on the first 5 picks and very little after that, so I cut the extra taps.
+- "Select all that apply" questions now say so in bold.
+
+The pick and sort course launched in English, North American Spanish, and Spain Spanish. A reviewer at a Spain site went through all 8 modules in Spanish. One Spanish word we used meant something different from the term associates actually say, and some signs and steps didn't exist at that site.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: '$12.6M', label: 'Estimated savings a year' },
+  { value: '20%', label: 'Less ramp-up time for new associates' },
+  { value: '5 · 7', label: 'Work processes and countries' },
+]}>
+
+In-app training launched for 5 work processes in 7 countries: the US, Mexico, England, France, Germany, Italy, and Spain. New associates reach full speed 20% faster than they did with the standard training, and they make fewer errors. Those changes add up to an estimated $12.6M a year in savings. The estimate counts three things: peer trainers spend fewer hours training, associates reach their first real scan sooner and start real work earlier, and quality defects drop because learners practice with examples of defects inside the app.
+
+The pilots also gave us real training times. In the narrow-aisle pilot, associates spent 42 minutes in training on average, and they reached their first real item scan after 18 minutes. 93% said the pace was comfortable.
+
+<BarChart
+  title="What associates said after training"
+  accent="vermillion"
+  data={[
+    { label: 'Pick and sort: rated the course 10 out of 10', value: 51, suffix: '%' },
+    { label: 'Narrow aisle: rated it 10 out of 10', value: 44, suffix: '%', accent: 'muted' },
+    { label: 'Narrow aisle, confident alone', value: 87, suffix: '%', accent: 'plum' },
+  ]}
+  labelWidth={300}
+  max={100}
+  caption="Share of associates who answered each way in the course survey, since each course launched."
+/>
+
+Since launch, the pick and sort course averages 4.4 out of 5 for "content was easy to understand" and for "after the training I feel confident that I can work on my own." Its net promoter score is 34. The narrow-aisle course averages 4.0 out of 5 for being easy to understand.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+Getting sites to finish a pilot was harder than building the course. If an associate got moved to another task before finishing, we lost their timing data. That's why I built the narrow-aisle kickoff deck around who does what, and asked sites up front to give associates time to finish in one sitting.
+
+At that kickoff, how we'd measure success was still a list of open questions. Next time I'd settle the measures with operations before the pilot starts, so the pilot data answers them.
+
+</LessonsBlock>

@@ -1,0 +1,78 @@
+---
+// Step-down chart: how much on-screen help a learner gets as they work.
+// Each stage spans a range of items; bar height is relative help, not a measure.
+export interface Stage {
+  from: number;      // first item in the stage
+  to?: number;       // last item (omit for an open-ended last stage)
+  level: number;     // 0-100, relative amount of guidance
+  label?: string;    // short name, e.g. "Full detail"
+}
+export interface Props {
+  stages: Stage[];
+  unit?: string;     // e.g. "Item"
+  accent?: 'vermillion' | 'lime' | 'plum';
+  caption?: string;
+}
+const { stages, unit = 'Item', accent = 'vermillion', caption } = Astro.props;
+const span = (s: Stage) => (s.to ? s.to - s.from + 1 : 4);
+const range = (s: Stage) => (s.to ? (s.to === s.from ? `${s.from}` : `${s.from}-${s.to}`) : `${s.from}+`);
+---
+
+<figure class={`cs-gf cs-gf--${accent}`}>
+  <div class="cs-gf-track">
+    {stages.map((s) => (
+      <div class="cs-gf-stage" style={`flex:${span(s)}`}>
+        <div class="cs-gf-bar-wrap">
+          <div class={`cs-gf-bar${s.level === 0 ? ' cs-gf-bar--none' : ''}`} style={`height:${Math.max(s.level, 4)}%;opacity:${0.35 + (s.level / 100) * 0.65}`}></div>
+        </div>
+        <div class="cs-gf-range">{unit} {range(s)}</div>
+        {s.label && <div class="cs-gf-label">{s.label}</div>}
+      </div>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .cs-gf { margin: 8px 0 0; --cs-gf-accent: var(--vermillion); }
+  .cs-gf--lime { --cs-gf-accent: var(--lime); }
+  .cs-gf--plum { --cs-gf-accent: var(--tertiary-loud); }
+  .cs-gf-track { display: flex; gap: 6px; align-items: stretch; }
+  .cs-gf-stage { min-width: 72px; display: flex; flex-direction: column; }
+  .cs-gf-bar-wrap {
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 2px solid color-mix(in oklab, var(--text) 20%, transparent);
+  }
+  .cs-gf-bar { width: 100%; background: var(--cs-gf-accent); border-radius: 8px 8px 0 0; }
+  .cs-gf-bar--none { background: color-mix(in oklab, var(--text) 25%, transparent); }
+  .cs-gf-range {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .cs-gf-label { margin-top: 4px; font-size: 14px; line-height: 1.3; color: var(--text-soft); }
+  .cs-gf figcaption {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  @media (max-width: 640px) {
+    .cs-gf-range { font-size: 10px; white-space: normal; }
+    .cs-gf-label { font-size: 12px; }
+  }
+  /* 320px reflow (WCAG 1.4.10): let narrow stages shrink below 72px and wrap their labels. */
+  @media (max-width: 400px) {
+    .cs-gf-track { gap: 4px; }
+    .cs-gf-stage { min-width: 0; }
+    .cs-gf-range, .cs-gf-label { overflow-wrap: anywhere; }
+  }
+</style>

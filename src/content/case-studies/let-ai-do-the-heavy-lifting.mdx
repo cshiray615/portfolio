@@ -1,37 +1,40 @@
 ---
-title: "Let AI Do the Heavy Lifting."
-tagline: "Automating Storyline content inventory so designers can do design work again."
-role: "Speaker"
+title: "Content Audits for Storyline Courses."
+highlight: "Storyline Courses"
+tagline: "AI pulls the slide text, narration, and structure out of Storyline files, so a course audit takes hours of review instead of 2 to 3 weeks of clicking."
+cardSummary: "AI pulls slide text, narration, and structure out of Storyline files, so a course audit takes hours instead of 2 to 3 weeks of clicking."
+role: "Speaker and Tool Builder"
 year: 2025
 client: "DevLearn"
 tag: "AI automation · Content inventory"
+category: "AI"
 accent: vermillion
 stack: ["Articulate Storyline", "Generative AI", "ChatGPT", "Claude", "Python"]
 summary:
-  problem: "Auditing old Storyline courses means clicking through every slide for weeks, and redesign usually can't start until the audit is done."
-  solution: "Built a Storyline → AI pipeline that extracts slide text, narration, and structure from .story files, then runs them through an LLM for inventory, classification, and gap detection. Designers review the output instead of building it from scratch."
-  outcome: "A course inventory that took 2 to 3 weeks now takes hours of designer review, and the time goes to redesign instead."
+  problem: "Auditing an old Storyline course meant clicking through every slide for 2 to 3 weeks, and redesign couldn't start until the audit was done."
+  solution: "I built a pipeline that pulls slide text, narration, and structure out of Storyline files and has AI draft the inventory, so designers review it instead of building it. I taught the method at DevLearn 2025."
+  outcome: "A course audit now takes hours of review instead of 2 to 3 weeks, and one designer can run an audit that used to take three."
 results:
   - { value: "Weeks → hours", label: "Time per course audit" }
   - { value: "3 → 1", label: "Designers needed to run an audit" }
 order: 5
 featured: false
 cover: /case-studies/let-ai-do-the-heavy-lifting/title-slide.png
+thumb: /case-studies/let-ai-do-the-heavy-lifting/card.png
+thumbAlt: "Title card in the style of the DevLearn talk slides: Content Audits for Storyline Courses, with the subtitle Automating Storyline Content Inventory"
 ---
 
 <ProblemBlock>
 
-This might feel familiar.
-
-You've inherited a Storyline file system that made no sense before you got there. 200 files, each translated into five different languages, buried in nested folders passed down through generations of designer. It's a mess, and your team doesn't have the time or budget to keep up with it.
+You've inherited a Storyline file system that made no sense before you got there. There are 200 files, each translated into five different languages, buried in nested folders passed down through generations of designers. Your team doesn't have the time or budget to keep up with it.
 
 Then a stakeholder asks: *"We need to find everywhere we use the word 'client' in our training and change it to 'defendant.'"*
 
-That's when you realize your content isn't just messy. It's *unmanageable*. The audit work is the gating step before any meaningful redesign can start. It eats weeks of designer time, and because it's manual, it tends to be incomplete, inconsistent across reviewers, and immediately stale.
+At that point the content is *unmanageable*. The audit has to happen before any meaningful redesign can start, and it eats 2 to 3 weeks of designer time per course. Because it's manual, it also tends to be incomplete, inconsistent across reviewers, and out of date as soon as it's finished.
 
-Sure, you could pay hundreds of thousands a year for a Learning Content Management System (LCMS). Most Learning & Development (L&D) teams don't have that kind of budget.
+A Learning Content Management System (LCMS) could handle this for hundreds of thousands of dollars a year. Most Learning & Development (L&D) teams don't have that kind of budget. A ChatGPT subscription costs a tiny fraction of an LCMS, and most of us already have access.
 
-That's where AI comes in. A ChatGPT subscription is a tiny fraction of an LCMS, and most of us already have access. Instead of paying for expensive tooling, we get AI to do the heavy lifting. Less time filing, more time designing.
+So I set out to get AI to do the audit work. I wanted a tool that pulls the content out of Storyline files so designers review an inventory instead of clicking through every slide, and I wanted to show other designers at DevLearn 2025 how to build their own.
 
 </ProblemBlock>
 
@@ -40,13 +43,13 @@ That's where AI comes in. A ChatGPT subscription is a tiny fraction of an LCMS, 
 <Figure
   src="/case-studies/let-ai-do-the-heavy-lifting/thesis-slide.png"
   alt="Slide: If you can write objectives, you can write AI prompts. If you can design learning, you can design solutions."
-  caption="The talk's thesis. Instructional designers already have the muscle for this work. The medium changed, not the discipline."
+  caption="The talk's thesis. Writing objectives and designing learning are the same skills this work needs, applied in a new medium."
   align="center"
 />
 
-The .story format is a zipped archive of XML, audio, and assets. Extracting structured content from it doesn't require Articulate's runtime, just the right parser and some patience.
+A .story file is a zipped archive of XML, audio, and assets. Pulling structured content out of it takes the right parser and some patience, and you don't need Articulate's runtime.
 
-So I wrote a schema. A small JSON file that maps where the interesting content lives inside a `.story` archive across Storyline versions, with fallbacks for when the content isn't where it usually is. The AI doesn't have to guess.
+I started by writing a schema, a small JSON file that maps where the useful content lives inside a `.story` archive across Storyline versions, with fallbacks for when the content isn't where it usually is. With the schema, the AI doesn't have to guess where to look.
 
 <CodeSample
   lang="json"
@@ -79,7 +82,7 @@ So I wrote a schema. A small JSON file that maps where the interesting content l
   caption="Three ways to find a slide title across Storyline versions. Known XPath first, then placeholder-typed XPath, then fall back to 'largest font text run.' The AI tries them in order."
 />
 
-The schema is the easy part. Coding the actual app around it is where it gets interesting. Building this tool meant working with an AI coding agent, and "just vibe with it" doesn't work. You can't accept whatever the model spits out. So I gave the room the framework I'd built for myself: *Vibe Check Coding*.
+Building the app around the schema meant working with an AI coding agent, and I couldn't accept whatever the model spit out. I built a framework for myself to stay in control of that code, *Vibe Check Coding*, and taught it to the room at DevLearn.
 
 <ProcessDiagram
   accent="vermillion"
@@ -89,14 +92,13 @@ The schema is the easy part. Coding the actual app around it is where it gets in
     { num: '02', label: 'Generate',  desc: 'Let AI scaffold the code. Ask it to comment each part as it goes.' },
     { num: '03', label: 'Vibe Check', desc: 'Have AI explain what it built. Refine intentionally. Never just paste and pray.' },
   ]}
-  caption="Don't just vibe. Vibe check. The framework keeps the designer in control while AI carries the weight. Mad-lib prompts for each step are in the download below."
+  caption="The designer plans the build, AI writes the code, and the designer checks AI's explanation before keeping anything. Mad-lib prompts for each step are in the download below."
 />
 
 <PullQuote
   accent="lime"
-  quote="Your hands-on examples, from pulling insights out of storyline files to building AI-powered assessments, made it easy to see how this works in practice."
-  attribution="Shout-out after an internal AI session, 2026"
-/>
+  id="let-ai-do-the-heavy-lifting-1"
+  />
 
 </ProcessBlock>
 
@@ -105,25 +107,13 @@ The schema is the easy part. Coding the actual app around it is where it gets in
   { value: '3 → 1', label: 'Designers needed to run an audit' },
 ]}>
 
-The pipeline collapsed a multi-week manual audit into hours of designer review.
+The pipeline turned a 2 to 3 week manual audit into hours of designer review, and one designer can now run an audit that used to need three, so the time goes to redesign.
 
-<ProcessDiagram
-  accent="vermillion"
-  orientation="horizontal"
-  steps={[
-    { num: '01', label: 'Extract',   desc: 'Pull slide text, narration, and structural metadata from .story XML.' },
-    { num: '02', label: 'Classify',  desc: 'LLM tags topic, flags dead links, finds duplicate content across modules.' },
-    { num: '03', label: 'Summarize', desc: 'One CSV plus a one-page summary the designer reads in 20 minutes.' },
-    { num: '04', label: 'Decide',    desc: 'Designer owns the judgment calls. Keep, rewrite, or retire.' },
-  ]}
-  caption="The pipeline does the finding. Designers still do the deciding."
-/>
+The pipeline pulls the slide text, narration, and structure out of each Storyline file. An LLM tags each topic, flags dead links, and finds content duplicated across modules. The designer gets one spreadsheet and a one-page summary to read in 20 minutes, then decides what to keep, rewrite, or retire.
 
-The team got their pre-design time back, and started using it for the part of the job that actually requires a human (designing).
+I presented the approach at DevLearn 2025. The question I heard most afterward was "how do I get my org to stop treating audit work as design work?"
 
-I presented the approach at DevLearn 2025. The repeat question afterward wasn't "how does the AI work?" It was "how do I get my org to stop treating audit work as design work?"
-
-I shared three take-home resources for anyone wanting to start their own AI-assisted build, no coding experience required.
+I also shared the deck and three take-home resources for anyone who wants to start their own AI-assisted build, no coding experience required.
 
 <DownloadCard
   href="/case-studies/let-ai-do-the-heavy-lifting/devlearn-2025-let-ai-do-the-heavy-lifting.pdf"
@@ -173,14 +163,13 @@ I shared three take-home resources for anyone wanting to start their own AI-assi
 
 <PullQuote
   accent="vermillion"
-  quote="She leverages AI to build practical tools including readability reducers and file-zipping utilities, documenting her process so others can replicate her approach."
-  attribution="Annual review feedback, 2026"
-/>
+  id="let-ai-do-the-heavy-lifting-2"
+  />
 
 </OutcomeBlock>
 
 <LessonsBlock>
 
-The pipeline is the easy part. The harder part is convincing the team that AI-summarized inventory is *trustworthy enough to act on*. Which mostly came down to keeping a designer-in-the-loop review step for any decision that retired or rewrote content. Speed without that step is a liability.
+Building the pipeline was the easy part. The harder part was convincing the team that an AI-summarized inventory is *trustworthy enough to act on*, and that mostly came down to keeping a designer review step for any decision that retired or rewrote content, since speed without that step is a liability.
 
 </LessonsBlock>

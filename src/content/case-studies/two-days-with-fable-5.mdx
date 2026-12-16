@@ -1,20 +1,23 @@
 ---
-title: "What Two Days With Fable 5 Taught Me"
-tagline: "Two sittings, every token I had, three projects at very different stages of done."
-role: "Independent review"
+# Shelved 2026-12-15. To restore, delete the draft line below and rebuild.
+draft: true
+title: "Two Days Testing the Fable 5 AI Model."
+tagline: "Two sittings, every token I had, and three projects at very different stages of done."
+role: "Independent Reviewer"
 year: 2026
 client: "Self-directed"
 tag: "Field notes · AI model review"
+category: "AI"
 accent: vermillion
 highlight: "Fable 5"
 stack: ["Fable 5", "Claude Opus", "Claude Design", "GSAP", "HTML / JS"]
 summary:
-  problem: "I wanted to know if Fable 5 was the leap everyone said it was, so I gave it two days and every token I had across three projects at very different stages of done."
-  solution: "Three rounds: a code review of an app I'd already shipped, buildout of a half-finished 50-lesson course, and a from-scratch prototype of an iPad game."
-  outcome: "Fable did worst on my most finished work and best on my least finished. The more rules it had to cling to, the harder it fought me."
+  problem: "People said the Fable 5 AI model was a big leap, and I wanted to test that on my own work."
+  solution: "Over two days, I spent every token I had on three projects at different stages: a code review of an app I'd shipped, buildout of a half-finished 50-lesson course, and a new iPad game prototype."
+  outcome: "Fable did worst on my most finished work and best on my least finished. I'll bring it early ideas and keep finished, judgment-heavy work with a model that argues back."
 results:
   - { value: "3", label: "Projects, from shipped app to blank page" }
-  - { value: "2", label: "Days, until the tokens ran out" }
+  - { value: "2", label: "Days of testing, until the usage limit ran out" }
 order: -1
 featured: false
 thumb: /case-studies/two-days-with-fable-5/game-title.png
@@ -33,7 +36,7 @@ thumbAlt: "Title screen of the iPad game prototype built with Fable 5"
 
 I started at 9pm. Suddenly I looked up and it was 4am. I slept, got back on at 11 the next morning, and ran out of tokens around 11pm that night. Two sittings, every token I had, three completely different projects.
 
-I went in wanting to know one thing: is Fable 5 the leap everyone says it is? What I came out with was less about the model and more about me. Specifically, about which of my projects I should ever hand it again.
+I set out to answer one question: is Fable 5 the leap everyone says it is? To find out, I gave it three projects at very different stages of done, from a live app to a loose game idea. What I came out with was a clearer sense of which of my projects I should ever hand it again.
 
 </Passage>
 
@@ -51,7 +54,7 @@ I gave it something I know in and out. A live app I designed from the ground up,
 
 It did the review. It also got a LOT wrong about how the app actually works, despite my heavy documentation. It threw red flags that my documents were public and that users could edit their own content. I had to explain two things. One, my repo is private, which it admitted it had missed. Two, it had completely misunderstood the content workflow and the permissioning. It eventually admitted it hadn't dug deep enough or connected dots I had literally laid out in my tech design docs.
 
-It did give me one genuinely useful pointer: permission-lock a feature even though users have no path to reach it. Not strictly necessary in code, but it's good defense in depth, and I'll go back and add it. That was the whole yield. I don't know how many tokens it cost me, but it didn't feel good.
+It did give me one useful pointer: permission-lock a feature even though users have no path to reach it. Not strictly necessary in code, but it's good defense in depth, and I'll go back and add it. That was the whole yield. I don't know how many tokens it cost me, but it didn't feel good.
 
 The other cost was legibility. The output was sometimes almost incomprehensible. More than once I copied a sentence it had just written, pasted it back, and asked what it meant.
 
@@ -62,7 +65,7 @@ The other cost was legibility. The output was sometimes almost incomprehensible.
   align="center"
 />
 
-So, what did two days on my most finished project actually buy me? Mostly the smug satisfaction of watching a model concede, after I taught it, that my code was tighter than it first assumed. Which is either true, or Fable is following some weirdly strict rubric I can't see. I genuinely can't tell you which, and that uncertainty is kind of the point.
+The review of my most finished project mostly bought me the smug satisfaction of watching a model concede, after I taught it, that my code was tighter than it first assumed. Which is either true, or Fable is following some weirdly strict rubric I can't see. I can't tell you which, and that uncertainty is kind of the point.
 
 </Passage>
 
@@ -78,7 +81,7 @@ So, what did two days on my most finished project actually buy me? Mostly the sm
 
 Next, I brought it something half-built. A 50-lesson instructional design course, already very mature:
 
-- A full course outline, mapped to Bloom's, DOK, Mager, Gagne, you name it
+- A full course outline, mapped to Bloom's, DOK, Mager, Gagne, and anything else you can name
 - Learning objectives
 - Audience analysis
 - Lesson sequence
@@ -87,14 +90,14 @@ Next, I brought it something half-built. A 50-lesson instructional design course
 - Narration scripts
 - Storyboards
 - Three fully built modules
-- A robust style guide
+- A detailed style guide
 - An expert human performance improvement skill with 10 sub-skills, that has worked beautifully with Opus for months
 
 I wanted Fable to expand lessons, fill gaps, write activities, and help me visualize concepts for learners. I asked it to start by reviewing the objectives, then the script, then build the modules I'd outlined but not yet written.
 
 The narration writing was atrocious. Same writing skill. Same style guidelines. And I spent a long time backtracking to fix AI-slop that my design docs had already ruled out. Part of the problem turned out to be counterintuitive: Fable is much stricter about following guidelines than other models. Where Opus will make a judgment call and add the one line of humor that lands a concept, Fable had zero chill and zero nuance about applying a rule. Somehow it managed to be rigidly rule-bound and slop at the same time. It could not see the forest for the trees. It kept zeroing in on tiny details and losing the larger context, and I never got the back-and-forth that makes Opus feel like a collaborator.
 
-After hours of arguing, I got it to behave. It did a genuinely good job outlining the slides I hadn't started, and it used my slide templates correctly, which is such a low bar it's almost not worth mentioning. The real win came when I paired it with a few GSAP animation skills and some image-generation skills I'd been wanting to try. It brought my analogies to life in slide animations. Placement and a few other things still need tweaking, but I was happy with what it produced.
+After hours of arguing, I got it to behave. It did a good job outlining the slides I hadn't started, and it used my slide templates correctly, which is such a low bar it's almost not worth mentioning. The real win came when I paired it with a few GSAP animation skills and some image-generation skills I'd been wanting to try. It brought my analogies to life in slide animations. Placement and a few other things still need tweaking, but I was happy with what it produced. So on the course, Fable's writing cost me hours of cleanup, and its best work was the visuals.
 
 <Figure
   src="/case-studies/two-days-with-fable-5/course-slide-1.png"
@@ -131,7 +134,7 @@ Last, I brought it almost nothing. A cozy, dreamy game about making found art. A
   align="center"
 />
 
-It built the whole thing, fast. A playable day-night cycle with the collecting mechanism, the main character's journey, their workplace, and the art creation piece. It wrote narrative elements I hadn't fleshed out at all, and they were lovely. It generated genuinely interesting ideas and, more than that, it let me feel what the game would be like, which surfaced weaknesses in my own design I hadn't considered.
+It built the whole thing, fast. A playable day-night cycle with the collecting mechanism, the main character's journey, their workplace, and the art creation piece. It wrote narrative elements I hadn't fleshed out at all, and they were lovely. It generated interesting ideas and, more than that, it let me feel what the game would be like, which surfaced weaknesses in my own design I hadn't considered.
 
 <Figure
   src="/case-studies/two-days-with-fable-5/game-walk.png"
@@ -151,7 +154,7 @@ The limits were real, and the most maddening one was the gap between what Fable 
 
 The root of it was that it wanted to stick to SVGs and stubbornly refused to try anything else, so "watercolor" was never on the table no matter how many times it said the word. It built everything in HTML and JavaScript and leaned hard into "this is just a prototype." I even fed it Claude Design mockups of the look I wanted (Claude Design didn't nail it too well either), and Fable rendered them badly. When I pushed on the feel, it acted like the current build was the only option. I eventually opened Opus just to research what engines and tools I'd actually need to make this a real game, and Fable pushed back on leaving the build we were in. It gets locked onto a decision, and the frustrating part is you often can't find the rule it's obeying, let alone talk it out of it.
 
-It was still my favorite round of the two days. The most fun by a wide margin. I honestly wish I'd spent my tokens here instead of on the course.
+It was still my favorite round of the two days, and the most fun by a wide margin. Even with the art problems, a vague outline turned into a playable prototype that showed me weaknesses in my own design. I wish I'd spent my tokens here instead of on the course.
 
 </Passage>
 
@@ -163,8 +166,8 @@ The reason is strictness. Fable follows rules harder than any model I've used. O
 
 It's the new hire who has read every manual cover to cover and hasn't worked the floor long enough to know when to break one.
 
-So here's what I'd tell you. Bring Fable the things you haven't figured out yet. The sparks, the blank modules, the worlds that don't exist. Keep the finished, load-bearing, judgment-heavy work with a model that will argue with you.
+From here on, I'll bring Fable the things I haven't figured out yet, like the sparks, the blank modules, and the worlds that don't exist. I'll keep the finished, load-bearing, judgment-heavy work with a model that will argue with me, and I'd tell you to do the same.
 
-I burned every token I had in two days, and the best of it went to a cozy little game about found art that doesn't exist yet. Make of that what you will. Actually, that is the review.
+I burned every token I had in two days, and the best of it went to a cozy little game about found art that doesn't exist yet.
 
 </Passage>

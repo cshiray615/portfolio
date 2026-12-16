@@ -1,0 +1,78 @@
+---
+title: "Kirkpatrick Evaluation Audit of a Training Team."
+highlight: "Evaluation Audit"
+tagline: "I audited how my warehouse training team evaluated its courses at each Kirkpatrick level. Reaction, learning, and results data were required. Managers collected behavior data, but my team never saw it."
+cardSummary: "I audited my team's evaluation at all four Kirkpatrick levels, found the Level 3 behavior audits went unreviewed, and recommended the team take them over."
+role: "Technical Instructional Designer"
+year: 2024
+client: "Warehouse associate training team"
+tag: "Program evaluation · Kirkpatrick levels"
+category: "Research and evaluation"
+accent: lime
+stack: ["Kirkpatrick's four levels", "Katzell's evaluation sequence", "Evaluation audit", "LMS survey and quiz dashboards"]
+summary:
+  problem: "My team built training for warehouse associates and had dashboards full of survey and quiz data. I checked how we evaluated training at each Kirkpatrick level and where the opportunities were."
+  solution: "I audited our practice level by level. For each Kirkpatrick level I recorded whether evaluation was required, recommended, neglected, or hindered, how the data was collected and used, and what would make it more useful."
+  outcome: "Levels 1, 2, and 4 were required and fed into course updates and team goals. Level 3 was neglected: managers ran behavior audits, but my team didn't own or review them. I recommended the team take over those audits and tie quiz items to job tasks."
+results:
+  - { value: "3 of 4", label: "Kirkpatrick levels required on the team" }
+  - { value: "Level 3", label: "The neglected level, behavior on the job" }
+evaluation: "Reviews evaluation practice at Kirkpatrick Levels 1 to 4"
+order: 4.5
+featured: false
+thumb: /case-studies/kirkpatrick-evaluation-audit/card-levels.png
+thumbAlt: "Four Kirkpatrick levels with their status: Level 1 reaction required, Level 2 learning required, Level 3 behavior neglected, Level 4 results required"
+thumbFit: contain
+---
+
+<ProblemBlock>
+
+I was an instructional designer on a team that built training for warehouse associates. We had dashboards full of survey and quiz data, and I used them when I updated courses. I wanted to know which of Kirkpatrick's four levels our data covered, how each level was used, and where the gaps were.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+The course used what it called the Katzell-based Kirkpatrick model: reaction, learning, behavior, and results. For each level I answered four questions: is evaluation required, recommended, neglected, or hindered; how is the data collected; how is it analyzed and used; and what would make better use of it.
+
+<WorkSample label="My audit · Evaluation by level" title="What the team did at each level" accent="lime" wide caption="Condensed from my audit. Tool and team names are left out.">
+  <table>
+    <thead><tr><th scope="col">Level</th><th scope="col">Status</th><th scope="col">How it worked</th><th scope="col">What I'd improve</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 · Reaction</th><td data-k="Status">Required</td><td data-k="How it worked">Standard post-course surveys fed an LMS dashboard by course and over time. Designers used the results when updating a course.</td><td data-k="What I'd improve">Rework the survey questions, which didn't ask some of what designers needed to know.</td></tr>
+      <tr><th scope="row">2 · Learning</th><td data-k="Status">Required</td><td data-k="How it worked">Every course had formative questions and at least 15 final assessment questions. A dashboard showed how each question performed.</td><td data-k="What I'd improve">Tie each quiz question to a job task, and record why it was chosen in a design document.</td></tr>
+      <tr class="ka-neglect"><th scope="row">3 · Behavior</th><td data-k="Status"><span class="ka-pill"><span aria-hidden="true">!</span> Neglected</span></td><td data-k="How it worked">Managers observed associates with an audit form. My team didn't build, track, or review these audits.</td><td data-k="What I'd improve">Have the training team own the audits, so what's taught matches what's checked.</td></tr>
+      <tr><th scope="row">4 · Results</th><td data-k="Status">Required</td><td data-k="How it worked">Courses were tied to operations metrics, like packing speed, and to risk indicators. Team goals covered defect rates and speed to proficiency.</td><td data-k="What I'd improve">Put a dollar value on each metric, such as what faster proficiency saves.</td></tr>
+    </tbody>
+  </table>
+</WorkSample>
+
+<style>{`
+  /* Level names stay on one line on desktop. */
+  @media (min-width: 641px) { .ws--wide tbody th[scope="row"] { white-space: nowrap; } }
+  /* The neglected level stands out with a tint, a left bar, and a labeled pill, not color alone. */
+  .ws-body tr.ka-neglect > * { background: color-mix(in oklab, var(--vermillion) 12%, transparent); }
+  .ws-body tr.ka-neglect > th { box-shadow: inset 5px 0 0 var(--vermillion-ink); padding-left: 14px; }
+  .ka-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; border: 1.5px solid var(--vermillion-ink); font-weight: 700; color: var(--text); white-space: nowrap; }
+  .ka-pill > span { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--vermillion-ink); color: var(--bg); font-size: 11px; font-weight: 800; }
+  @media (max-width: 640px) { .ws-body tr.ka-neglect { box-shadow: inset 5px 0 0 var(--vermillion-ink); padding-left: 12px; background: color-mix(in oklab, var(--vermillion) 12%, transparent); } .ws-body tr.ka-neglect > * { background: none; } .ws-body tr.ka-neglect > th { box-shadow: none; padding-left: 0; } }
+`}</style>
+
+
+At Level 4, most courses I built were tied to a measured operations metric, so I could compare a metric before and after a content change by its launch date. That comparison only suggests an effect, since other things change at the same time.
+
+Level 3 was the clear gap. Managers were already watching associates do the work, but the data never came back to the people who wrote the training. I saw that as a missed chance to find where knowledge and behavior came apart.
+
+</ProcessBlock>
+
+<OutcomeBlock>
+
+I recommended two changes: bring the Level 3 behavior audits under the training team, and link Level 2 quiz items to the job tasks they're meant to predict. I also flagged the missing dollar values at Level 4. I don't have results from acting on it yet.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned">
+
+Collecting data at a level is half the work. The data also has to reach the people who design the training, or no course changes because of it.
+
+</LessonsBlock>

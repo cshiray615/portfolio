@@ -1,4 +1,5 @@
 ---
+import { getPublishedCaseStudies } from '~/lib/case-order';
 import { getCollection, render } from 'astro:content';
 import CaseStudy from '~/layouts/CaseStudy.astro';
 import ProblemBlock from '~/components/case-study/ProblemBlock.astro';
@@ -33,13 +34,19 @@ import DumbbellChart from '~/components/case-study/DumbbellChart.astro';
 import RingStats from '~/components/case-study/RingStats.astro';
 import PhaseRoadmap from '~/components/case-study/PhaseRoadmap.astro';
 import TalkShare from '~/components/case-study/TalkShare.astro';
+import GuidanceFade from '~/components/case-study/GuidanceFade.astro';
 import TriangulationVenn from '~/components/case-study/TriangulationVenn.astro';
 import SprintCalendar from '~/components/case-study/SprintCalendar.astro';
 import GroupedBarChart from '~/components/case-study/GroupedBarChart.astro';
 import Carousel from '~/components/Carousel.astro';
+import SampleTabs from '~/components/case-study/SampleTabs.astro';
+import SampleTab from '~/components/case-study/SampleTab.astro';
+import WorkSample from '~/components/case-study/WorkSample.astro';
+import PracticeRunDemo from '~/components/case-study/PracticeRunDemo.astro';
+import KeepCutRevise from '~/components/case-study/KeepCutRevise.astro';
 
 export async function getStaticPaths() {
-  const studies = await getCollection('case-studies');
+  const studies = await getPublishedCaseStudies();
   return studies.map((cs) => ({ params: { slug: cs.id }, props: { caseStudy: cs } }));
 }
 
@@ -48,5 +55,5 @@ const { Content } = await render(caseStudy);
 ---
 
 <CaseStudy caseStudy={caseStudy}>
-  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel }} />
+  <Content components={{ ProblemBlock, ProcessBlock, OutcomeBlock, ArtifactsGallery, Figure, CodeSample, BeforeAfter, PullQuote, ProcessDiagram, ScrollStory, ScrollScene, AnnotatedScreenshot, Passage, QuoteCard, BigStat, BarChart, SparklineTrend, LearnerCard, InterventionMatrix, LessonsBlock, References, Appendix, DownloadCard, QuoteOverlay, DataCard, TimeBlocks, SkillCard, Callout, DumbbellChart, RingStats, PhaseRoadmap, TalkShare, TriangulationVenn, SprintCalendar, GroupedBarChart, Carousel, GuidanceFade, SampleTabs, SampleTab, WorkSample, PracticeRunDemo, KeepCutRevise }} />
 </CaseStudy>

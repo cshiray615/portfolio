@@ -1,4 +1,4 @@
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 type CaseEntry = CollectionEntry<'case-studies'>;
 
@@ -7,4 +7,10 @@ type CaseEntry = CollectionEntry<'case-studies'>;
 // links always match the list.
 export function byWorkOrder(a: CaseEntry, b: CaseEntry): number {
   return b.data.year - a.data.year || a.data.order - b.data.order;
+}
+
+// Every published case study. Use this instead of getCollection('case-studies')
+// so shelved posts (`draft: true` in frontmatter) never show up or build.
+export async function getPublishedCaseStudies(): Promise<CaseEntry[]> {
+  return getCollection('case-studies', ({ data }) => !data.draft);
 }

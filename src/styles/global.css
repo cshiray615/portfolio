@@ -36,12 +36,14 @@ a { color: inherit; text-decoration: none; }
 }
 :is(.cs-block-body, .lessons-body, .co-body, .dc-cap) :is(p, li) > a:focus-visible,
 .dc-cap > a:focus-visible {
-  outline: 2px solid var(--vermillion);
+  outline: 2px solid var(--vermillion-ink);
   outline-offset: 2px;
   border-radius: 2px;
 }
 button { font: inherit; background: none; border: none; padding: 0; color: inherit; cursor: pointer; }
 html { scroll-behavior: smooth; }
+/* Keep focused items and anchor targets out from under the fixed nav (WCAG 2.4.11). */
+html { scroll-padding-top: 88px; }
 
 /* --- Font stack variables --- */
 :root {
@@ -76,6 +78,8 @@ html { scroll-behavior: smooth; }
   /* Text-safe accents: dark enough for small text on cream (5:1+), bright on dark. */
   --vermillion-on-cream: #B8401F;
   --lime-on-cream:       #4A7317;
+  /* Text on a vermillion fill, both themes: ink, 5.54:1 (WCAG 1.4.3). */
+  --on-vermillion:       #1D1D1F;
 }
 
 /* --- Light surface (default) --- */
@@ -85,6 +89,9 @@ html { scroll-behavior: smooth; }
   --text:            #1D1D1F;
   --text-soft:       rgba(29, 29, 31, 0.7);
   --card-dark-bg:    #1D1D1F;          /* the special ink work card on light surface */
+  /* Work cards only: a plum-tinted dark, a step lighter than ink. Every card
+     text color still clears 4.5:1 on it; vermillion links are the tightest at 4.77:1. */
+  --work-card-bg:    #2D2733;
   --card-dark-text:  #FEF6E4;
   --tertiary-loud:   var(--plum);
   --tertiary-soft:   var(--lavender);
@@ -103,6 +110,7 @@ html { scroll-behavior: smooth; }
   --text:            #FAF3E0;
   --text-soft:       rgba(250, 243, 224, 0.7);  /* WCAG AAA: ~8:1 against the warm near-black bg */
   --card-dark-bg:    #FEF6E4;          /* INVERTED: cream "letter on the table" */
+  --work-card-bg:    var(--card-dark-bg);
   --card-dark-text:  #1D1D1F;
   --tertiary-loud:   var(--lavender);  /* lavender promoted */
   --tertiary-soft:   var(--plum);
@@ -217,12 +225,12 @@ em { font-family: var(--font-serif); font-style: italic; }
    default `:focus` triggers on mouse clicks too (annoying noise); we use
    `:focus-visible` which only fires for keyboard navigation. */
 :focus-visible {
-  outline: 2px solid var(--vermillion);
+  outline: 2px solid var(--vermillion-ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
-/* On the inverted ink card surface (light) / cream card surface (dark),
-   the vermillion ring stays high-contrast. No per-context override needed. */
+/* The ring uses --vermillion-ink: #B8401F on cream in light mode (5.15:1) and
+   #FF5E3A on the dark surface (5.76:1), so it clears 3:1 (WCAG 1.4.11) in both. */
 
 /* --- Skip link (WCAG 2.4.1) --------------------------------------------
    Visually hidden until focused, then slides in at the top-left. Lets
@@ -340,31 +348,41 @@ em { font-family: var(--font-serif); font-style: italic; }
   .cx-arrow:hover { border-color: var(--tertiary-loud); }
 }
 .cx-arrow:active { transform: scale(0.93); }
-.cx-arrow:focus-visible { outline: 2px solid var(--vermillion); outline-offset: 2px; }
+.cx-arrow:focus-visible { outline: 2px solid var(--vermillion-ink); outline-offset: 2px; }
 .cx-dots {
   display: inline-flex;
-  gap: 8px;
+  gap: 0;
 }
+/* The button is a 24px target (WCAG 2.5.8); ::before draws the 9px dot. */
 .cx-dot {
-  width: 9px;
-  height: 9px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: color-mix(in oklab, var(--text) 22%, transparent);
+  background: transparent;
   cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+.cx-dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--text) 22%, transparent);
   transition: background var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .cx-dot:hover { background: color-mix(in oklab, var(--text) 40%, transparent); }
+  .cx-dot:hover::before { background: color-mix(in oklab, var(--text) 40%, transparent); }
 }
-.cx-dot[data-active] {
+.cx-dot[data-active]::before {
   background: var(--tertiary-loud);
   transform: scale(1.15);
 }
-.cx-dot:active { transform: scale(0.9); }
-.cx-dot:focus-visible { outline: 2px solid var(--vermillion); outline-offset: 3px; }
+.cx-dot:active::before { transform: scale(0.9); }
+.cx-dot:focus-visible { outline: 2px solid var(--vermillion-ink); outline-offset: -4px; }
 .cx-cap {
   font-family: var(--font-mono);
   font-size: 13px;

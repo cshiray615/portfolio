@@ -1,12 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import WorkCard from './WorkCard.astro';
-import { byWorkOrder } from '~/lib/case-order';
+import { byWorkOrder, getPublishedCaseStudies } from '~/lib/case-order';
 
 // Reverse chronological: newest year first. order field is the tiebreaker when
 // multiple case studies share a year.
-const all = (await getCollection('case-studies')).sort(byWorkOrder);
+const all = (await getPublishedCaseStudies()).sort(byWorkOrder);
 const total = all.length;
+// Filter chips in this order. A category with no published post gets no chip.
+const categories = ['AI', 'Course development', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology'].filter((c) => all.some((cs) => cs.data.category === c));
 ---
 
 <section class="section">
@@ -38,22 +39,19 @@ const total = all.length;
       </div>
 
       <div class="work-search-row">
-        <div class="work-search-suggest">
-          <span class="work-search-try">Try</span>
-          <button type="button" class="work-search-chip" data-search-set="aws">AWS</button>
-          <button type="button" class="work-search-chip" data-search-set="onboarding">Onboarding</button>
-          <button type="button" class="work-search-chip" data-search-set="training">Training</button>
-          <button type="button" class="work-search-chip" data-search-set="stakeholder">Stakeholders</button>
-          <button type="button" class="work-search-chip" data-search-set="ai">AI</button>
+        <div class="work-search-suggest" role="group" aria-label="Filter by kind of work">
+          <button type="button" class="work-search-chip is-on" data-filter="" aria-pressed="true">All</button>
+          {categories.map((c) => <button type="button" class="work-search-chip" data-filter={c} aria-pressed="false">{c}</button>)}
         </div>
-        <div class="work-search-meta">
-          <span data-work-search-count>{total}</span> of <span>{total}</span>
+        {/* A live region, so screen readers hear the new count after each search or filter (WCAG 4.1.3). */}
+        <div class="work-search-meta" role="status">
+          <span data-work-search-count>{total}</span> of <span>{total}</span><span class="work-sr"> work samples</span><span class="work-sr" data-work-search-none></span>
         </div>
       </div>
     </div>
 
     <div class="work-list" data-work-list>
-      {all.map((cs, i) => <WorkCard caseStudy={cs} index={i} />)}
+      {all.map((cs) => <WorkCard caseStudy={cs} />)}
     </div>
 
     <p class="work-empty" data-work-empty hidden>
@@ -64,7 +62,13 @@ const total = all.length;
 </section>
 
 <style>
-  .work-list { display: flex; flex-direction: column; gap: 28px; }
+  .work-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 1024px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px)  { .work-list { grid-template-columns: 1fr; } }
 
   .section-hdr {
     display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px;
@@ -115,7 +119,7 @@ const total = all.length;
     transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
   }
   .work-search-field:focus-within {
-    border-color: var(--vermillion);
+    border-color: var(--vermillion-ink);
     box-shadow: 0 0 0 5px color-mix(in oklab, var(--vermillion) 24%, transparent);
     transform: translateY(-1px);
   }
@@ -159,6 +163,7 @@ const total = all.length;
     .work-search-clear:hover { background: var(--vermillion); }
   }
   .work-search-clear:active { transform: scale(0.93); }
+  .work-search-clear[hidden] { display: none; }
 
   .work-search-row {
     display: flex;
@@ -210,6 +215,12 @@ const total = all.length;
     background: color-mix(in oklab, var(--vermillion) 8%, transparent);
   }
   .work-search-chip:active { transform: scale(0.97); }
+  .work-search-chip.is-on,
+  .work-search-chip.is-on:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
 
   .work-search-meta {
     font-family: var(--font-mono);
@@ -219,6 +230,7 @@ const total = all.length;
     white-space: nowrap;
   }
   .work-search-meta [data-work-search-count] { color: var(--text); font-weight: 600; }
+  .work-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
   .work-empty {
     margin-top: 28px;
@@ -246,42 +258,51 @@ const total = all.length;
   const cards  = list ? Array.from(list.querySelectorAll<HTMLElement>('[data-work-card]')) : [];
   const count  = document.querySelector<HTMLElement>('[data-work-search-count]');
   const empty  = document.querySelector<HTMLElement>('[data-work-empty]');
+  const none   = document.querySelector<HTMLElement>('[data-work-search-none]');
   const clears = document.querySelectorAll<HTMLElement>('[data-work-search-clear]');
-  const chips  = document.querySelectorAll<HTMLElement>('[data-search-set]');
+  const chips  = Array.from(document.querySelectorAll<HTMLElement>('[data-filter]'));
+  let filter = '';
 
-  function apply(query: string) {
-    const q = query.trim().toLowerCase();
+  function apply() {
+    const q = (input?.value ?? '').trim().toLowerCase();
     let visible = 0;
     cards.forEach((card) => {
-      const haystack = card.dataset.search ?? '';
-      const match = q === '' || haystack.includes(q);
-      // Use inline style because .work-card has display: grid which overrides [hidden]
+      const inGroup = filter === '' || card.dataset.category === filter;
+      const match = inGroup && (q === '' || (card.dataset.search ?? '').includes(q));
       card.style.display = match ? '' : 'none';
-      // Keep the image alternating sides across the cards still showing.
-      if (match) card.toggleAttribute('data-flip', visible % 2 === 1);
       if (match) visible++;
     });
     if (count) count.textContent = String(visible);
     if (empty) empty.hidden = visible !== 0;
-    clears.forEach((btn) => { btn.hidden = q === ''; });
+    if (none) none.textContent = visible === 0 ? '. Nothing matches.' : '';
+    clears.forEach((btn) => { btn.hidden = q === '' && filter === ''; });
   }
 
-  input?.addEventListener('input', (e) => apply((e.target as HTMLInputElement).value));
+  input?.addEventListener('input', apply);
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      filter = chip.dataset.filter ?? '';
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    });
+  });
 
   clears.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (input) input.value = '';
-      apply('');
+      filter = '';
+      chips.forEach((c) => {
+        const on = (c.dataset.filter ?? '') === '';
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      apply();
       input?.focus();
-    });
-  });
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (!input) return;
-      input.value = chip.dataset.searchSet ?? '';
-      apply(input.value);
-      input.focus();
     });
   });
 </script>

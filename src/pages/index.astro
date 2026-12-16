@@ -11,10 +11,6 @@ import ClosingCTA from '~/components/ClosingCTA.astro';
   <Hero />
   <MetricsTease />
   <SelectedWorkTease />
-  <ClosingQuote
-    quote="Casey is a pleasure to work with because she is super clear with her communication and she earns a lot of trust by acting reliably on what she has committed to."
-    attribution="Operations Stakeholder"
-    accent="lime"
-  />
+  <ClosingQuote page="home" exclude={['about']} accent="lime" />
   <ClosingCTA />
 </Base>

@@ -57,6 +57,7 @@ const {
     z-index: 1;
     flex-shrink: 0;
   }
+  .cs-pd--vermillion .cs-pd-node { color: var(--on-vermillion); }
   .cs-pd--lime .cs-pd-node { color: var(--text); }
   /* In dark mode --text flips to cream — keep ink on lime for legibility (matches .hl--lime).
      :global() prevents Astro from scoping [data-theme="dark"] (which lives on <html>) to this component. */

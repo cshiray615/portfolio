@@ -1,21 +1,23 @@
 ---
-title: "Skill Passport."
-tagline: "AI scenario assessments that replace hours of in-person observation."
-role: "Lead Designer & Developer"
+title: "Leadership Certification for Operations Managers."
+tagline: "Workplace scenarios graded by AI, in place of up to 220 minutes of in-person observation per new leader."
+role: "Lead Designer and Developer"
 year: 2026
 client: "Central Learning Solutions"
 tag: "AI-scored assessment · Certification design · Full stack"
+category: "AI"
 accent: vermillion
-highlight: "Skill Passport"
+highlight: "Operations Managers"
 stack: ["Bedrock", "Claude", "React", "AWS Amplify", "AWS Lambda", "DynamoDB"]
 summary:
-  problem: "In-person observation checklists take up to 220 minutes of a manager's time per new leader. In one month, 1,532 of them had a 99.9% pass rate, so they can't tell who's ready."
-  solution: "Leaders work realistic scenarios in conversation with AI stakeholders. AI scores each behavior against an expert-built rubric with quoted evidence, and experts take only the hard calls. I designed the certification and built the software (670 of 671 commits)."
-  outcome: "AI scoring costs $0.24 per certification, against a $15 target. It's live in 6 business lines, and experts agree with the AI's pass or fail call on <b>78%</b> of the scenarios they've checked."
+  problem: "In-person observation checklists took up to 220 minutes of a manager's time per new leader. In one month, 99.9% of 1,532 skills checklists ended in a passing score, which means they were being signed off without a real check."
+  solution: "I designed a certification where leaders work realistic scenarios in conversation with AI, the AI scores each behavior against an expert-built rubric with quoted evidence, and experts review only the calls the AI is unsure of. I also built the software, 670 of its 671 commits."
+  outcome: "Through December 15, 2026, it's live for 101 leaders at 17 sites, costs $0.25 in AI scoring per certification, and needs about 8 minutes of expert time per leader. Experts agree with the AI's pass or fail call in 85% of their reviews."
 results:
-  - { value: "$0.24", label: "AI cost per certification" }
-  - { value: "83%", label: "Scored by the AI alone" }
-  - { value: "99", label: "Leaders at 15 sites" }
+  - { value: "$0.25", label: "AI cost per certification" }
+  - { value: "About 8 min", label: "Expert time per leader, in place of 60 to 220 minutes of a manager watching in person" }
+  - { value: "101", label: "Leaders at 17 sites" }
+evaluation: "Kirkpatrick Levels 1 and 2, reaction and learning"
 order: -3
 featured: false
 cover: /case-studies/skill-passport/cover.jpg
@@ -34,9 +36,11 @@ Healthcare and operations teams often sign off new people with observation check
   { value: '255 to 510 hrs', label: 'Of manager time spent watching 1,532 in-person checklist tasks in one month' },
 ]} />
 
-All that time buys very little signal. That same month, the 1,532 checks had a 99.9% pass rate. A pass rate that high can't separate leaders who are ready from those who need more support. Completion swings with manager availability, and the network's own plan names the inconsistency in how assessors interpret the bar.
+All that time buys very little signal. That same month, 99.9% of the 1,532 skills checklists ended in a passing score. That doesn't mean 99.9% of leaders were ready. It means the checklists were being signed off without a real check. Completion swings with manager availability, and the network's own plan names the inconsistency in how assessors interpret the bar.
 
 The results don't travel either. In focus groups at 3 sites, leaders said promotions and transfers depend on who already knows them: one manager's view, a rating, and word of mouth. 4 of 9 said their skills didn't follow them when they moved to a new site.
+
+My job was to design a certification that tells ready leaders from those who need more support and takes far less of a manager's time. I also had to build the software that runs it.
 
 </ProblemBlock>
 
@@ -48,7 +52,7 @@ Skill Passport replaces most in-person observation checklists with AI-scored sce
 
 </Callout>
 
-I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. We created 27 measurable behaviors and 14 scenarios to test them.
+I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem solving has 3 standard works: current state analysis, root cause analysis, and action plan. Together we wrote 27 measurable behaviors and 14 scenarios to test them.
 
 <DataCard
   eyebrow="From the summit"
@@ -70,7 +74,7 @@ I ran a 3-day summit where 12 leaders wrote the rubric with me. Lean problem sol
   />
 </DataCard>
 
-In each scenario, a leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. An expert makes the low-confidence calls.
+I designed each scenario as a conversation. A leader talks the problem through with AI stakeholders who answer from the scenario's facts and push back like real people. The AI scores each behavior pass or fail, with a confidence score and exact quotes from the leader. I sent the low-confidence calls to an expert, so expert time goes only where the AI is unsure.
 
 <DataCard
   eyebrow="How it works"
@@ -87,42 +91,76 @@ In each scenario, a leader talks the problem through with AI stakeholders who an
   />
 </DataCard>
 
+Every scenario comes with a rubric that says what each behavior looks like in that situation. The sample below is made up for this page, so it shows the format without giving away a live scenario. Switch between the scenario, its rubric, and an answer scored against it.
+
+<SampleTabs label="Made-up scenario sample" caption="Made up for this page: the bakery, the scenario, the four behavior names, and the answer. Real rubrics use the behaviors leaders wrote at the summit, and real scenarios run as a live conversation with AI stakeholders.">
+  <SampleTab label="Scenario">
+    <h4>Underweight loaves</h4>
+    <p>You run the morning shift at Maple Street Bakery, a made-up commercial bakery. This week, 9 of every 100 loaves came off the line underweight. Last month it was 2. Your shift lead, Sam, stops you before the shift starts.</p>
+    <p class="stab-say">“It's the new mixer. Let's slow the line down until maintenance can look at it.”</p>
+    <p>Write what you'd say to Sam and what you'd do next.</p>
+  </SampleTab>
+  <SampleTab label="Rubric">
+    <table>
+      <thead><tr><th scope="col">Behavior</th><th scope="col">What it looks like here</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asks what changed before agreeing to a fix</th><td data-k="What it looks like here">Asks when the light loaves started and what else changed that week.</td></tr>
+        <tr><th scope="row">Checks a claim against a second source</th><td data-k="What it looks like here">Compares the scale log with what Sam says about the mixer.</td></tr>
+        <tr><th scope="row">Asks the people closest to the work</th><td data-k="What it looks like here">Plans to talk to the bakers at the mixer, not only Sam.</td></tr>
+        <tr><th scope="row">Weighs what the fix would cost</th><td data-k="What it looks like here">Says what a slower line would do to the day's orders.</td></tr>
+      </tbody>
+    </table>
+  </SampleTab>
+  <SampleTab label="Scored answer">
+    <p class="stab-say">“Before we slow anything down, let's pull the scale log and see which hours the light loaves came from. I also want to ask the bakers on the mixer what's different since the new one went in.”</p>
+    <table>
+      <thead><tr><th scope="col">Behavior</th><th scope="col">Score</th><th scope="col">Evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asks what changed before agreeing to a fix</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“Before we slow anything down”</td></tr>
+        <tr><th scope="row">Checks a claim against a second source</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“pull the scale log and see which hours”</td></tr>
+        <tr><th scope="row">Asks the people closest to the work</th><td data-k="Score"><span class="stab-status stab-status--yes">Shown</span></td><td data-k="Evidence">“ask the bakers on the mixer”</td></tr>
+        <tr><th scope="row">Weighs what the fix would cost</th><td data-k="Score"><span class="stab-status stab-status--no">Not shown yet</span></td><td data-k="Evidence">No mention of the day's orders</td></tr>
+      </tbody>
+    </table>
+  </SampleTab>
+</SampleTabs>
+
 Before any badge is issued, experts calibrate the AI scorer. 3 of 9 experts score each attempt without seeing the AI's score, and the scorer gets tuned until its calls agree with theirs. Pilot leaders also take a multiple-choice version, in random order, so neither version gets the advantage of going second.
 
 I read all 64 pilot transcripts and ranked 251 findings. In one, an AI stakeholder kept steering a leader off their own plan. I traced it to example lines in the scenarios and rewrote the pushback rules the same day. Off-plan pushbacks fell from 19 of 30 replays to 0 of 30.
 
-So the next certification doesn't need a developer, I built Scenario and Certification Builders with validation, AI review, and 3 peer approvals.
+I also built Scenario and Certification Builders with validation, AI review, and 3 peer approvals, so the next certification doesn't need a developer.
 
 </ProcessBlock>
 
 <OutcomeBlock>
 
 <Callout variant="win" stats={[
-  { value: '$0.24', label: 'In AI cost to score a full certification, against a $15 target' },
+  { value: '$0.25', label: 'In AI cost to score a full certification, against a $15 target' },
 ]}>
 
 That covers every AI call across the 9 scenarios in one certification, at billed rates. Outside assessment vendors charge $50 to $200 per assessment.
 
 </Callout>
 
-Skill Passport is live for 99 leaders at 15 sites in 6 business lines.
+Skill Passport is live for 101 leaders at 17 sites in 6 business lines. The AI scores 82% of scenarios with no expert involved. Each leader averages about 8 minutes of expert review, against 60 to 220 minutes of a manager watching in-person checklists.
 
 <DataCard
   eyebrow="Scoring"
   title="The AI handles most calls, and experts check its work"
-  caption="Pilot scenarios scored from the week of Oct 5 through Dec 7, 2026. Expert agreement counts completed calibration reviews, where experts score without seeing the AI's score."
+  caption="Pilot scenarios scored from the week of Oct 5 through Dec 15, 2026. Expert agreement counts completed calibration reviews, where experts score without seeing the AI's score. For comparison, two experts scoring the same behavior agreed with each other 68% of the time, on a different, smaller set of 288 behaviors scored by 2 or more experts."
 >
   <RingStats items={[
-    { pct: 83, label: 'Scored by the AI alone', detail: '101 of 121 scenarios', accent: 'vermillion' },
-    { pct: 78, label: 'Experts agree on pass or fail', detail: '54 of 69 scenarios', accent: 'lime' },
-    { pct: 72, label: 'Experts agree on each behavior', detail: '474 of 657 behaviors', accent: 'plum' },
+    { pct: 82, label: 'Scored by the AI alone, so experts check about 1 in 6', detail: '113 of 137 scenarios', accent: 'vermillion' },
+    { pct: 85, label: 'Experts agree on pass or fail', detail: '79 of 93 expert reviews', accent: 'lime' },
+    { pct: 74, label: 'Experts agree on each behavior', detail: '742 of 999 behaviors', accent: 'plum' },
   ]} />
 </DataCard>
 
 <DataCard
   eyebrow="Expert time"
   title="About $10 of expert time per leader, instead of $76 to $280 of manager time"
-  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 20 of 121 scenarios went to expert review, so a 9-scenario certification averages about 1.5 reviews at 5.1 minutes each (10 timed reviews, through Dec 7, 2026). Dollars use $76.37 an hour for both managers and experts: the US median wage for transportation, storage, and distribution managers, $51.55 in May 2025, with benefits added at the private-industry rate for management jobs, where wages are 67.5% of total pay (BLS, 2026a, 2026b)."
+  caption="In-person observation is 6 to 11 observed checks at 10 to 20 minutes each, from the benchmark network's own process documents. Skill Passport: 24 of 137 scenarios went to expert review, so a 9-scenario certification averages about 1.6 reviews at 4.9 minutes each (11 timed reviews, through Dec 15, 2026). Dollars use $76.37 an hour for both managers and experts: the US median wage for transportation, storage, and distribution managers, $51.55 in May 2025, with benefits added at the private-industry rate for management jobs, where wages are 67.5% of total pay (BLS, 2026a, 2026b)."
 >
   <TimeBlocks rows={[
     { label: 'In-person observation checklists', note: 'A manager watches every check', low: 60, high: 220, display: '60 to 220 min', sub: '$76 to $280', accent: 'muted' },
@@ -133,27 +171,29 @@ Skill Passport is live for 99 leaders at 15 sites in 6 business lines.
 <DataCard
   eyebrow="Leader surveys"
   title="Leaders rated the AI scenarios higher on 9 of 10 questions"
-  caption="Average agreement from 1 (strongly disagree) to 5 (strongly agree), all three exams pooled: 54 multiple-choice and 34 AI scenario exam surveys through Dec 7, 2026. Surveys from leaders who rushed an exam are left out."
+  caption="Average agreement from 1 (strongly disagree) to 5 (strongly agree), all three exams pooled: about 63 multiple-choice and 38 AI scenario exam surveys through Dec 15, 2026. Across the 10 questions, the averages are 3.7 for the AI scenarios and 3.2 for multiple choice. Surveys from leaders who rushed an exam are left out."
 >
   <DumbbellChart
     aLabel="Multiple choice"
     bLabel="AI scenarios"
     rows={[
-      { label: 'Felt like my job', a: 3.0, b: 3.8, d: 0.8 },
-      { label: 'Data felt real', a: 2.9, b: 3.7, d: 0.7 },
-      { label: 'Could tell the problem', a: 3.3, b: 4.0, d: 0.7 },
+      { label: 'Felt like my job', a: 3.0, b: 3.9, d: 0.9 },
+      { label: 'Data felt real', a: 2.9, b: 3.7, d: 0.8 },
       { label: 'Tools like work', a: 3.0, b: 3.7, d: 0.7 },
-      { label: 'Enough time', a: 3.0, b: 3.6, d: 0.6 },
-      { label: 'Right challenge level', a: 3.2, b: 3.7, d: 0.6 },
+      { label: 'Enough time', a: 2.9, b: 3.7, d: 0.7 },
+      { label: 'Could tell the problem', a: 3.4, b: 4.0, d: 0.5 },
       { label: 'Showed my skills', a: 3.1, b: 3.6, d: 0.5 },
-      { label: 'A real problem, not a test', a: 3.1, b: 3.6, d: 0.4 },
-      { label: 'Knew what to do', a: 3.3, b: 3.6, d: 0.3 },
-      { label: 'Clear instructions', a: 3.3, b: 3.2, d: -0.1 },
+      { label: 'A real problem, not a test', a: 3.2, b: 3.6, d: 0.5 },
+      { label: 'Right challenge level', a: 3.3, b: 3.8, d: 0.5 },
+      { label: 'Knew what to do', a: 3.4, b: 3.7, d: 0.3 },
+      { label: 'Clear instructions', a: 3.5, b: 3.3, d: -0.2 },
     ]}
   />
 </DataCard>
 
-Skill Passport is still in its first phase. Before a badge can count toward a promotion or transfer, the pilot has to show three things in order: that it works and leaders will take it, that its scores agree with experts, and that it's fair enough to stand behind. Expert calibration, the first test of the second phase, started in November 2026.
+In Kirkpatrick's four levels of training evaluation, the pilot has measures for two. Level 1, reaction, comes from the leader surveys above. Level 2, learning, comes from the behaviors the AI and experts score in each scenario.
+
+Skill Passport is in its first phase. Before a badge can count toward a promotion or transfer, the pilot has to show three things in order: that it works and leaders will take it, that its scores agree with experts, and that it's fair enough to stand behind. Expert calibration, the first test of the second phase, started in November 2026.
 
 <PhaseRoadmap
   eyebrow="Roadmap"
@@ -169,9 +209,9 @@ Skill Passport is still in its first phase. Before a badge can count toward a pr
 
 <LessonsBlock title="What I learned and what's next">
 
-Experts agree with the AI's pass or fail on 78% of scenarios, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders feel it. After seeing their scores in the AI assessment, leaders rated its fairness 2.3 out of 5, against 2.8 for the multiple choice modality.
+Experts agree with the AI's pass or fail in 85% of their reviews, and when they split on a behavior, the AI is the stricter one 174 of 183 times. Strict is safer for a certification, but leaders notice. After seeing their scores, they rated the AI version's fairness lower than multiple choice, 2.3 against 2.8 out of 5. That's the gap [Practice Run](/work/practice-run/) is designed to close.
 
-Next is tuning that strictness and adding quality levels to each behavior, so [Practice Run](/work/practice-run/), the practice mode, can tell a leader they're close.
+Next is tuning that strictness and adding quality levels to each behavior, so Practice Run can tell a leader they're close.
 
 </LessonsBlock>
 

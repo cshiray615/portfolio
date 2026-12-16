@@ -1,0 +1,102 @@
+---
+title: "Cause Analysis of a Safety Training Request."
+highlight: "Safety Training Request"
+tagline: "After a conveyor injury, a safety manager asked my team to add training. The records showed the associate had been trained twice, and the real gap was missing floor tape."
+cardSummary: "After a conveyor injury, a safety manager asked for more training. The associate had been trained twice, and the real gap was missing floor tape."
+role: "Technical Instructional Designer"
+year: 2024
+client: "Warehouse safety training"
+tag: "Cause analysis · Mager and Pipe · Systemic HPT"
+category: "Methodology"
+accent: vermillion
+stack: ["HPT model", "Mager and Pipe's performance analysis", "Systematic analysis", "Systemic analysis", "5 Whys", "Training records review", "Content audit"]
+summary:
+  problem: "An associate was hurt at a conveyor pinch point. The safety investigation named training as the root cause, and a request came to my team to add two safety points to the course, with no investigation report attached."
+  solution: "Before changing any content, I checked the associate's training records and the course itself, then asked the site what else was different. That turned up a missing safety marking that the site layout rules required."
+  outcome: "The fix was outside training. The corrective action was a compliance audit of the floor tape at sites with that conveyor type, signed off by regional safety managers and site managers."
+results:
+  - { value: "2+", label: "Times the associate had been trained on both topics" }
+  - { value: "4", label: "Checks before any change to the course" }
+order: 1.5
+featured: false
+thumb: /case-studies/safety-training-request-cause-analysis/card-flow.png
+thumbAlt: "Four boxes: Was the associate trained? Yes, twice. Does the course cover it? Yes. What was missing on site? The keep-out floor tape. Fix: audit sites for the right tape."
+thumbFit: contain
+---
+
+<ProblemBlock>
+
+I was an instructional designer for warehouse safety training when this request came in.
+
+An associate was hurt at a pinch point where two conveyor belts meet. The regional safety manager ran a 5 Whys investigation, concluded that training was the root cause, and sent my team an expedited request. They wanted two points added to the course: stay out of areas marked with black and yellow striped floor tape, and watch for pinch points on conveyors.
+
+The request had no investigation report, so nothing showed why training was the answer. I asked for the report and didn't get it. My role was several layers removed from the sites, so I couldn't walk the floor myself. I needed the data to tell me whether training was the gap.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+I took a systematic approach first, a set of defined steps that rule out causes with evidence instead of a gut feeling.
+
+Mager and Pipe's performance analysis flowchart is a standard way to see what that evidence showed. Here's how my checks map onto its questions, with the branches the evidence closed off beside the path it took.
+
+<figure class="mp">
+  <ol class="mp-path" aria-label="Mager and Pipe decision path for the safety request">
+    <li class="mp-q"><div class="mp-main"><span class="mp-step">Question</span><b>Was the associate trained?</b><span class="mp-ans">Yes</span><p>The associate had passed onboarding safety training and the yearly recertification of the same content.</p></div><p class="mp-off"><span class="mp-x" aria-hidden="true">✕</span><span class="mp-off-l">Closed branch</span>If not trained, train them. Ruled out: onboarding safety training plus yearly recertification on record.</p></li>
+    <li class="mp-q"><div class="mp-main"><span class="mp-step">Question</span><b>Does the training cover the skill?</b><span class="mp-ans">Yes</span><p>The course covered floor tape and pinch points in several places, with images, plus a floor tape knowledge check that needs 100%. A second course for that workstation repeated conveyor safety.</p></div><p class="mp-off"><span class="mp-x" aria-hidden="true">✕</span><span class="mp-off-l">Closed branch</span>If the course doesn't cover it, fix the course. Ruled out: floor tape and pinch points are covered in several places, with a 100% knowledge check and a second workstation course.</p></li>
+    <li class="mp-r"><div class="mp-main"><span class="mp-step">So</span><b>It isn't a skill or knowledge gap.</b><p>I showed stakeholders screenshots of the content and asked for more data on the incident.</p></div></li>
+    <li class="mp-q"><div class="mp-main"><span class="mp-step">Question</span><b>Is there an obstacle in the environment?</b><span class="mp-ans">Yes</span><p>The site manager confirmed there was no keep-out tape at that conveyor. Site layout rules required it for that conveyor type.</p></div><p class="mp-taken"><span class="mp-tick" aria-hidden="true">✓</span><span class="mp-off-l">Path taken</span>Fix the environment: add the keep-out tape the layout rules required.</p></li>
+    <li class="mp-fix"><div class="mp-main"><span class="mp-step">Fix</span><b>Change the environment, not the training.</b></div></li>
+  </ol>
+  <figcaption>My evidence mapped onto Mager and Pipe's flowchart. I ran these checks before agreeing to change any training.</figcaption>
+</figure>
+
+<style>{`
+  .mp { margin: 32px 0; max-width: 720px; }
+  .mp-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .mp-path > li { position: relative; margin-left: 18px; padding: 14px 18px 14px 26px; border-left: 3px solid color-mix(in oklab, var(--text) 30%, transparent); }
+  .mp-path > li::before { content: ''; position: absolute; left: -10px; top: 18px; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 3px solid var(--text); }
+  .mp-path > li.mp-fix { border-left-color: transparent; }
+  .mp-path > li.mp-fix::before { background: var(--vermillion); border-color: var(--vermillion-ink); }
+  .mp-path > li.mp-r::before { border-radius: 4px; transform: rotate(45deg); }
+  .mp-step { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+  .mp-path b { font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.25; margin-right: 10px; }
+  .mp-ans { display: inline-block; vertical-align: 2px; padding: 1px 10px; border-radius: 99px; border: 1.5px solid var(--text); font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+  .mp-path p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; }
+  .mp-fix b { color: var(--text); }
+  .mp-off, .mp-taken { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
+  .mp-off { border: 1.5px dashed color-mix(in oklab, var(--text) 35%, transparent); color: var(--text-soft); }
+  .mp-taken { border: 1.5px solid var(--text); color: var(--text); font-weight: 600; }
+  .mp-x, .mp-tick { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .mp-x { border: 1.5px solid currentColor; }
+  .mp-tick { background: var(--text); color: var(--bg); }
+  .mp-off-l { margin-right: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .mp-off-l::after { content: ':'; }
+  @media (min-width: 900px) {
+    .mp { width: min(980px, 100cqw); max-width: none; }
+    .mp-path > li { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 24px; }
+    .mp-path > li > .mp-main { grid-column: 1; }
+    .mp-path > li > .mp-off, .mp-path > li > .mp-taken { grid-column: 2; align-self: start; margin-top: 0; }
+  }
+  .mp figcaption { margin-top: 12px; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; line-height: 1.5; color: var(--text-soft); }
+`}</style>
+
+The associate had been trained at least twice on both topics. More wording in the course wouldn't have closed the gap.
+
+Then I took a systemic approach, which looks at everything around the person: equipment, layout, and resources. When I presented my findings, the site manager said the black and yellow tape wasn't there. A site compliance partner added that the layout rules required it for that conveyor type. The root cause was the missing safety marking.
+
+</ProcessBlock>
+
+<OutcomeBlock>
+
+The team set up a corrective action outside training: compliance audits to confirm every site with that conveyor type had the right tape. Regional safety managers and site managers had to sign off on each audit, and the communication explained what the miss had caused.
+
+If we had only updated the course, other sites missing the same tape could have had the same injury. I don't have audit results in my files.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned">
+
+Because I couldn't visit sites, I built my own steps to make sure a request came with enough information to diagnose the gap. When a request names training as the fix, the training records and the course itself are the quickest evidence to check.
+
+</LessonsBlock>

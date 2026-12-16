@@ -6,10 +6,15 @@ const caseStudies = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string().optional(),
+    // Short line for the work card (about 25 words). The page hero and meta
+    // description keep using `tagline`. Falls back to `tagline` when unset.
+    cardSummary: z.string().optional(),
     role: z.string(),
     year: z.number(),
     client: z.string(),
     tag: z.string(),
+    // Filter group on the Work page. Keep this list short.
+    category: z.enum(['AI', 'Course development', 'Job aids', 'Research and evaluation', 'Tools and platforms', 'Talks', 'Methodology']),
     accent: z.enum(['vermillion', 'lime', 'plum']),
     // Exact phrase within `title` to highlight in the hero + work card.
     // Defaults to the last word of the title when omitted.
@@ -22,8 +27,13 @@ const caseStudies = defineCollection({
     }),
     // Up to 3 headline numbers shown large on the work card, above the problem.
     results: z.array(z.object({ value: z.string(), label: z.string() })).max(3).optional(),
+    // One short line naming the Kirkpatrick levels the results cover, shown in the summary block.
+    evaluation: z.string().optional(),
     order: z.number(),
     featured: z.boolean().default(false),
+    // Shelved posts: `draft: true` keeps the file in the repo but leaves it out of
+    // every page, list, link, and route. Delete the line to bring the post back.
+    draft: z.boolean().default(false),
     cover: z.string().optional(),
     coverBg: z.string().optional(),
     coverCaption: z.string().optional(),

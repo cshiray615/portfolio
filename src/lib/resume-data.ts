@@ -14,7 +14,7 @@ export interface Role {
 export const headline = 'Senior Technical Instructional Designer';
 
 export const profile =
-  'Senior technical instructional designer with 10 years in eLearning, in-app training, and assessment design. Builds the software behind the learning, including Skill Passport, an AI-graded certification live for 100 managers at 15 sites in 6 business lines.';
+  'Senior technical instructional designer with 10 years in eLearning, in-app training, and assessment design. Builds the software behind the learning, including Skill Passport, an AI-graded certification live for 101 managers at 17 sites in 6 business lines.';
 
 export const roles: Role[] = [
   {
@@ -24,9 +24,9 @@ export const roles: Role[] = [
     period: 'Feb 2026 – Present',
     years: '2026–Present',
     bullets: [
-      'Designed and built Skill Passport, a certification program where operations managers work through realistic workplace scenarios and AI grades the leadership skills they show. Live for 100 managers at 15 sites in 6 business lines.',
-      'Built the platform as its only developer (852 code commits). AI grading costs $0.28 per certification against a $15 target, and 111 of the 135 scenarios the AI has graded (82%) needed no human review.',
-      'Designed AI grading that people can check: for each skill, the AI quotes what the manager said and rates its own confidence, and low-confidence grades go to an expert. Experts agree with the AI on pass or fail in 62 of 75 expert reviews (83%).',
+      'Designed and built Skill Passport, a certification program where operations managers work through realistic workplace scenarios and AI grades the leadership skills they show. Live for 101 managers at 17 sites in 6 business lines.',
+      'Built the platform as its only developer (852 code commits). AI grading costs $0.25 per certification against a $15 target, and 113 of the 137 scenarios the AI has graded (82%) needed no human review.',
+      'Designed AI grading that people can check: for each skill, the AI quotes what the manager said and rates its own confidence, and low-confidence grades go to an expert. Experts agree with the AI on pass or fail in 79 of 93 expert reviews (85%).',
       'Ran a 3-day workshop where 12 operations leaders defined the 9 skills to test and wrote 14 scenarios. In the pilot, managers rated the scenario test above a multiple-choice test on 9 of 10 survey questions.',
       "Ran focus groups with 9 managers at 3 sites and read all 64 transcripts of managers' pilot tests, ranking 251 issues. Fixed the top one the same day: in 30 reruns, the AI challenged a plan step the manager never proposed 0 times, down from 19.",
       'Built AI tools that let designers create a new certification without code: AI suggests the skills to test from uploaded documents and drafts the scenarios. A second Amazon team adopted them and drafted 27 skills for its own pilot.',
@@ -67,7 +67,7 @@ export const roles: Role[] = [
     period: 'Sep 2021 – Dec 2022',
     years: '2021–2022',
     bullets: [
-      'As sole designer and project lead, launched in-app training for 5 work processes in 7 countries. It saved $12.6M a year and cut ramp-up time 20%.',
+      'As sole designer and project lead, launched in-app training for 5 work processes in 7 countries. It cut ramp-up time 20% and saves an estimated $12.6M a year in peer-trainer hours, faster starts on real work, and fewer quality defects.',
     ],
   },
   {
@@ -89,6 +89,8 @@ export const education = [
   { school: 'Miami University', location: 'Oxford, OH', period: 'Graduated', degree: 'B.A., Japanese, minor in Multimedia Design' },
   { school: 'Amazon Web Services', location: 'Online', period: '2024', degree: 'AWS Certified AI Practitioner' },
   { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Agentic AI Applications: From Concept to Code' },
+  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Building Generative AI Applications on Amazon Bedrock' },
+  { school: 'Amazon Machine Learning University', location: 'Online', period: '2026', degree: 'Agentic AI: Essential Concepts for Builders' },
 ];
 
 const DEVLEARN = 'https://devlearn.com/';
@@ -114,3 +116,45 @@ export const affiliations = [
   { name: 'International Society for Performance Improvement (ISPI)', status: 'Member, Present' },
   { name: 'Association for Talent Development (ATD)', status: 'Member, Present' },
 ];
+
+// Grouped skills for the About page's "Skills and tools" section. Each group
+// renders as its own card of chips.
+export const skillGroups = [
+  { group: 'Learning design', items: ['Needs analysis', 'Competency and rubric design', 'Scenario-based assessment', 'Learning objectives', 'Microlearning', 'Job aids', 'Instructor-led and virtual training'] },
+  { group: 'Research and evaluation', items: ['Focus groups', 'Thematic coding', 'Program evaluation', 'Kirkpatrick evaluation', 'Pilot design', 'Performance gap analysis'] },
+  { group: 'Learning science', items: ['Cognitive Load Theory', "Mayer's multimedia principles", 'Adult learning', "Gagné's Nine Events", "Bloom's Taxonomy"] },
+  { group: 'AI and development', items: ['Amazon Bedrock', 'Claude and Claude Code', 'AI agents', 'Human-in-the-loop AI grading', 'React and JavaScript', 'Python', 'AWS Amplify, Lambda, and DynamoDB'] },
+  { group: 'Authoring and media', items: ['Articulate Storyline 360', 'Rise 360', 'Vyond', 'Figma', 'Adobe Illustrator, InDesign, and Photoshop', 'Video production', 'AI voiceover'] },
+  { group: 'Program and team operations', items: ['Product requirements', 'Scrum', 'Capacity planning', 'Stakeholder reporting', 'Workshop facilitation', 'Mentoring'] },
+];
+
+// Skill chip -> slug of the case study that best shows it. A chip with no
+// entry has no real example on the site yet and stays plain text. Keyed by
+// slug, so a retitled page keeps its link. Review: portfolio-notes/opwl-build/skills-map.md
+export const skillExamples: Record<string, string> = {
+  'Competency and rubric design': 'skill-passport',
+  'Scenario-based assessment': 'skill-passport',
+  'Learning objectives': 'late-projects-gap-analysis-to-lesson-plan',
+  'Job aids': 'finding-non-training-solutions',
+  'Focus groups': 'pilot-field-research',
+  'Thematic coding': 'pilot-field-research',
+  'Program evaluation': 'tamrack-evaluation',
+  'Kirkpatrick evaluation': 'kirkpatrick-evaluation-audit',
+  'Pilot design': 'in-app-training-pilots',
+  'Performance gap analysis': 'late-projects-gap-analysis-to-lesson-plan',
+  'Cognitive Load Theory': 'designs-that-matter-devlearn-2026',
+  "Mayer's multimedia principles": 'mayer-multimedia-checklist',
+  "Gagné's Nine Events": 'late-projects-gap-analysis-to-lesson-plan',
+  'Amazon Bedrock': 'skill-passport',
+  'Claude and Claude Code': 'skill-passport',
+  'AI agents': 'let-ai-do-the-heavy-lifting',
+  'Human-in-the-loop AI grading': 'skill-passport',
+  'React and JavaScript': 'skill-passport',
+  'Python': 'let-ai-do-the-heavy-lifting',
+  'AWS Amplify, Lambda, and DynamoDB': 'skill-passport',
+  'Articulate Storyline 360': 'let-ai-do-the-heavy-lifting',
+  'Video production': 'finding-non-training-solutions',
+  'AI voiceover': 'practice-run',
+  'Scrum': 'team-sprint-cadence',
+  'Capacity planning': 'team-sprint-cadence',
+};

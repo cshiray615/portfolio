@@ -2,9 +2,11 @@
 import Base from '~/layouts/Base.astro';
 import PhilosophySection from '~/components/PhilosophySection.astro';
 import ProcessSection from '~/components/ProcessSection.astro';
+import SkillsSection from '~/components/SkillsSection.astro';
 import WorkHistory from '~/components/WorkHistory.astro';
 import Recommendations from '~/components/Recommendations.astro';
 import ContactBlock from '~/components/ContactBlock.astro';
+import ClosingQuote from '~/components/ClosingQuote.astro';
 ---
 
 <Base
@@ -23,11 +25,13 @@ import ContactBlock from '~/components/ContactBlock.astro';
       <p class="about-lede">
         Senior Tech Instructional Designer, <strong>10 years</strong> in. Most of what I get asked for is a course. Most of what's needed is something else: a job aid, a checklist, a process change, the right tool, or simply removing the nonsense rock from everyone's shoe.
       </p>
+      <h2 class="about-sub">Certifying new leaders</h2>
       <p class="about-lede">
-        This year, the right tool didn't exist. In one month, 99.9% of the in-person checklists for new leaders ended in a pass, so they couldn't tell anyone who was ready. <a href="/work/skill-passport">Skill Passport</a> tests those leaders a different way. Managers work through realistic workplace scenarios, and AI grades the leadership skills they show. I designed it, wrote all of its code, and got it live for 100 managers at 15 sites. When leaders rated the scenarios low on realism, I <a href="/work/pilot-field-research">went to 3 of those sites and asked why</a>. Many of the scenarios came from a part of the operation those leaders don't work in.
+        In one month, 99.9% of the in-person skills checklists for new leaders ended in a passing score. That doesn't mean 99.9% were ready. It means the checklists were being signed off without a real check. <a href="/work/skill-passport">Skill Passport</a> tests leaders a different way. Managers work through realistic workplace scenarios, and AI grades the leadership skills they show. I designed it, wrote all of its code, and got it live for 101 managers at 17 sites. On the post-exam survey, leaders rated the AI scenarios higher than the multiple-choice exam on 9 of 10 questions, 3.7 against 3.2 out of 5 on average. To push that higher, I <a href="/work/pilot-field-research">went to 3 sites to find out what was missing</a>. The fix: give leaders scenarios from their own part of the operation, where 8 of 12 did better.
       </p>
+      <h2 class="about-sub">Making the team's work visible</h2>
       <p class="about-lede">
-        L&amp;D teams have a hard time showing how much work they do, and mine was no different. I <a href="/work/team-sprint-cadence">ran Scrum for our team of 8</a>, and in Q3 the hours we logged came to 142% of what we'd planned. I also taught other designers how I build with AI, and two of them have since built tools of their own.
+        Training teams often can't show how much work they carry, and mine couldn't either. I <a href="/work/team-sprint-cadence">ran Scrum for our team of 8</a>, and in one quarter the weekly gap between planned and actual hours fell from 4.3 to 0.8 per person. I also taught other designers how I build with AI, and two of them have since built tools of their own.
       </p>
       <p class="about-lede">
         Below is how I think about the distance between what's asked for and what's needed, and the projects where I had to prove it.
@@ -37,8 +41,10 @@ import ContactBlock from '~/components/ContactBlock.astro';
 
   <PhilosophySection />
   <ProcessSection />
+  <SkillsSection />
   <WorkHistory />
   <Recommendations />
+  <ClosingQuote page="about" exclude={['about']} accent="plum" />
   <ContactBlock />
 </Base>
 
@@ -58,6 +64,18 @@ import ContactBlock from '~/components/ContactBlock.astro';
     color: var(--text);
   }
   .about-lede + .about-lede { margin-top: 18px; }
+  /* Small section labels inside the hero, in the site's eyebrow style. */
+  .about-sub {
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--vermillion-ink);
+  }
+  .about-sub + .about-lede { margin-top: 10px; }
   .about-lede a {
     color: inherit;
     text-decoration: underline;

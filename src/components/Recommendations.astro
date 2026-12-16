@@ -1,55 +1,14 @@
 ---
-// Anonymous testimonials: two carried over from the old portfolio, plus
-// quotes from Casey's 2024 to 2026 review feedback and shout-outs. Attribution is by role or
-// source and year only, with no names and no internal tool or team names.
-const quotes = [
-  {
-    quote: `Casey is one of the best L&D professionals I've worked with, and one of the most consistent.`,
-    role: 'Safety Stakeholder',
-  },
-  {
-    quote: `Casey's superpower is adaptability. I have watched her dive into ambiguous situations and achieve a level of success that is admirable.`,
-    role: 'Project Manager',
-  },
-  {
-    quote: `Casey proactively assesses her team's programs and processes, identifies gaps, and then proposes and builds solutions. She is a strong project manager who carries her ideas from concept to fruition.`,
-    role: 'Annual review feedback, 2026',
-  },
-  {
-    quote: `What distinguishes Casey is her bias toward action: she transforms problems into solutions rather than simply voicing concerns.`,
-    role: 'Annual review feedback, 2026',
-  },
-  {
-    quote: `Casey possesses an innate, unrivaled ability to translate extremely complex problems into helpful solutions for customers.`,
-    role: 'Peer feedback, 2024',
-  },
-  {
-    quote: `Casey was amazing to work with and I honestly did not have any growth ideas for her since she already met and exceeded any of my expectations.`,
-    role: 'Peer feedback, 2025',
-  },
-  {
-    quote: `As my onboarding buddy, Casey went above and beyond by creating an entire digital board game to help me learn about our team and the context of our work. I'm floored by your inventive creativity in the things you build.`,
-    role: 'Shout-out from a new teammate, 2026',
-  },
-  {
-    quote: `You've consistently raised the bar for yourself and your colleagues, created exceptional learning experiences for our customers, and added immeasurable structure and standards to our space.`,
-    role: 'Shout-out, 2024',
-  },
-  {
-    quote: `It is astoundingly rare to find someone who identifies standard slippage and responds with creating and driving adoption for: rubric matrices, learning assessments, upskilling colleagues through a learning demo series, curating content templates and always sharing inspirational articles.`,
-    role: 'Shout-out from a program manager, 2024',
-  },
-  {
-    quote: `Despite a lack of process documentation, she was able to quickly jump in and identify problem areas, work with stakeholders to develop fixes, and create templates to make future content creation a simpler, more streamlined development experience.`,
-    role: 'Shout-out, 2022',
-  },
-];
+// Anonymous testimonials from the shared pool in src/lib/quotes.ts. Attribution
+// is by role or source and year only, with no names.
+import { quotes as pool } from '~/lib/quotes';
+const quotes = pool.filter((q) => q.source === 'about');
 ---
 
 <section class="section" id="recommendations">
   <div class="container">
     <div class="section-hdr">
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <h2>What people <span class="hl hl--lime tilt-r">say</span>.</h2>
     </div>
 

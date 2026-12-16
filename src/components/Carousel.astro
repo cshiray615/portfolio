@@ -27,6 +27,7 @@ const first = images[0];
         data-alt={f.alt ?? f.caption ?? ''}
         aria-label={`Open ${f.alt ?? f.caption ?? 'image'} full size`}
         aria-hidden={i === 0 ? 'false' : 'true'}
+        tabindex={i === 0 ? 0 : -1}
       >
         <img src={f.src} alt={f.alt ?? f.caption ?? ''} loading="lazy" />
       </button>
@@ -35,7 +36,7 @@ const first = images[0];
   {images.length > 1 && (
     <div class="cx-controls">
       <button type="button" class="cx-arrow" data-carousel-prev aria-label="Previous image">‹</button>
-      <div class="cx-dots" role="tablist">
+      <div class="cx-dots">
         {images.map((_, i) => (
           <button
             type="button"
@@ -43,7 +44,7 @@ const first = images[0];
             data-carousel-dot
             data-index={i}
             data-active={i === 0 ? '' : undefined}
-            role="tab"
+            aria-current={i === 0 ? 'true' : undefined}
             aria-label={`Show image ${i + 1} of ${images.length}`}
           ></button>
         ))}
@@ -86,17 +87,20 @@ const first = images[0];
       if (total === 0) return;
       active = ((next % total) + total) % total;
       slides.forEach((s, i) => {
+        // Hidden slides leave the tab order (WCAG 4.1.2, 2.4.7); arrows and dots move between them.
         if (i === active) {
           s.setAttribute('data-active', '');
           s.setAttribute('aria-hidden', 'false');
+          s.tabIndex = 0;
         } else {
           s.removeAttribute('data-active');
           s.setAttribute('aria-hidden', 'true');
+          s.tabIndex = -1;
         }
       });
       dots.forEach((d, i) => {
-        if (i === active) d.setAttribute('data-active', '');
-        else d.removeAttribute('data-active');
+        if (i === active) { d.setAttribute('data-active', ''); d.setAttribute('aria-current', 'true'); }
+        else { d.removeAttribute('data-active'); d.removeAttribute('aria-current'); }
       });
       if (caption) {
         const activeSlide = slides[active];

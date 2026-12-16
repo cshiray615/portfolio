@@ -1,0 +1,91 @@
+---
+title: "Software Training Inside the Browser."
+tagline: "Web tools had no in-app training, so new hires learned them face to face. I designed a browser extension that shows the training on the page it's about, and the LMS team is adopting it for 2027."
+cardSummary: "New hires learned web tools face to face. My browser extension shows training on the page, and the LMS team is adopting it for 2027."
+role: "Concept Designer and Prototype Developer"
+year: 2025
+client: "Amazon · Global Operations"
+tag: "In-app training · Concept design · Prototype"
+category: "Tools and platforms"
+accent: lime
+highlight: "Inside the Browser"
+stack: ["JavaScript", "Tampermonkey", "CSS selectors", "Technical specification"]
+summary:
+  problem: "In-app training only worked in apps whose teams had built a training player into their code, so web tools had none and sites taught them face to face."
+  solution: "I designed a browser extension that reads which page a person is on, asks the learning platform for matching training, and walks them through it on the page. I built a working prototype on a real internal tool."
+  outcome: "The learning platform team is adopting the concept for 2027, so authors can add guides to web tools without any tool team writing new code. Completion and onboarding targets will be measured after launch."
+results:
+  - { value: "None", label: "New code each web tool team has to write" }
+  - { value: "2027", label: "Year the learning platform team adopts the design" }
+order: 4.5
+featured: false
+cover: /case-studies/browser-training/demo-poster.png
+coverVideo: /case-studies/browser-training/demo.mp4
+coverVideoLabel: "Silent 26-second recreation of the prototype: a Start Training button runs a 6-step guided tour of Shift Board, a made-up web tool, spotlighting one control at a time"
+thumb: /case-studies/browser-training/cover.png
+thumbAlt: "Illustration: the headline Software Training Inside the Browser beside a made-up web tool called Shift Board in a browser, with the search box spotlighted and a training card that reads Step 2 of 6, Search by name"
+coverCaption: "Recreation of the prototype, 26 seconds, no sound. The original ran on a real internal tool, so this version uses Shift Board, a made-up tool, with the same steps."
+---
+
+<ProblemBlock>
+
+In 2025 I designed in-app training for warehouse software. That training only worked in apps whose teams had built the learning management system's (LMS) training player into their own code, and the web tools people used every day didn't have it.
+
+So the web tools had no training at all. Sites taught them face to face or relied on whoever already knew the tool, and by our estimate new hires took 3 to 5 days longer to get up to speed on those tools. People who did find a course usually took it hours or days before they used the tool, then had to remember it at the moment it mattered.
+
+Fixing that one tool at a time meant every tool team building its own training feature, each one a little different and each one more code for that team to maintain. Most tool teams had no reason to put that on their roadmap.
+
+My goal was to find one way to put training on any web tool, at the moment someone uses it, without asking any tool team to change its code.
+
+</ProblemBlock>
+
+<ProcessBlock>
+
+<Callout variant="solution">
+
+One browser extension, installed once, that works on any web tool. It reads the page a person is on, asks the LMS for training tied to that page, and shows it as step-by-step cards that point at the real buttons and fields. Completions go back to the LMS like any other course.
+
+</Callout>
+
+I wrote a technical specification for the LMS team, and I built a working prototype to show the idea worked before anyone wrote the real thing. The prototype was a Tampermonkey script, a browser add-on that runs your own JavaScript on a web page. I ran it on a real internal admin tool that had no training.
+
+The prototype added a Start Training button to the tool's header. Pressing it walked the person through the screen in 6 steps: create a new item, search by name, run the search, open the advanced filters, read the results table, and find help. Each step dimmed the page, outlined one control, and explained what it does, with Skip and Next on every card.
+
+<DataCard
+  eyebrow="How it works"
+  title="From page load to a finished course, with no change to the tool"
+  accent="lime"
+>
+  <ProcessDiagram
+    accent="lime"
+    steps={[
+      { num: '01', label: 'Install once', desc: 'The person adds the extension to their browser one time.' },
+      { num: '02', label: 'Read the page', desc: 'The extension checks the web address and what is on the page.' },
+      { num: '03', label: 'Find the training', desc: 'It asks the LMS for training tied to that page.' },
+      { num: '04', label: 'Show it in place', desc: 'Cards point at the real buttons and fields, one step at a time.' },
+      { num: '05', label: 'Track it', desc: 'Progress and completion go back to the LMS.' },
+    ]}
+  />
+</DataCard>
+
+I had the cards find each button and field the same way a web developer's stylesheet does, with CSS selectors. That choice is what let the training sit on top of the tool with no change to the tool's code. It also shaped the privacy rules I put in the specification. All page reading happens in the person's own browser. The extension reads element names and labels, never what someone types into a form, and it signs in to the LMS with short-lived tokens.
+
+I planned for training authors too. They already knew the LMS's authoring tools, so the specification kept those tools as they were and only added a way to tie a guide to a web page.
+
+</ProcessBlock>
+
+<OutcomeBlock metrics={[
+  { value: 'None', label: 'New code each web tool team has to write' },
+  { value: '2027', label: 'Year the learning platform team adopts the design' },
+]}>
+
+So far, the result is a decision: the LMS team is adopting the concept for 2027. Once it's built, training authors will be able to put step-by-step guides on web tools, and the people who use those tools will get the guide the first time they open the page.
+
+Nothing has been measured yet, because the extension isn't live. The specification sets targets for after launch: raise completion of training for web tools from 45% to 75%, and shorten the estimated 3 to 5 extra days new hires spend learning those tools. It also lists what to track from day one, such as whether a guide showed up on the right page and how completion differs by page.
+
+</OutcomeBlock>
+
+<LessonsBlock title="What I learned and what's next">
+
+I built the prototype so the LMS team could watch the cards point at real buttons on a tool they knew, instead of picturing it from a document.
+</LessonsBlock>
