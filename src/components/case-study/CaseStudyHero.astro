@@ -187,8 +187,11 @@ function isHighlight(part: string, word?: string): boolean {
   .cs-breadcrumb a:hover { color: var(--text); }
 
   .cs-h1 { font-size: clamp(48px, 7vw, 84px); line-height: 0.92; max-width: 1000px; }
-  /* On phones a long word like TROUBLESHOOTING is wider than the screen, so let it hyphenate. */
-  @media (max-width: 480px) { .cs-h1 { hyphens: auto; overflow-wrap: anywhere; } }
+  /* On phones, shrink the title with the screen so the longest word in any title
+     (PRACTITIONER'S) fits on one line at 320px, instead of splitting words.
+     11vw reaches 48px at about 437px, so wider screens keep the size above.
+     shortcut: sized for today's titles; if a new title has a longer word, lower 11vw. */
+  @media (max-width: 480px) { .cs-h1 { font-size: min(48px, 11vw); } }
   .cs-tagline {
     margin-top: 28px;
     font-family: var(--font-serif);
