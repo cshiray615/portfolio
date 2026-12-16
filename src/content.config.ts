@@ -20,6 +20,11 @@ const caseStudies = defineCollection({
     // Defaults to the last word of the title when omitted.
     highlight: z.string().optional(),
     stack: z.array(z.string()),
+    // Named methods, models, and frameworks the page uses, shown as the
+    // "Methods" row under "My role". No tools here (those stay in `stack`,
+    // which feeds the Work page search). List only what the page body names
+    // or shows in use. Leave it out when there is nothing real to list.
+    methods: z.array(z.string()).min(1).max(6).optional(),
     summary: z.object({
       problem: z.string(),
       solution: z.string(),

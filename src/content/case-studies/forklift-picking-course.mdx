@@ -10,6 +10,7 @@ category: "Course development"
 accent: lime
 highlight: "4 Languages"
 stack: ["Task analysis", "Lesson planning", "Articulate Storyline", "Localization"]
+methods: ["Task analysis", "Performance objectives", "Kolb's experiential learning cycle"]
 summary:
   problem: "Associates who pick orders from a forklift-style truck learn the job from an in-app course that needed a full rewrite. The job mixes driving, working at height, scanning, and a long list of problems like missing, damaged, or unscannable items."
   solution: "I broke the job into 34 tasks and 94 steps, wrote a 6-module lesson plan traced to those steps, and matched each step to an activity, like scanner simulations or practice on the floor. I built the course in English and managed a vendor's translation into Mexican Spanish, French, and Haitian Creole."
@@ -99,11 +100,14 @@ Below is a generic version of two sections from my design document, rewritten wi
   </table>
   <h5>Day 1 lesson plan, first hour</h5>
   <table>
-    <thead><tr><th scope="col">Module</th><th scope="col">What happens</th><th scope="col">Outcome</th></tr></thead>
+    <thead><tr><th scope="col">Module</th><th scope="col">What happens</th><th scope="col">Kolb stage</th><th scope="col">Outcome</th></tr></thead>
     <tbody>
-      <tr><th scope="row">1. Using the training</th><td data-k="What happens">Practice the touch screen and keyboard, and answer a sample quiz question</td><td data-k="Outcome">All</td></tr>
-      <tr><th scope="row">2. Gearing up</th><td data-k="What happens">Safety scenarios, then a walk around the truck with a trainer</td><td data-k="Outcome">Safety, inspection</td></tr>
-      <tr><th scope="row">3. First picks</th><td data-k="What happens">Scanner simulation, then five supervised picks at floor level</td><td data-k="Outcome">Picking</td></tr>
+      <tr><th scope="row">1. Using the training</th><td data-k="What happens">Try the touch screen and keyboard</td><td data-k="Kolb stage">Concrete experience</td><td data-k="Outcome">All</td></tr>
+      <tr><th scope="row">1. Using the training</th><td data-k="What happens">Read how the course and the quiz questions work</td><td data-k="Kolb stage">Abstract conceptualization</td><td data-k="Outcome">All</td></tr>
+      <tr><th scope="row">2. Gearing up</th><td data-k="What happens">Safety scenarios: decide whether a rule applies, then read why</td><td data-k="Kolb stage">Reflective observation</td><td data-k="Outcome">Safety</td></tr>
+      <tr><th scope="row">2. Gearing up</th><td data-k="What happens">Walk around the truck with a trainer</td><td data-k="Kolb stage">Concrete experience</td><td data-k="Outcome">Inspection</td></tr>
+      <tr><th scope="row">3. First picks</th><td data-k="What happens">Scanner simulation with the real keys</td><td data-k="Kolb stage">Concrete experience</td><td data-k="Outcome">Picking</td></tr>
+      <tr><th scope="row">3. First picks</th><td data-k="What happens">Five supervised picks at floor level</td><td data-k="Kolb stage">Active experimentation</td><td data-k="Outcome">Picking</td></tr>
     </tbody>
   </table>
 </WorkSample>
@@ -113,6 +117,28 @@ The step type decided the activity. Safety reminders became scenarios, because a
 Things to recognize, like damage and master packs (boxes that hold several of the same item), got labeled graphics. Physical moves, like raising the truck to bin height, became practical exercises on the floor, and 9 of the 10 sit in the pick process module. Quality habits like avoiding facepicking got short animations.
 
 The first module teaches the training itself. Associates practice the touch screen and keyboard and tap a sample quiz question, so the controls aren't new when the real content starts.
+
+My team's lesson plan template had a column for Kolb's experiential learning cycle. Kolb says people learn in four stages: having an experience, reflecting on it, turning it into a general idea, and trying the idea out. The column came with the template. Choosing the stage for each activity was my work.
+
+Across the plan, 77 activities carry a stage. Abstract conceptualization was the most common at 26 and concrete experience the least at 15, so all four stages show up often. The mix changed by module. Pick process leaned on doing, with 14 of its 36 activities in active experimentation, like the practical exercises on the floor. Exceptions and quality leaned on thinking and reflecting, with 16 of 22 and 7 of 8 activities in those two stages.
+
+<DataCard
+  eyebrow="Kolb stages"
+  title="Activities in my lesson plan, by stage"
+  caption="Counts of the activities I tagged with a Kolb stage in the real lesson plan, 77 in all. A few rows had no stage."
+  accent="lime"
+>
+  <BarChart
+    accent="lime"
+    labelWidth={220}
+    data={[
+      { label: "Abstract conceptualization", value: 26 },
+      { label: "Reflective observation", value: 20 },
+      { label: "Active experimentation", value: 16 },
+      { label: "Concrete experience", value: 15 },
+    ]}
+  />
+</DataCard>
 
 I built the course in Articulate Storyline. A vendor translated it into Mexican Spanish, French, and Haitian Creole, and I managed that work, with one Storyline file per language. The translated versions were finished in October 2025, and the latest English file is dated December 2025.
 

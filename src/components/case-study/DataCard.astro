@@ -11,10 +11,12 @@ export interface Props {
   // Span the full page container instead of the prose column, like
   // <Figure full>. Use for charts that need room, such as the Venn.
   full?: boolean;
+  // Anchor so another page can link straight to this card.
+  id?: string;
 }
-const { eyebrow, title, caption, accent = 'vermillion', full = false } = Astro.props;
+const { eyebrow, title, caption, accent = 'vermillion', full = false, id } = Astro.props;
 ---
-<figure class={`dc dc--${accent}${full ? ' dc--full' : ''}`} data-dc>
+<figure id={id} class={`dc dc--${accent}${full ? ' dc--full' : ''}`} data-dc>
   <div class="dc-shell">
     <div class="dc-core">
       <header class="dc-hdr">
