@@ -30,9 +30,9 @@
           <button type="button" class="ssim-k" data-k="3">3</button>
           <button type="button" class="ssim-k" data-k="b">B</button>
           <button type="button" class="ssim-k" data-k="d">D</button>
-          <button type="button" class="ssim-k" data-k="m">M</button>
+          <button type="button" class="ssim-k" data-k="e">E</button>
           <button type="button" class="ssim-k" data-k="p">P</button>
-          <button type="button" class="ssim-k" data-k="r">R</button>
+          <button type="button" class="ssim-k" data-k="s">S</button>
           <button type="button" class="ssim-k ssim-k--enter" data-k="enter">Enter</button>
         </div>
       </div>
@@ -60,20 +60,20 @@ const HELP = ['Full help', 'Some help', 'Less help', 'No help'];
 // Each task lists the keys in order. "screen" says what the scanner shows after each key.
 const T = [
   { item: 'Ceramic mug, blue', qty: 1, bin: '3-C-118', goal: 'The mug is cracked. Report it as damaged.',
-    keys: ['orange', 'p', 'd'], done: 'Damaged item reported. Set the mug aside for the damage cart.',
-    help: ['Press the orange key to turn on letters. The top of the screen changes to Letters on.', 'Press P to open the Problem menu.', 'Press D for Damaged item.'] },
+    keys: ['orange', 'p', 'd'], done: 'Reported as dented or broken. Set the mug aside for the damage cart.',
+    help: ['Press the orange key to turn on letters. The top of the screen changes to Letters on.', 'Press P to open the Problem menu.', 'Press D for Dented or broken.'] },
   { item: 'Box of 12 pencils', qty: 1, bin: '3-C-121', goal: 'The bin is empty. Report the pencils as missing.',
-    keys: ['orange', 'p', 'm'], done: 'Missing item reported. The scanner moves you to the next bin.',
+    keys: ['orange', 'p', 'e'], done: 'Reported as an empty spot. The scanner moves you to the next bin.',
     help: ['Turn on letters.', 'Open the Problem menu.', 'Choose the option for an item that isn\'t there.'] },
   { item: 'Puzzle, 500 pieces', qty: 3, bin: '3-D-204', goal: 'You picked 3 puzzles. Enter the quantity.',
     keys: ['3', 'enter'], done: 'Quantity confirmed. 3 puzzles in the cart.',
     help: ['Type the number you picked, then confirm.'] },
   { item: 'Desk lamp', qty: 1, bin: '3-D-210', goal: 'The bin label won\'t scan. Report it.',
-    keys: ['orange', 'p', 'b', 'orange', '1'], done: 'Bin problem reported. Nice work, that one had no help at all.',
+    keys: ['orange', 'p', 'b', 'orange', '1'], done: 'Bin issue reported. Nice work, that one had no help at all.',
     help: [] },
 ];
 // Plain steps for "Show me the keys" and for the help that appears after two wrong keys.
-const SAY = { p: 'Press P to open the Problem menu.', d: 'Press D for Damaged item.', m: 'Press M for Missing item.', b: 'Press B for Bin problems.', 1: 'Press 1 for Label won\'t scan.', 3: 'Type 3.', enter: 'Press Enter to confirm.' };
+const SAY = { p: 'Press P to open the Problem menu.', d: 'Press D for Dented or broken.', e: 'Press E for Empty spot.', b: 'Press B for Bin issue.', 1: 'Press 1 for Label won\'t scan.', 3: 'Type 3.', enter: 'Press Enter to confirm.' };
 function keySteps(keys) {
   let on = false;
   return keys.map((k) => { if (k === 'orange') { on = !on; return on ? 'Press the orange key to turn letters on.' : 'Press the orange key again to turn letters off, so the number keys work.'; } return SAY[k]; });
@@ -97,9 +97,9 @@ function view() {
   if (phase === 'done' || phase === 'end') {
     body = `<p class="ssim-s-ok">✓ ${x.done}</p>`;
   } else if (binMenu) {
-    body = `<p class="ssim-s-h">Bin problems</p><ul class="ssim-menu"><li><b>[1]</b> Label won't scan</li><li><b>[2]</b> Bin too full</li><li><b>[3]</b> Bin not safe</li></ul>`;
+    body = `<p class="ssim-s-h">Bin issue</p><ul class="ssim-menu"><li><b>[1]</b> Label won't scan</li><li><b>[2]</b> Bin too full</li><li><b>[3]</b> Bin not safe</li></ul>`;
   } else if (menuOpen) {
-    body = `<p class="ssim-s-h">Problem menu</p><ul class="ssim-menu"><li><b>[D]</b> Damaged item</li><li><b>[M]</b> Missing item</li><li><b>[R]</b> Can't pick item</li><li><b>[B]</b> Bin problems</li></ul>`;
+    body = `<p class="ssim-s-h">Problem menu</p><ul class="ssim-menu"><li><b>[D]</b> Dented or broken</li><li><b>[E]</b> Empty spot</li><li><b>[S]</b> Stuck item</li><li><b>[B]</b> Bin issue</li></ul>`;
   } else if (x.keys[0] !== 'orange') {
     body = `<p class="ssim-s-h">How many did you pick?</p><p class="ssim-qty"><span class="ssim-qbox">${typed || '&nbsp;'}</span> of ${x.qty}</p><p class="ssim-s-sm">Confirm [Enter]</p>`;
   } else {
