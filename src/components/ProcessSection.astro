@@ -7,7 +7,7 @@ const titles = Object.fromEntries((await getPublishedCaseStudies()).map((c) => [
 const steps = [
   { num: '01', h: 'Spot it.',    body: 'Look at the whole system. "We need training" is a symptom; the cause is usually in the process, the tools, the incentives, or the way the work is structured.', accent: 'vermillion', ex: 'safety-training-request-cause-analysis' },
   { num: '02', h: 'Explain it.', body: 'The cause is environmental (tools, feedback, incentives) or individual (skill, capacity, motivation). Most of the time it\'s environmental, and training won\'t fix it.', accent: 'lime', ex: 'late-projects-gap-analysis-to-lesson-plan' },
-  { num: '03', h: 'Fix it.',     body: 'Match the intervention to the cause: training, a job aid, a process change, performance support, an incentive shift, or a blend. Bake feasibility and sustainability into the business case before you bake anything else.', accent: 'plum', ex: 'finding-non-training-solutions' },
+  { num: '03', h: 'Fix it.',     body: 'Match the fix to the cause: training, a job aid, a process change, performance support, or a blend. When it\'s training, each design choice follows a learning principle, like cognitive load.', accent: 'plum', ex: 'finding-non-training-solutions' },
   { num: '04', h: 'Defend it.',  body: 'Measure what changes a decision, not what fills a dashboard. Defend every choice to stakeholders, to leadership, and to whoever maintains it next.', accent: 'vermillion', ex: 'designs-that-matter-devlearn-2025' },
 ] as const;
 ---
@@ -19,7 +19,7 @@ const steps = [
       <h2>How a <span class="hl hl--lime tilt-r">project</span> runs.</h2>
     </div>
     <p class="section-lead">
-      Four phases, in order, wrapped in <strong>change management</strong>. Most projects go wrong by skipping the diagnosis and committing to an intervention aimed at the wrong cause.
+      Most problems I get handed as learning problems turn out to be <strong>process problems</strong>, <strong>tool problems</strong>, or <strong>seventeen-spreadsheets-all-claiming-to-be-the-single-source-of-truth problems</strong>. I work through four phases, in order, wrapped in <strong>change management</strong>. Most projects go wrong by skipping the diagnosis and committing to an intervention aimed at the wrong cause.
     </p>
     <div class="process-grid">
       {steps.map((s) => (

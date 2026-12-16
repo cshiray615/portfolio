@@ -3,10 +3,8 @@ import Base from '~/layouts/Base.astro';
 import PhilosophySection from '~/components/PhilosophySection.astro';
 import ProcessSection from '~/components/ProcessSection.astro';
 import SkillsSection from '~/components/SkillsSection.astro';
-import WorkHistory from '~/components/WorkHistory.astro';
 import Recommendations from '~/components/Recommendations.astro';
 import ContactBlock from '~/components/ContactBlock.astro';
-import ClosingQuote from '~/components/ClosingQuote.astro';
 ---
 
 <Base
@@ -27,14 +25,11 @@ import ClosingQuote from '~/components/ClosingQuote.astro';
       </p>
       <h2 class="about-sub">Certifying new leaders</h2>
       <p class="about-lede">
-        In one month, 99.9% of the in-person skills checklists for new leaders ended in a passing score. That doesn't mean 99.9% were ready. It means the checklists were being signed off without a real check. <a href="/work/skill-passport">Skill Passport</a> tests leaders a different way. Managers work through realistic workplace scenarios, and AI grades the leadership skills they show. I designed it, wrote all of its code, and got it live for 101 managers at 17 sites. On the post-exam survey, leaders rated the AI scenarios higher than the multiple-choice exam on 9 of 10 questions, 3.7 against 3.2 out of 5 on average. To push that higher, I <a href="/work/pilot-field-research">went to 3 sites to find out what was missing</a>. The fix: give leaders scenarios from their own part of the operation, where 8 of 12 did better.
+        New-leader skills checklists passed 99.9% of the time, because they were signed off without a real check. I designed and coded <a href="/work/skill-passport">Skill Passport</a>, where AI grades the leadership skills managers show in realistic workplace scenarios, and got it live for 101 managers at 17 sites. Leaders rated it higher than the multiple-choice exam on 9 of 10 survey questions.
       </p>
       <h2 class="about-sub">Making the team's work visible</h2>
       <p class="about-lede">
-        Training teams often can't show how much work they carry, and mine couldn't either. I <a href="/work/team-sprint-cadence">ran Scrum for our team of 8</a>, and in one quarter the weekly gap between planned and actual hours fell from 4.3 to 0.8 per person. I also taught other designers how I build with AI, and two of them have since built tools of their own.
-      </p>
-      <p class="about-lede">
-        Below is how I think about the distance between what's asked for and what's needed, and the projects where I had to prove it.
+        I <a href="/work/team-sprint-cadence">ran Scrum for our team of 8</a>, and in one quarter the weekly gap between planned and actual hours fell from 4.3 to 0.8 per person. Two designers I taught to build with AI have since built tools of their own.
       </p>
     </div>
   </header>
@@ -42,14 +37,21 @@ import ClosingQuote from '~/components/ClosingQuote.astro';
   <PhilosophySection />
   <ProcessSection />
   <SkillsSection />
-  <WorkHistory />
+  <section class="about-history">
+    <div class="container">
+      <p class="about-history-line">My full work history is on my <a href="/resume/">resume</a>.</p>
+    </div>
+  </section>
   <Recommendations />
-  <ClosingQuote page="about" exclude={['about']} accent="plum" />
   <ContactBlock />
 </Base>
 
 <style>
   .about-hero { padding: 80px 0 64px; }
+  .about-history { padding: 8px 0 24px; }
+  .about-history-line { max-width: 780px; font-size: 18px; line-height: 1.7; color: var(--text); }
+  .about-history-line a { color: inherit; text-decoration: underline; text-decoration-color: var(--vermillion); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .about-history-line a:hover { color: var(--vermillion-ink); }
   .about-h1 {
     font-size: clamp(48px, 7vw, 88px);
     line-height: 0.95;

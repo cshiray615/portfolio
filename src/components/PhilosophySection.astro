@@ -1,8 +1,13 @@
 ---
+import { getPublishedCaseStudies } from '~/lib/case-order';
+
+// Values that hold across every phase. Each card links to one case study that
+// shows it. Keyed by slug; the title comes from the page itself.
+const titles = Object.fromEntries((await getPublishedCaseStudies()).map((c) => [c.id, c.data.title.replace(/\.$/, '')]));
 const cards = [
-  { tag: 'Diagnose first', h: 'Find the real cause.', body: 'Five "whys" before any design move. If the answer is "the process is broken," I say so, and we fix the process instead of retraining the people.', accent: 'vermillion' },
-  { tag: 'Design with evidence', h: 'Less box-check.', body: 'Every design choice cites a principle. Cognitive load, signaling, dual channels, generative activity. If it can\'t earn its place, it doesn\'t ship.', accent: 'lime' },
-  { tag: 'Defend the choice', h: 'Stakeholders, partnered.', body: 'When I push back on a request, I bring what the choice costs the learner and a better path. Stakeholders end up working the problem with me.', accent: 'plum' },
+  { tag: 'Evidence', h: 'Show the evidence, including the weak parts.', body: 'I report what the data shows, label early findings as early, and credit the parts other people did.', accent: 'vermillion', ex: 'pilot-field-research' },
+  { tag: 'Tools', h: 'Build the tool when the tool is the problem.', body: 'When a spreadsheet or shared drive is what slows people down, I build the fix myself.', accent: 'lime', ex: 'from-shared-drive-to-smart-library' },
+  { tag: 'Access', h: 'Make it work for every learner.', body: "I write in plain language, design for accessibility, and build training that doesn't depend on who's teaching that day.", accent: 'plum', ex: 'in-app-training-pilots' },
 ] as const;
 ---
 
@@ -10,17 +15,18 @@ const cards = [
   <div class="container">
     <div class="section-hdr">
       <span class="section-num">01</span>
-      <h2>How I <span class="hl hl--vermillion tilt-l">work</span>.</h2>
+      <h2>What I <span class="hl hl--vermillion tilt-l">care</span> about.</h2>
     </div>
-    <p class="section-lead">
-      Most problems I get handed as learning problems turn out to be <strong>process problems</strong>, <strong>tool problems</strong>, or <strong>seventeen-spreadsheets-all-claiming-to-be-the-single-source-of-truth problems</strong>. The work is figuring out which one, before anyone builds a course.
-    </p>
+    <p class="section-lead">These show up in every project, whatever phase it's in.</p>
     <div class="philo-grid">
       {cards.map((c) => (
         <article class={`philo-card philo-card--${c.accent}`}>
           <div class="philo-tag">{c.tag}</div>
           <h3 class="philo-h">{c.h}</h3>
           <p class="philo-body">{c.body}</p>
+          {titles[c.ex] && (
+            <p class="philo-ex">See it in: <a href={`/work/${c.ex}/`}>{titles[c.ex]} <span aria-hidden="true">→</span></a></p>
+          )}
         </article>
       ))}
     </div>
@@ -47,6 +53,8 @@ const cards = [
   @media (max-width: 640px)  { .philo-grid { grid-template-columns: 1fr; } }
 
   .philo-card {
+    display: flex;
+    flex-direction: column;
     background: var(--surf);
     border: 1.5px solid var(--divider);
     border-radius: 14px;
@@ -78,4 +86,22 @@ const cards = [
     line-height: 1.65;
     color: var(--text-soft);
   }
+  /* Example link pinned to the bottom, so the cards stay equal height. Same look as ProcessSection. */
+  .philo-ex {
+    margin-top: auto;
+    padding-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  .philo-ex a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--vermillion);
+    text-underline-offset: 3px;
+  }
+  .philo-ex a:hover { color: var(--vermillion-ink); }
 </style>

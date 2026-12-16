@@ -11,7 +11,7 @@
   <div class="ssim-head">
     <p class="ssim-label">Try it</p>
     <h3 class="ssim-title" id="ssim-title">Report a problem from the scanner</h3>
-    <p class="ssim-lead">A short recreation of how the course taught the scanner keys. Click or tab into the scanner, then use your keyboard or tap the keys. Your keyboard's Shift key works as the orange key.</p>
+    <p class="ssim-lead">A short recreation of how the course taught the scanner keys. Click or tab into the scanner, then use your keyboard or tap the keys. Your keyboard's Shift key works as the orange key. The help fades with each try, from full help on the first to none on the fourth.</p>
     <div class="ssim-pills"><span class="ssim-pill">Recreation · screen content is made up</span></div>
   </div>
 
@@ -22,7 +22,10 @@
     </div>
     <div class="ssim-grid">
       <div class="ssim-device" id="ssim-device" role="group" tabindex="0" aria-label="Practice scanner. Type keys here, or tap the keys below." aria-describedby="ssim-task">
-        <div class="ssim-screen" id="ssim-screen" aria-live="polite"></div>
+        <span class="ssim-lens" aria-hidden="true"></span>
+        <span class="ssim-trig ssim-trig--l" aria-hidden="true"></span>
+        <span class="ssim-trig ssim-trig--r" aria-hidden="true"></span>
+        <div class="ssim-bezel"><div class="ssim-screen" id="ssim-screen" aria-live="polite"></div></div>
         <div class="ssim-pad" role="group" aria-label="Scanner keys">
           <button type="button" class="ssim-k ssim-k--orange" data-k="orange" aria-label="Orange key, turns letters on or off" aria-pressed="false"><span aria-hidden="true">ABC</span></button>
           <button type="button" class="ssim-k" data-k="1">1</button>
@@ -35,6 +38,7 @@
           <button type="button" class="ssim-k" data-k="s">S</button>
           <button type="button" class="ssim-k ssim-k--enter" data-k="enter">Enter</button>
         </div>
+        <span class="ssim-grille" aria-hidden="true"></span>
       </div>
       <div class="ssim-card">
         <div class="ssim-task" id="ssim-task"></div>
@@ -56,10 +60,11 @@ const $ = (s) => root.querySelector(s);
 const device = $('#ssim-device'), screen = $('#ssim-screen'), taskEl = $('#ssim-task'), fb = $('#ssim-fb'), go = $('#ssim-go'), steps = $('#ssim-steps'), kb = $('#ssim-kb');
 const orangeBtn = root.querySelector('[data-k="orange"]');
 const HELP = ['Full help', 'Some help', 'Less help', 'No help'];
+const TRIES = ['First try', 'Second try', 'Third try', 'Fourth try'];
 
 // Each task lists the keys in order. "screen" says what the scanner shows after each key.
 const T = [
-  { item: 'Ceramic mug, blue', qty: 1, bin: '3-C-118', goal: 'The mug is cracked. Report it as damaged.',
+  { item: 'Ceramic mug, blue', qty: 1, bin: '3-C-118', goal: 'The mug is cracked. Report it as damaged.', pic: 'mug',
     keys: ['orange', 'p', 'd'], done: 'Reported as dented or broken. Set the mug aside for the damage cart.',
     help: ['Press the orange key to turn on letters. The top of the screen changes to Letters on.', 'Press P to open the Problem menu.', 'Press D for Dented or broken.'] },
   { item: 'Box of 12 pencils', qty: 1, bin: '3-C-121', goal: 'The bin is empty. Report the pencils as missing.',
@@ -72,6 +77,18 @@ const T = [
     keys: ['orange', 'p', 'b', 'orange', '1'], done: 'Bin issue reported. Nice work, that one had no help at all.',
     help: [] },
 ];
+// Small drawings of the item, made for this page. Colors are fixed because the task card is white in both themes.
+const PICS = {
+  mug: `<svg class="ssim-pic" viewBox="0 0 72 64" width="72" height="64" role="img" aria-label="A blue mug with a crack down its side."><title>A blue mug with a crack down its side.</title>
+    <ellipse cx="30" cy="59" rx="22" ry="3" fill="#E0D8E8"/>
+    <path d="M48 22h5a9 9 0 0 1 0 18h-5" fill="none" stroke="#1C0E2E" stroke-width="9" stroke-linecap="round"/>
+    <path d="M48 22h5a9 9 0 0 1 0 18h-5" fill="none" stroke="#3B6FB6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 13h40v34a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#3B6FB6" stroke="#1C0E2E" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M16 20v24" stroke="#8DB3E8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="30" cy="13" rx="20" ry="4" fill="#24497F" stroke="#1C0E2E" stroke-width="2.5"/>
+    <path d="M33 16l-5 8 6 5-7 9 5 6-4 9" fill="none" stroke="#1C0E2E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>`,
+};
 // Plain steps for "Show me the keys" and for the help that appears after two wrong keys.
 const SAY = { p: 'Press P to open the Problem menu.', d: 'Press D for Dented or broken.', e: 'Press E for Empty spot.', b: 'Press B for Bin issue.', 1: 'Press 1 for Label won\'t scan.', 3: 'Type 3.', enter: 'Press Enter to confirm.' };
 function keySteps(keys) {
@@ -85,7 +102,7 @@ function stepper() {
   steps.innerHTML = T.map((x, n) => {
     const cls = n < t || phase === 'end' ? 'ok' : n === t ? 'cur' : '';
     const st = n < t || phase === 'end' ? 'done' : n === t ? 'current' : 'to do';
-    return `<li class="${cls}"><span aria-hidden="true">${n + 1}</span><span class="ssim-vh">Task ${n + 1}, ${HELP[n]}, ${st}</span><em aria-hidden="true">${HELP[n]}</em></li>`;
+    return `<li class="${cls}"><span class="ssim-vh">${TRIES[n]}, ${HELP[n].toLowerCase()}, ${st}</span><span class="ssim-try" aria-hidden="true"><b>${cls === 'ok' ? '✓ ' : ''}${TRIES[n]}</b><small>${HELP[n]}</small></span></li>`;
   }).join('');
 }
 function view() {
@@ -114,7 +131,8 @@ function task() {
   phase = 'task'; pos = 0; typed = ''; wrong = 0; hinted = false; letters = false;
   const x = T[t];
   const list = x.help.length > 1 ? `<ol class="ssim-help">${x.help.map((h, n) => `<li data-n="${n}">${h}</li>`).join('')}</ol>` : x.help.length ? `<p class="ssim-help1">${x.help[0]}</p>` : '';
-  taskEl.innerHTML = `<p class="ssim-tag">Task ${t + 1} of ${T.length} · ${HELP[t]}</p><h4 tabindex="-1">${x.goal}</h4>${list}`;
+  const pic = x.pic ? PICS[x.pic] : '';
+  taskEl.innerHTML = `<p class="ssim-tag">${TRIES[t]} · ${HELP[t]}</p><div class="ssim-th"><h4 tabindex="-1">${x.goal}</h4>${pic}</div>${list}`;
   fb.textContent = '';
   go.innerHTML = t === 0 ? '' : `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-hint">Show me the keys</button>`;
   const h = $('#ssim-hint'); if (h) h.onclick = showHint;
@@ -179,8 +197,8 @@ function next() {
 }
 function finish() {
   phase = 'end'; stepper(); view();
-  const rows = T.map((x, n) => { const s = stats[n] || {}; return `<li><b>Task ${n + 1}</b> · ${HELP[n]}: ${s.wrong ? `${s.wrong} wrong key${s.wrong > 1 ? 's' : ''}` : 'no wrong keys'}${s.hint ? ', used the key list' : ''}</li>`; }).join('');
-  taskEl.innerHTML = `<p class="ssim-tag">All 4 tasks done</p><h4 tabindex="-1">The help faded and you still got there</h4><ul class="ssim-sum">${rows}</ul>`;
+  const rows = T.map((x, n) => { const s = stats[n] || {}; return `<li><b>${TRIES[n]}</b> · ${HELP[n]}: ${s.wrong ? `${s.wrong} wrong key${s.wrong > 1 ? 's' : ''}` : 'no wrong keys'}${s.hint ? ', used the key list' : ''}</li>`; }).join('');
+  taskEl.innerHTML = `<p class="ssim-tag">All 4 tries done</p><h4 tabindex="-1">The help faded and you still got there</h4><ul class="ssim-sum">${rows}</ul>`;
   fb.textContent = '';
   go.innerHTML = `<button type="button" class="ssim-btn ssim-btn--o" id="ssim-again">Start over</button>`;
   $('#ssim-again').onclick = () => { t = 0; stats = []; task(); device.focus({ preventScroll: true }); };
@@ -225,27 +243,42 @@ task();
 .ssim-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Fixed-height module: same height on every task and on the summary. */
-.ssim-box { position: relative; background: var(--ssim-dark); color: var(--ssim-text); border-radius: 18px; padding: 22px 24px 24px; box-shadow: 6px 6px 0 var(--tertiary-loud); font-family: var(--font-mono); height: 560px; display: flex; flex-direction: column; }
-@media (max-width: 860px) { .ssim-box { height: 980px; } }
-@media (max-width: 400px) { .ssim-box { height: 1060px; padding: 18px 12px 16px; } }
-.ssim-box :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+/* Light panel on the page surface, so the dark scanner stands out. */
+.ssim-box { position: relative; background: var(--surf); color: var(--text); border: 1.5px solid var(--divider); border-radius: 18px; padding: 22px 24px 24px; font-family: var(--font-mono); height: 560px; display: flex; flex-direction: column; }
+@media (max-width: 860px) { .ssim-box { height: 1060px; } }
+@media (max-width: 400px) { .ssim-box { height: 1240px; padding: 18px 12px 16px; } }
+.ssim-box :focus-visible { outline: 3px solid var(--lime-ink); outline-offset: 3px; }
 .ssim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
 .ssim-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.ssim-steps li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 1.5px solid var(--ssim-bdr); border-radius: 6px; color: var(--ssim-muted); font-size: 12px; }
-.ssim-steps li > span[aria-hidden] { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-weight: 700; background: var(--ssim-surf); color: var(--ssim-text); }
-.ssim .ssim-steps li em { font-style: normal; font-family: var(--font-mono); }
-.ssim-steps li.cur { border-color: var(--lime); color: var(--ssim-text); }
-.ssim-steps li.ok { border-color: var(--lime); }
-.ssim-steps li.ok > span[aria-hidden] { background: var(--lime); color: #000; }
-.ssim-kb { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--ssim-muted); }
-.ssim--live .ssim-kb { color: var(--lime); }
-.ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+.ssim-steps li { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; color: var(--text-soft); font-size: 12px; }
+.ssim-try { display: flex; flex-direction: column; line-height: 1.25; }
+.ssim-try b { font-weight: 700; color: var(--text); }
+.ssim-try small { font-size: 11px; color: var(--text-soft); }
+.ssim-steps li.cur { border-color: var(--lime-ink); color: var(--text); }
+.ssim-steps li.ok { border-color: var(--lime-ink); }
+.ssim-kb { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--text-soft); }
+.ssim--live .ssim-kb { color: var(--lime-ink); font-weight: 700; }
+.ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
 @media (max-width: 860px) { .ssim-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
 
-.ssim-device { align-self: start; width: 100%; max-width: 300px; margin: 0 auto; background: #2B2B30; border: 2px solid #55555C; border-radius: 22px; padding: 14px 14px 16px; }
-.ssim-device:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+/* The device: a generic rugged handheld scanner, drawn in CSS. Tall portrait body,
+   rubber bumper corners, a scan window on the top edge, and side scan triggers. */
+.ssim-device {
+  --ssim-shell: #2A2A2F; --ssim-grip: #18181B; --ssim-keyc: #45454D; --ssim-keyt: #F4F4F6;
+  position: relative; align-self: start; width: 100%; max-width: 220px; margin: 0 auto;
+  background: linear-gradient(90deg, var(--ssim-grip) 0 9px, var(--ssim-shell) 9px calc(100% - 9px), var(--ssim-grip) calc(100% - 9px));
+  border: 2px solid #55555C; border-radius: 30px 30px 40px 40px; padding: 34px 16px 18px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 10px 0 -4px #111114;
+}
+.ssim-device:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px; }
+[data-theme="dark"] .ssim-device { border-color: #8A8A93; }
 .ssim--live .ssim-device { border-color: var(--lime); }
-.ssim-screen { background: #F4F6F8; color: #14161A; border-radius: 8px; height: 196px; overflow: hidden; font-family: var(--font-body); }
+.ssim-lens { position: absolute; top: 12px; left: 50%; width: 76px; height: 9px; transform: translateX(-50%); border-radius: 5px; background: linear-gradient(180deg, #3A0D12, #8E1F28 55%, #2A090D); box-shadow: 0 0 0 2px #0E0E10; }
+.ssim-trig { position: absolute; top: 140px; width: 5px; height: 52px; border-radius: 3px; background: #F2B33A; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.ssim-trig--l { left: -5px; border-radius: 3px 0 0 3px; }
+.ssim-trig--r { right: -5px; border-radius: 0 3px 3px 0; }
+.ssim-bezel { background: #0E0E10; border-radius: 12px; padding: 6px; }
+.ssim-screen { background: #F4F6F8; color: #14161A; border-radius: 6px; height: 214px; overflow: hidden; font-family: var(--font-body); }
 .ssim-bar { display: flex; justify-content: space-between; align-items: center; background: #23395B; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; }
 .ssim-dot { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1.5px solid #9FB0C8; color: #DCE4EE; }
 .ssim-dot.on { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; }
@@ -260,15 +293,17 @@ task();
 .ssim-qty { font-size: 15px; }
 .ssim-qbox { display: inline-block; min-width: 40px; padding: 2px 8px; border: 2px solid #23395B; border-radius: 4px; font-family: var(--font-mono); font-weight: 700; text-align: center; background: #fff; }
 
-.ssim-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-.ssim-k { min-height: 44px; border-radius: 8px; border: 1.5px solid #6A6A72; background: #3D3D44; color: #F4F4F6; font-family: var(--font-mono); font-size: 16px; font-weight: 700; cursor: pointer; }
-.ssim-k:hover { background: #4A4A52; }
-.ssim-k:active { transform: translateY(1px); }
-.ssim-k--orange { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; font-size: 13px; }
+.ssim-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+.ssim-k { min-height: 40px; border-radius: 12px; border: 0; background: var(--ssim-keyc); color: var(--ssim-keyt); box-shadow: 0 2px 0 #121215, inset 0 1px 0 rgba(255,255,255,.12); font-family: var(--font-mono); font-size: 15px; font-weight: 700; cursor: pointer; }
+@media (max-width: 640px) { .ssim-k { min-height: 44px; } }
+.ssim-k:hover { background: #52525B; }
+.ssim-k:active { transform: translateY(1px); box-shadow: 0 1px 0 #121215; }
+.ssim-k--orange { background: var(--ssim-orange); color: #1D1D1F; font-size: 12px; }
 .ssim-k--orange:hover { background: #FFB347; }
 .ssim-k--orange[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #1D1D1F; }
-.ssim-k--enter { grid-column: span 3; }
-.ssim-k--next { border-color: var(--lime); box-shadow: 0 0 0 3px var(--lime); }
+.ssim-k--enter { grid-column: span 3; border-radius: 12px 12px 18px 12px; }
+.ssim-grille { display: block; width: 44px; height: 6px; margin: 14px auto 0; border-radius: 3px; background: repeating-linear-gradient(90deg, #0E0E10 0 4px, transparent 4px 8px); opacity: .9; }
+.ssim-k--next { box-shadow: 0 0 0 3px var(--lime); }
 .ssim:not(.ssim--rm) .ssim-k--next { animation: ssim-pulse 1.4s ease-in-out infinite; }
 @keyframes ssim-pulse { 50% { box-shadow: 0 0 0 6px rgba(136,194,62,.45); } }
 
@@ -277,6 +312,10 @@ task();
 .ssim-tag { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ssim-ok); }
 .ssim-card h4 { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.1; text-transform: none; margin: 6px 0 12px; }
 .ssim-card h4:focus { outline: none; }
+.ssim-th { display: flex; align-items: flex-start; gap: 12px; }
+.ssim-th h4 { flex: 1; min-width: 0; }
+.ssim-pic { flex: none; width: 72px; height: 64px; margin-top: 4px; }
+@media (max-width: 400px) { .ssim-pic { width: 54px; height: 48px; } }
 .ssim-help { margin: 0; padding-left: 0; list-style: none; counter-reset: s; }
 .ssim-help li { counter-increment: s; position: relative; padding: 6px 0 6px 34px; border-top: 1px solid var(--ssim-line); }
 .ssim-help li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--ssim-line); color: var(--ssim-ink); }
