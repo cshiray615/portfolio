@@ -22,7 +22,10 @@
     </div>
     <div class="ssim-grid">
       <div class="ssim-device" id="ssim-device" role="group" tabindex="0" aria-label="Practice scanner. Type keys here, or tap the keys below." aria-describedby="ssim-task">
-        <div class="ssim-screen" id="ssim-screen" aria-live="polite"></div>
+        <span class="ssim-lens" aria-hidden="true"></span>
+        <span class="ssim-trig ssim-trig--l" aria-hidden="true"></span>
+        <span class="ssim-trig ssim-trig--r" aria-hidden="true"></span>
+        <div class="ssim-bezel"><div class="ssim-screen" id="ssim-screen" aria-live="polite"></div></div>
         <div class="ssim-pad" role="group" aria-label="Scanner keys">
           <button type="button" class="ssim-k ssim-k--orange" data-k="orange" aria-label="Orange key, turns letters on or off" aria-pressed="false"><span aria-hidden="true">ABC</span></button>
           <button type="button" class="ssim-k" data-k="1">1</button>
@@ -35,6 +38,7 @@
           <button type="button" class="ssim-k" data-k="s">S</button>
           <button type="button" class="ssim-k ssim-k--enter" data-k="enter">Enter</button>
         </div>
+        <span class="ssim-grille" aria-hidden="true"></span>
       </div>
       <div class="ssim-card">
         <div class="ssim-task" id="ssim-task"></div>
@@ -226,8 +230,8 @@ task();
 
 /* Fixed-height module: same height on every task and on the summary. */
 .ssim-box { position: relative; background: var(--ssim-dark); color: var(--ssim-text); border-radius: 18px; padding: 22px 24px 24px; box-shadow: 6px 6px 0 var(--tertiary-loud); font-family: var(--font-mono); height: 560px; display: flex; flex-direction: column; }
-@media (max-width: 860px) { .ssim-box { height: 980px; } }
-@media (max-width: 400px) { .ssim-box { height: 1060px; padding: 18px 12px 16px; } }
+@media (max-width: 860px) { .ssim-box { height: 1060px; } }
+@media (max-width: 400px) { .ssim-box { height: 1180px; padding: 18px 12px 16px; } }
 .ssim-box :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 .ssim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
 .ssim-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -239,13 +243,26 @@ task();
 .ssim-steps li.ok > span[aria-hidden] { background: var(--lime); color: #000; }
 .ssim-kb { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--ssim-muted); }
 .ssim--live .ssim-kb { color: var(--lime); }
-.ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+.ssim-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
 @media (max-width: 860px) { .ssim-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
 
-.ssim-device { align-self: start; width: 100%; max-width: 300px; margin: 0 auto; background: #2B2B30; border: 2px solid #55555C; border-radius: 22px; padding: 14px 14px 16px; }
-.ssim-device:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+/* The device: a generic rugged handheld scanner, drawn in CSS. Tall portrait body,
+   rubber bumper corners, a scan window on the top edge, and side scan triggers. */
+.ssim-device {
+  --ssim-shell: #2A2A2F; --ssim-grip: #18181B; --ssim-keyc: #45454D; --ssim-keyt: #F4F4F6;
+  position: relative; align-self: start; width: 100%; max-width: 220px; margin: 0 auto;
+  background: linear-gradient(90deg, var(--ssim-grip) 0 9px, var(--ssim-shell) 9px calc(100% - 9px), var(--ssim-grip) calc(100% - 9px));
+  border: 2px solid #55555C; border-radius: 30px 30px 40px 40px; padding: 34px 16px 18px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 10px 0 -4px #111114;
+}
+.ssim-device:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px; }
 .ssim--live .ssim-device { border-color: var(--lime); }
-.ssim-screen { background: #F4F6F8; color: #14161A; border-radius: 8px; height: 196px; overflow: hidden; font-family: var(--font-body); }
+.ssim-lens { position: absolute; top: 12px; left: 50%; width: 76px; height: 9px; transform: translateX(-50%); border-radius: 5px; background: linear-gradient(180deg, #3A0D12, #8E1F28 55%, #2A090D); box-shadow: 0 0 0 2px #0E0E10; }
+.ssim-trig { position: absolute; top: 140px; width: 5px; height: 52px; border-radius: 3px; background: #F2B33A; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.ssim-trig--l { left: -5px; border-radius: 3px 0 0 3px; }
+.ssim-trig--r { right: -5px; border-radius: 0 3px 3px 0; }
+.ssim-bezel { background: #0E0E10; border-radius: 12px; padding: 6px; }
+.ssim-screen { background: #F4F6F8; color: #14161A; border-radius: 6px; height: 214px; overflow: hidden; font-family: var(--font-body); }
 .ssim-bar { display: flex; justify-content: space-between; align-items: center; background: #23395B; color: #fff; padding: 6px 10px; font-size: 13px; font-weight: 700; }
 .ssim-dot { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1.5px solid #9FB0C8; color: #DCE4EE; }
 .ssim-dot.on { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; }
@@ -260,15 +277,17 @@ task();
 .ssim-qty { font-size: 15px; }
 .ssim-qbox { display: inline-block; min-width: 40px; padding: 2px 8px; border: 2px solid #23395B; border-radius: 4px; font-family: var(--font-mono); font-weight: 700; text-align: center; background: #fff; }
 
-.ssim-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-.ssim-k { min-height: 44px; border-radius: 8px; border: 1.5px solid #6A6A72; background: #3D3D44; color: #F4F4F6; font-family: var(--font-mono); font-size: 16px; font-weight: 700; cursor: pointer; }
-.ssim-k:hover { background: #4A4A52; }
-.ssim-k:active { transform: translateY(1px); }
-.ssim-k--orange { background: var(--ssim-orange); border-color: var(--ssim-orange); color: #1D1D1F; font-size: 13px; }
+.ssim-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+.ssim-k { min-height: 40px; border-radius: 12px; border: 0; background: var(--ssim-keyc); color: var(--ssim-keyt); box-shadow: 0 2px 0 #121215, inset 0 1px 0 rgba(255,255,255,.12); font-family: var(--font-mono); font-size: 15px; font-weight: 700; cursor: pointer; }
+@media (max-width: 640px) { .ssim-k { min-height: 44px; } }
+.ssim-k:hover { background: #52525B; }
+.ssim-k:active { transform: translateY(1px); box-shadow: 0 1px 0 #121215; }
+.ssim-k--orange { background: var(--ssim-orange); color: #1D1D1F; font-size: 12px; }
 .ssim-k--orange:hover { background: #FFB347; }
 .ssim-k--orange[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #1D1D1F; }
-.ssim-k--enter { grid-column: span 3; }
-.ssim-k--next { border-color: var(--lime); box-shadow: 0 0 0 3px var(--lime); }
+.ssim-k--enter { grid-column: span 3; border-radius: 12px 12px 18px 12px; }
+.ssim-grille { display: block; width: 44px; height: 6px; margin: 14px auto 0; border-radius: 3px; background: repeating-linear-gradient(90deg, #0E0E10 0 4px, transparent 4px 8px); opacity: .9; }
+.ssim-k--next { box-shadow: 0 0 0 3px var(--lime); }
 .ssim:not(.ssim--rm) .ssim-k--next { animation: ssim-pulse 1.4s ease-in-out infinite; }
 @keyframes ssim-pulse { 50% { box-shadow: 0 0 0 6px rgba(136,194,62,.45); } }
 
