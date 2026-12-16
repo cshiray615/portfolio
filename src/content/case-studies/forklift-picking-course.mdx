@@ -1,5 +1,5 @@
 ---
-title: "Redesigning a Forklift Picking Course."
+title: "Redesigning Forklift Picking Training."
 tagline: "The in-app course for associates who pick orders from forklift-style trucks hadn't been updated in 2 years, so I redesigned it from the ground up. I broke the job into 34 tasks and gave every step an activity that fits it, from scanner simulations to practice on the floor."
 cardSummary: "I broke a forklift picking job into 34 tasks and rebuilt its in-app course. Help requests during training fell below the old course's rate."
 role: "Technical Instructional Designer"
@@ -29,11 +29,7 @@ coverCaption: "Illustration with made-up screen content. The task and module cou
 
 <ProblemBlock>
 
-Some warehouse associates pick orders from a powered industrial truck, a forklift-style order picker that lifts them up to the bin. The job mixes driving, working at height, reading a scanner, and handling items by hand. Between one bin and the next, an item can be missing, a barcode won't scan, or the cage they pick items into fills up before the pick list is done.
-
-New associates learn the job through an in-app course on their workstation. The course hadn't been updated in 2 years, so in 2024 I took on a redesign from the ground up for North American fulfillment centers.
-
-My job was to rewrite the course to follow the real job step by step. I started with a task analysis so every screen would point back to something an associate actually does.
+Some warehouse associates pick orders from a forklift-style truck that lifts them up to the bin, and they learn the job from an in-app course on their workstation. That course, the 2024 version I replaced, hadn't been updated in 2 years and carried floor-picking content, like step stools and conveyor safety, that forklift pickers don't use.
 
 </ProblemBlock>
 
@@ -41,11 +37,11 @@ My job was to rewrite the course to follow the real job step by step. I started 
 
 <Callout variant="solution">
 
-A six-module course that runs on the workstation, built from a task analysis of the whole job. Each step is taught with the activity that fits it, from scanner simulations to practical exercises on the floor.
+A six-module course that runs on the workstation, built from a task analysis of the whole job. Each step is taught with the activity that fits it, from scanner simulations to practice on the floor.
 
 </Callout>
 
-In 2024 I broke the job into 34 tasks, 71 subtasks, and 94 steps across five sections. For each step I wrote what an associate needs to know at a basic level, plus an intermediate level for edge cases, like an item too heavy to lift alone when the scanner menu doesn't offer the two-person lift option. I tagged the steps to five learning outcomes, which became the backbone of the lesson plan.
+I started with a task analysis that broke the job into 34 tasks, 71 subtasks, and 94 steps across five sections. Exceptions, the problems a picker has to stop and report, like a damaged item or a label that won't scan, were the largest section.
 
 <BarChart
   title="Tasks in the analysis, by section"
@@ -57,12 +53,8 @@ In 2024 I broke the job into 34 tasks, 71 subtasks, and 94 steps across five sec
     { label: "Exceptions", value: 13, accent: "lime" },
     { label: "Quality", value: 7, accent: "muted" },
   ]}
-  caption="Exceptions was the largest section. Most of those problems get reported through the same problem menu on the scanner, so the course needed a lot of practice on that menu."
+  caption="Most exceptions are reported through the same scanner menu, so the course needed a lot of practice on it."
 />
-
-Exceptions are the problems a picker has to stop and report, like damaged items, labels that won't scan, and closed aisles. Quality covered errors that cause trouble later in the building, like pulling items from the front of a bin instead of the top, which leaves the bin unsafe for the next picker.
-
-I wrote a lesson plan with 6 modules and 32 objectives, each written as something the associate can do after training. Almost every row points back to a step number in the task analysis.
 
 <DataCard
   eyebrow="Lesson plan"
@@ -81,24 +73,14 @@ I wrote a lesson plan with 6 modules and 32 objectives, each written as somethin
       { label: "Scenario", value: 5 },
       { label: "Quiz", value: 1 },
     ]}
-    caption="Graphics include labeled graphics, plain graphics, and one infographic. Practical exercises include one touch-screen exercise in the first module and two activities that pair a short reading with a practical exercise."
   />
 </DataCard>
 
-Below is a generic version of two sections from my design document, rewritten without internal names. The first table puts each learning outcome next to the way it's checked. The second takes one skill, picking an item, and shows the steps I broke it into, next to the lesson plan objective each step serves.
+I turned the steps into a lesson plan with 6 modules and 32 objectives, and the type of step decided the activity. Safety rules became scenarios, because associates have to judge when a rule applies. Things to recognize, like damage, got labeled graphics, and physical moves, like raising the truck to bin height, became practice on the floor. Scanner menu steps became simulations where the associate presses the real key, like P to open the problem menu. The early simulations named each key and pointed to it, and the last ones gave only the problem to report. Below is a short recreation with a made-up screen.
 
-<WorkSample label="Generic version · Design document" title="Learning outcomes and how each is checked" accent="lime" wide caption="A generic version of my real task analysis and lesson plan. I wrote the first table for this page. The steps and activities in the second table come from my lesson plan and task analysis, reworded in plain language without internal names. The learning objectives are worded as they are in my lesson plan, where some steps share one objective. The Kolb stages follow my lesson plan, except for three I retagged for this page to match the activity. The counts on this page, like 5 outcomes, 34 tasks, and 6 modules, come from the real task analysis and lesson plan.">
-  <table>
-    <thead><tr><th scope="col">After training, the associate can</th><th scope="col">How it's checked</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Follow the safety rules for working at height, and know when to stop and call for help</th><td data-k="How it's checked">Short scenarios where the associate decides whether a rule applies</td></tr>
-      <tr><th scope="row">Inspect the truck before a shift and report anything that fails</th><td data-k="How it's checked">A practical check on the floor, signed off by a trainer</td></tr>
-      <tr><th scope="row">Pick each item from the bin the scanner shows, in order</th><td data-k="How it's checked">A scanner simulation with the real keys, then supervised picks on the floor</td></tr>
-      <tr><th scope="row">Report a missing, damaged, or unscannable item from the scanner's problem menu</th><td data-k="How it's checked">One simulation per problem type, where the associate presses the right key to move on</td></tr>
-      <tr><th scope="row">Leave each bin neat and safe for the next picker</th><td data-k="How it's checked">Labeled pictures of good and bad bins, then a trainer check on the floor</td></tr>
-    </tbody>
-  </table>
-  <h5>From one skill to lesson steps: picking an item</h5>
+<ScannerSim />
+
+<WorkSample label="Generic version · Lesson plan" title="From one skill to lesson steps: picking an item" accent="lime" wide caption="Reworded from my lesson plan and task analysis without internal names. The objectives are worded as in my lesson plan, and I retagged three Kolb stages to match the activity.">
   <table>
     <thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Kolb stage</th><th scope="col">Learning objective</th></tr></thead>
     <tbody>
@@ -111,30 +93,18 @@ Below is a generic version of two sections from my design document, rewritten wi
   </table>
 </WorkSample>
 
-The step type decided the activity. Safety reminders became scenarios, because associates have to judge when a rule applies. Scanner menu steps became simulations where the associate presses the real key to move on, like P to open the problem menu. Simulations make up 21 of the 32 activities in the exceptions module.
-
-On the scanner, letter keys only work after you press an orange key, so the first practice taught that key on its own. The early simulations named each key and pointed to it. Later ones named only the menu to open, and the last ones gave just the problem to report. A wrong key brought up a reminder to follow the steps on the screen. Below is a short recreation of that practice with a made-up screen.
-
-<ScannerSim />
-
-Things to recognize, like damage and master packs (boxes that hold several of the same item), got labeled graphics. Physical moves, like raising the truck to bin height, became practical exercises on the floor, and 9 of the 10 sit in the pick process module. Quality habits, like taking items from the top of a bin instead of the front, got short animations.
-
-The first module teaches the training itself. Associates practice the touch screen and keyboard and tap a sample quiz question, so the controls aren't new when the real content starts.
-
-The old course, the 2024 version I replaced, was written for floor pickers who fill plastic totes on carts and send them to a conveyor. I rebuilt it around the cage forklift pickers actually use, and added topics it never covered, like closed aisles, items too heavy to lift alone, and master packs. I also changed how much associates practice and how much they read:
+I cut the floor-picking content and added topics the old course never taught, like opening master packs (boxes that hold several of the same item), reporting items too heavy to lift alone, and staying out of closed aisles. I also changed how much associates practice and how much they read:
 
 - I moved hands-on practice out of an optional help menu and into the main course, so learners now complete 65 scanner steps and answer choices during training, up from 37.
 - I cut the word count of rewritten slides by a third, from 33 words per slide to 22.
 - I replaced 36 one-line help-menu screens with 8 required drills for reporting problems, and added 7 coaching screens for scanning mistakes.
 
-I also wrote the lesson plan in my team's template, which had a column for Kolb's experiential learning cycle. Kolb says people learn in four stages: having an experience, reflecting on it, turning it into a general idea, and trying the idea out. The column came with the template. Choosing the stage for each activity was my work.
-
-The template version has 82 activities, and I gave a stage to 77 of them. Abstract conceptualization was the most common at 26 and concrete experience the least at 15, so all four stages show up often. The mix changed by module. Pick process leaned on doing: 14 of its 36 activities with a stage are active experimentation, like the practical exercises on the floor. Exceptions and quality leaned on thinking and reflecting. Abstract conceptualization and reflective observation cover 16 of the 22 activities with a stage in exceptions, and 7 of 8 in quality.
+My team's lesson plan template had a column for Kolb's experiential learning cycle, and I tagged 77 of its 82 activities with a stage: having an experience, reflecting on it, turning it into a general idea, or trying it out.
 
 <DataCard
   eyebrow="Kolb stages"
   title="Activities in my lesson plan, by stage"
-  caption="Counts from the template version of the lesson plan: 77 of its 82 activities, each tagged with one Kolb stage. The activity chart above counts my first lesson plan, which has 94."
+  caption="Counts from the template version of my lesson plan."
   accent="lime"
 >
   <BarChart
@@ -149,8 +119,6 @@ The template version has 82 activities, and I gave a stage to 77 of them. Abstra
   />
 </DataCard>
 
-I built the course in Articulate Storyline. The latest version of the file is dated December 2025.
-
 </ProcessBlock>
 
 <OutcomeBlock metrics={[
@@ -159,20 +127,14 @@ I built the course in Articulate Storyline. The latest version of the file is da
   { value: "5.5 → 3.4", label: "Reading grade level, old course to mine" },
 ]}>
 
-The course was built for the workstation, with six modules that follow the job from gathering equipment to the final quality checks. Because almost every activity traces to a step, the lesson plan shows which screens to change when a step changes.
-
 About 21,000 associates finished the course between March 2025 and November 2026. After my January 2026 update, help requests during training fell to 6.5% of completions, lower than the 7.8% on the course I replaced.
 
-The course launched in March 2025. In the months after, I fixed the question order in the final assessment, a bug with the scanner keypad, and a slide about the problem menu. In January 2026 I split the course into shorter modules to fix technical issues, and I fixed a navigation problem on the last slide. Help requests dropped after that update. It made both changes at once, so I can't credit either one alone. The 70% and 87% quiz figures come from the same 13-question quiz, before and after my January 2026 update, and retakes count as attempts.
-
-The reading level of the on-screen text fell from about grade 5.5 on the old course to grade 3.4. The course asks for more hands-on practice than the old one, so most associates spread it across more than one shift.
+I kept fixing it after launch, like a bug with the scanner keypad, and in January 2026 I split it into shorter modules and fixed a navigation problem in the same update. The 70% and 87% come from the same 13-question quiz, before and after that update, and retakes count as attempts.
 
 </OutcomeBlock>
 
-<LessonsBlock title="What I learned and what's next">
+<LessonsBlock title="What I learned">
 
 The task analysis did most of the design work. Once the steps were sorted by type, the activities mostly followed. Exceptions made up 13 of the 34 tasks, which is why the course spends so much time in the problem menu.
-
-The analysis template had columns for KPIs and assessments, and I left them empty. Next time I'll fill them in and tie each quality error to a measure the operation tracks, so there's a baseline after launch.
 
 </LessonsBlock>
