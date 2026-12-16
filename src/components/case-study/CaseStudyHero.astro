@@ -36,6 +36,8 @@ const quote = data.coverQuote;
 const results = data.results ?? [];
 // One long value shrinks the whole row, so the numbers stay the same size.
 const longStats = results.some((r) => r.value.length > 7);
+// Named methods and frameworks for the "Methods" row. Optional in the schema.
+const methods = data.methods ?? [];
 
 
 
@@ -80,6 +82,9 @@ function isHighlight(part: string, word?: string): boolean {
       )}
       <dl class="cs-sum-lines">
         <div class="cs-sum-line cs-sum-line--role"><dt>My role</dt><dd>{data.role}</dd></div>
+        {methods.length > 0 && (
+          <div class="cs-sum-line cs-sum-line--methods"><dt>Methods</dt><dd>{methods.join(', ')}</dd></div>
+        )}
         <div class="cs-sum-line"><dt>Problem</dt><dd>{data.summary.problem}</dd></div>
         <div class="cs-sum-line"><dt>What I did</dt><dd>{data.summary.solution}</dd></div>
         <div class="cs-sum-line"><dt>Result</dt><dd>{data.summary.outcome}</dd></div>
